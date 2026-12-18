@@ -731,7 +731,7 @@
         <div class="setup" id="setup-card">
           <h2>開始練習</h2>
           <p class="setup-intro">選擇題庫年份與作答模式。</p>
-          <div class="bank-year-tabs" role="group" aria-label="題庫年份"><button type="button" data-bank-year="115" aria-pressed="true"><span>115 年</span><small class="year-bank-count">437 題</small></button><button type="button" data-bank-year="116" aria-pressed="false"><span>116 年</span><small class="year-bank-count">尚未匯入</small></button></div>
+          <div class="bank-year-tabs" role="group" aria-label="題庫年份"><button type="button" data-bank-year="115" aria-pressed="true"><span>115 年</span><small class="year-bank-count">437 題</small></button><button type="button" data-bank-year="116" aria-pressed="false"><span>116 年</span><small class="year-bank-count">424 題</small></button></div>
           <div class="mode-tabs" role="tablist" aria-label="作答模式"><button class="active" data-mode="exam" role="tab" aria-selected="true">計時模擬考</button><button data-mode="practice" role="tab" aria-selected="false">練習模式</button><button data-mode="chapter" role="tab" aria-selected="false">章節練習</button></div>
           <div class="select-row">
             <label class="field" id="count-field"><span class="field-label">題數（可自行輸入）</span><input id="count-input" type="number" min="1" max="437" value="30" inputmode="numeric"></label>
@@ -746,6 +746,7 @@
           <label class="toggle-line shuffle-setting"><span>模擬考隨機排列題目</span><input class="toggle" id="shuffle-toggle" type="checkbox" checked></label>
           <button class="primary" id="start-btn">開始模擬考 <span aria-hidden="true">↗</span></button>
           <button class="study-link-btn" id="open-study-btn" type="button"><span class="study-link-icon" aria-hidden="true">📚</span><span class="study-link-copy"><strong>考前複習｜先讀講義重點</strong><small>整合三份原始教材，按主題複習後可直接做本章題目</small></span><b class="study-link-arrow" aria-hidden="true">→</b></button>
+          <p class="setup-foot hidden" id="edition-source">116 題庫採用民國 115 年度考古題（2026/12/02 更新）。<a href="./ChanKhong_116_424.xlsx" download style="color:inherit;text-decoration:underline">下載 Excel（424 題）</a></p>
           <p class="setup-foot" id="bank-year-note">章節 50 題以下會依序完成全部題目；超過 50 題可選順序範圍或隨機抽題。</p>
         </div>
       </div>
@@ -768,14 +769,14 @@
         <div class="home-summary"><div class="home-summary-head"><div><h2>學習概況</h2><p>顯示目前所選年份的紀錄，資料保存在此裝置。</p></div><div class="home-summary-actions"><button class="view-stats-btn" id="view-stats-btn" type="button">查看測驗統計 →</button></div></div><div class="home-kpis"><div class="home-kpi"><span>測驗次數</span><strong id="home-attempts">0</strong></div><div class="home-kpi"><span>平均正確率</span><strong id="home-average">—</strong></div><div class="home-kpi"><span>常錯題數</span><strong id="home-wrong-count">0</strong></div></div><p class="home-latest" id="home-latest">完成測驗後會顯示最近一次成績。</p></div>
       </section>
       </section>
-      <details class="home-tools-section advanced-tools"><summary><span>題庫管理</span><small>匯入 Excel／CSV 題庫</small></summary><div class="import-row"><div class="import-card"><span class="import-card-icon" aria-hidden="true">CSV</span><div class="import-card-copy"><strong>自訂上傳題庫（Excel／CSV） <small>支援匯入</small></strong><span>已內建依課程主題整理的 7 組章節練習，也可上傳自訂分類或表單更新。</span></div><button class="import-btn" id="import-btn">＋ 更新題庫</button></div><input class="hidden" type="file" id="bank-file" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"></div>
+      <details class="home-tools-section advanced-tools"><summary><span>題庫管理</span><small>匯入 Excel／CSV 題庫</small></summary><div class="import-row"><div class="import-card"><span class="import-card-icon" aria-hidden="true">CSV</span><div class="import-card-copy"><strong>自訂上傳題庫（Excel／CSV） <small>支援匯入</small></strong><span>已內建依課程主題整理的 7 組章節練習，也可上傳自訂分類或表單更新。</span></div><button class="import-btn" id="import-btn">＋ 更新題庫</button></div><input class="hidden" type="file" id="bank-file" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"><button type="button" class="secondary hidden" id="bank-source-toggle"></button><p id="import-note" class="import-note" role="status"></p></div>
       </details>
     </section>
 
     <section class="view lookup-view" id="lookup-view">
       <div class="study-head"><button class="study-back" id="lookup-back-btn" type="button">← 返回首頁</button><div class="study-title"><h1>題目查詢</h1></div></div>
       <section class="lookup-panel"><h1>依題號或關鍵字查詢</h1><p class="lookup-intro" id="lookup-intro">115 年題庫 · 437 題</p>
-        <div class="bank-year-tabs lookup-year-tabs" role="group" aria-label="選擇查詢年份"><button type="button" data-bank-year="115" aria-pressed="true"><span>115 年</span><small class="year-bank-count">437 題</small></button><button type="button" data-bank-year="116" aria-pressed="false"><span>116 年</span><small class="year-bank-count">尚未匯入</small></button></div>
+        <div class="bank-year-tabs lookup-year-tabs" role="group" aria-label="選擇查詢年份"><button type="button" data-bank-year="115" aria-pressed="true"><span>115 年</span><small class="year-bank-count">437 題</small></button><button type="button" data-bank-year="116" aria-pressed="false"><span>116 年</span><small class="year-bank-count">424 題</small></button></div>
         <form class="lookup-form" id="lookup-form"><input id="lookup-number" type="search" inputmode="search" placeholder="輸入題號或關鍵字，例如 42、真空幫浦" aria-label="題號或關鍵字" required><button class="primary" type="submit">查詢</button></form>
         <p class="lookup-message" id="lookup-message" aria-live="polite"></p><article class="lookup-result hidden" id="lookup-result" aria-live="polite"></article>
       </section>
@@ -846,7 +847,7 @@
       <div class="stats-kpis"><article class="stats-kpi"><span>累計測驗</span><strong id="stats-attempts">0</strong><small>最多保留最近 30 次</small></article><article class="stats-kpi"><span>平均正確率</span><strong id="stats-average">—</strong><small>依每次測驗平均</small></article><article class="stats-kpi"><span>錯題紀錄</span><strong id="stats-wrong-total">0</strong><small id="stats-wrong-caption">所有測驗累計答錯次數</small></article></div>
       <div class="charts-grid"><article class="chart-card"><h2>最近測驗正確率</h2><p>按時間排列最近 10 次測驗。</p><div class="chart-wrap" id="score-chart" aria-label="最近測驗正確率圖表"></div></article><article class="chart-card"><h2>常錯題目</h2><p>顯示答錯次數最多的 8 題。</p><div class="chart-wrap" id="wrong-chart" aria-label="常錯題目統計圖表"></div></article></div>
       <div class="stats-lists"><section class="stats-panel"><h2>最近測驗</h2><p>成績由新到舊排列。</p><div class="compact-list" id="stats-history-list"></div></section><section class="stats-panel"><h2>錯題清單</h2><p>同一題在不同次測驗中答錯會累計。</p><div class="compact-list" id="stats-wrong-list"></div></section></div>
-      <p class="stats-foot">清空紀錄會移除此裝置最近 30 次測驗和錯題統計；題庫、複習筆記與偏好設定會保留。</p>
+      <p class="stats-foot">清空紀錄只會移除此裝置所選年份的測驗和錯題統計；題庫、複習筆記與偏好設定會保留。</p>
     </section>
 
     <section class="view exam" id="exam-view">
@@ -916,12 +917,451 @@
     const DEFAULT_CHAPTERS = [{"id":"1","name":"真空基礎與氣體性質","questionNumbers":[23,25,26,27,31,42,43,45,46,48,49,50,51,52,53,54,55,56,57,58,59,70,71,85,86,87,88,89,90,91,92,93,101,102,104,106,107,108,109,110,114,115,116,117,126,127,128,129,131,132,133,134,135,136,137,138,139,152,166,171,173,174,176,177,178,179,180,194,195,196,198,199,203,204,205,207,208,209,210,211,212,213,214,215,216,217,218,221,225,226,228,232,233,234,235,244,246,247,248,252,253,259,260,262,263,272,274,279,280,281,285,287,289,290,291,292,293,294,295,296,297,298,299,302,303,304,305,319,320,321,322,323,324,332,333,334,335,336,339,343,347,351,352,353,354,356,357,359,361,362,366,367,368,370,371,372,373,393,421,425,426,431,437]},{"id":"2","name":"真空幫浦","questionNumbers":[67,68,69,82,94,95,96,97,105,111,113,118,119,120,121,130,140,141,142,143,144,145,146,147,148,149,150,158,164,170,181,182,183,185,186,187,188,189,219,220,224,231,251,255,258,264,265,266,273,282,286,300,306,307,314,315,326,327,328,337,338,339,340,355,363,375,381,385,386,391,394,395,396,397,398,399,400,401,402,403,404,405,406,407,408,409,410,411,412,413,414,415,416,417,418,423]},{"id":"3","name":"真空計與壓力量測","questionNumbers":[1,2,3,18,19,44,47,98,99,100,122,123,124,151,190,191,192,193,222,223,227,229,230,257,267,271,275,276,277,278,283,288,308,316,329,330,331,376,419,420,422,430]},{"id":"4","name":"真空材料與元件","questionNumbers":[4,5,6,7,8,9,10,11,12,22,24,28,29,30,32,33,34,35,36,37,38,39,40,41,72,73,74,75,76,77,78,112,153,154,155,156,157,159,160,161,162,163,165,169,197,200,201,202,236,237,238,239,240,241,242,243,245,250,261,270,309,310,311,312,313,317,318,325,342,344,345,346,348,349,364,377,378,379,380,382,384,387,388,389,390,428,429,432,433,434,435,436]},{"id":"5","name":"真空系統與抽氣管路","questionNumbers":[79,81,103,168,172,184,358,369]},{"id":"6","name":"真空測漏與故障診斷","questionNumbers":[80,83,84,125,167,175,206,254,301,341,350,365,427]},{"id":"7","name":"光學薄膜、鍍膜與電漿","questionNumbers":[13,14,15,16,17,20,21,60,61,62,63,64,65,66,249,256,268,269,284,360,374,383,392,424]}]
     let CHAPTERS = DEFAULT_CHAPTERS;
     const DEFAULT_BANK_115=BANK,DEFAULT_CHAPTERS_115=DEFAULT_CHAPTERS;
+    // Set 116 corresponds to the 34-page 115年度 print updated 2026-12-02.
+    const DEFAULT_BANK_116 = [
+      {"number":1,"text":"測量高真空所需的真空計為下列何者？","options":["彭寧冷陰極真空計","熱電偶真空計","派藍尼真空計","真空錶"],"answer":0},
+      {"number":2,"text":"到達高真空系統所需的真空計組合為何？","options":["熱電偶真空計＋派藍尼真空計","熱電偶真空計＋冷陰極真空計","派藍尼真空計","真空錶＋派藍尼真空計"],"answer":1},
+      {"number":3,"text":"何者非真空計常用的單位","options":["Pa","Torr","mbar","atm"],"answer":3},
+      {"number":4,"text":"下列何種金屬材料常見於真空中","options":["3003鋁合金","304不鏽鋼","鑄鐵","青銅"],"answer":1},
+      {"number":5,"text":"下列何者是選擇無氧銅為真空腔體材料的優點","options":["重量","機械強度","抗腐蝕性","導熱性"],"answer":3},
+      {"number":6,"text":"下列何者是選擇鋁合金為真空腔體材料的優點","options":["加工速度","銲接變形量控制","荷重強度","銲接難易度"],"answer":0},
+      {"number":7,"text":"下列何者是選擇無氧銅為真空材料的缺點","options":["高導電性","無磁性","高熱傳性","銲接難易度"],"answer":3},
+      {"number":8,"text":"下列何者是常用於真空中的非金屬材料","options":["保麗龍膠","FRP","陶瓷(氧化鋁等)","石綿"],"answer":2},
+      {"number":9,"text":"下列何種化學物質會用於真空元件之化學清洗","options":["碳酸氫鈉(NaHCO₃)","醋酸(CH₃COOH)","氫氧化鈉(NaOH)","鹽酸(HCl)"],"answer":2},
+      {"number":10,"text":"下列哪一項不會被用作真空法蘭的墊圈","options":["不鏽鋼環","鋁線","Helicoflex","無氧銅墊片 (OFHC gasket)"],"answer":0},
+      {"number":11,"text":"下列哪一項接合方式，不會用在金屬真空腔體及其零件之製作上","options":["真空膠黏合","爆接","TIG(氬銲)","雷射銲接"],"answer":0},
+      {"number":12,"text":"鋁合金銲接前，下列何者為第一道程序","options":["酸洗","鹼洗","刮除氧化層","烘乾"],"answer":1},
+      {"number":13,"text":"下列何者為薄膜材料","options":["金屬薄膜材料","無機、陶瓷薄膜材料","半導體薄膜材料","以上皆是"],"answer":3},
+      {"number":14,"text":"結構性金屬薄膜材料－硬質膜 成膜方式下列何者為非","options":["陽極","CVD","PVD","電漿噴塗"],"answer":0},
+      {"number":15,"text":"真空蒸鍍及濺鍍易形成那類型薄膜","options":["金屬薄膜","半導體薄膜","TCO薄膜","非晶態薄膜"],"answer":3},
+      {"number":16,"text":"下列何者為常用TCO薄膜材料","options":["TiN(氮化鈦)","ITO(銦錫合金)","Ni/Cr(鎳鉻合金)","SiC(碳化矽)"],"answer":1},
+      {"number":17,"text":"選擇耐磨損膜層之條件下列何者為非","options":["高硬度","化學穩定性佳","高摩擦係數","高熱化學穩定性"],"answer":2},
+      {"number":18,"text":"賽貝克效應現象為何","options":["異種金屬間因溫差產生電動勢","異種金屬結合點流過電流時，吸收熱量之現象","同種金屬電流因溫差而有吸收熱量之現象"],"answer":0},
+      {"number":19,"text":"下列4種金屬何者TCR(電阻溫度係數)最大","options":["金","銀","銅","鋁"],"answer":1},
+      {"number":20,"text":"破壞性干涉是把抗反射膜的厚度控制在可見光波長的多少便可產生破壞性干涉","options":["1/2","1/4","2/3","0.1"],"answer":1},
+      {"number":21,"text":"金剛石(鑽石)薄膜維氏硬度HV值可達","options":["10000","5000","3500","4000"],"answer":0},
+      {"number":22,"text":"軟質金屬有何特點","options":["以上皆是","高蒸氣壓","不易變形","低磨擦係數"],"answer":3},
+      {"number":23,"text":"真空材料選擇，主要考量因素","options":["釋氣量多少","易加工否","抗壓強度","成本"],"answer":0},
+      {"number":24,"text":"金屬閥件內，何處最易受酸鹼腐蝕","options":["入口處","O-ring","銲接處","封合面"],"answer":2},
+      {"number":25,"text":"Al鋁陽極處理後，釋氣率","options":["變好","變差","比SUS不鏽鋼好","與SUS不鏽鋼一樣好"],"answer":1},
+      {"number":26,"text":"高真空範圍內，氣體含量以何為主","options":["N₂","O₂","H₂","H₂O"],"answer":3},
+      {"number":27,"text":"Al鋁比SUS不鏽鋼適用在超高真空，主要是因為","options":["加工易","含氫量少","成本低","重量輕"],"answer":1},
+      {"number":28,"text":"真空用油脂不適合用在下列場合","options":["電漿","升溫處","超高真空","以上皆是"],"answer":3},
+      {"number":29,"text":"O-ring 不適合用在超高真空系統，是因為","options":["不耐高溫","釋氣嚴重","柔軟","易裂化"],"answer":1},
+      {"number":30,"text":"粉末冶金可否用在高真空","options":["可","不可","清洗烘烤後可用","視種類而定"],"answer":1},
+      {"number":31,"text":"材料在真空之適用性，主要以何為量","options":["釋氣量","加工難易","成本","機械強度"],"answer":0},
+      {"number":32,"text":"下列何種非金屬材料常見於真空中","options":["Viton","竹子","FRP","保麗龍"],"answer":0},
+      {"number":33,"text":"絕緣材料(例如陶瓷)與金屬接合時，選擇使用的金屬考慮點主要為何","options":["防止腐蝕","外觀色澤漂亮","熱膨脹係數與絕緣材料相近","重量輕"],"answer":2},
+      {"number":34,"text":"下列何者是選擇不鏽鋼為真空腔體材料的缺點","options":["重量","機械強度","抗腐蝕性","價格"],"answer":0},
+      {"number":35,"text":"鋁合金銲接前，下列何者為最後一道程序","options":["酸洗","鹼洗","刮除氧化層","烘乾"],"answer":2},
+      {"number":36,"text":"下列何者是選擇鋁合金為真空腔體材料的缺點","options":["加工速度","銲接難易度","重量","導熱性"],"answer":1},
+      {"number":37,"text":"下列何者可用於真空中隔離高電壓","options":["保麗龍","PVC","陶瓷(氧化鋁等)","石綿"],"answer":2},
+      {"number":38,"text":"下列何種化學物質沒有被用在金屬真空元件之清潔","options":["臭氧水","Citranox","99.5%試藥級酒精","鹽酸(HCl)"],"answer":3},
+      {"number":39,"text":"下列哪一項不是封合真空法蘭的墊圈","options":["橡皮筋","Diamond gasket","Helicoflex","無氧銅墊片 (OFHC gasket)"],"answer":0},
+      {"number":40,"text":"下列哪一項接合方式，不是永久性結合","options":["CF法蘭","爆接","TIG(氬銲)","真空硬銲(brazing)"],"answer":0},
+      {"number":41,"text":"鋁合金銲接前，下列程序何者不需要","options":["酸洗","退火","刮除氧化層","烘乾"],"answer":1},
+      {"number":42,"text":"國際標準(SI)壓力單位為Pa (Pascal)。一大氣壓(1 atm)為多少Pa?","options":["133.3","760","1000","101325"],"answer":3},
+      {"number":43,"text":"在直徑1米的真空腔中，抽真空到低於多少氣壓時氣體分子平均自由徑大於真空腔直徑？","options":["0.05 mTorr","0.5 mTorr","5 mTorr","50 mTorr"],"answer":0},
+      {"number":44,"text":"以下何者為是","options":["真空系統是指幫浦的串連","真空系統是一完善系統不需要加裝真空計辨識真空度","真空計在真空系統中是辨識真空度的重要指標","高真空計通常單獨使用"],"answer":2},
+      {"number":45,"text":"真空系統中若氣體流動形成黏滯流狀態時，氣體分子的平均自由徑約為腔體直徑的幾倍？","options":["0.01","0.1","1","10"],"answer":0},
+      {"number":46,"text":"真空系統抽氣受到抽氣管路氣導的限制，以下的答案中哪一個最嚴重？","options":["黏滯流","層流","過渡流","分子流"],"answer":3},
+      {"number":47,"text":"何種真空計可設計為單純機械式","options":["彭寧冷陰極真空計","熱電偶真空計","派藍尼真空計","真空錶"],"answer":3},
+      {"number":48,"text":"常溫(25°C)下，氮氣(N₂)的速度約為多少 m/s?","options":["47.3","473","4730","47300"],"answer":1},
+      {"number":49,"text":"常溫(25°C)下，氫氣(H₂)的速度為氧氣(O₂)的多少倍?","options":["0.5","2","4","8"],"answer":2},
+      {"number":50,"text":"常溫下一根長100 cm、內徑4 cm真空圓管的氣導(Conductance)約為多少 L/s? 以下哪個答案最靠近?","options":["1","10","100","1000"],"answer":1},
+      {"number":51,"text":"真空腔連接一個2000 L/s抽氣幫浦的圓形短管(氣導為1000 L/s)，想要提高短管的氣導，以下答案使用的方法哪個可以得到最高的管路氣導?","options":["短管長度減半","短管直徑加倍","短管截面積加倍","短管長度變1/3倍"],"answer":1},
+      {"number":52,"text":"將一個抽氣速率300 L/s的幫浦以一根長100 cm、內徑4 cm的真空圓管連接真空腔抽真空，則真空腔的有效抽氣速率約為多少 L/s? 以下哪個答案最靠近?","options":["300","100","50","10"],"answer":3},
+      {"number":53,"text":"真空系統中氣體分子由氣壓高(P1)流動到氣壓低(P2)的通量(Q)與氣導(C)的關係為：","options":["Q = C (1/P1 - 1/P2)","Q = C (P1-P2)","Q = C (P1/P2)","C = Q (P1-P2)"],"answer":1},
+      {"number":54,"text":"真空系統抽真空到 1 mTorr 時，腔體內材料表面覆蓋一層氣體分子約需多少時間?","options":["1秒","0.1秒","0.01秒","0.001秒"],"answer":3},
+      {"number":55,"text":"真空系統抽真空時，主要的氣體來源就以下的答案中哪一個很難避免?","options":["漏氣","幫浦回流氣體","材料釋氣","腔體滲透"],"answer":2},
+      {"number":56,"text":"一個真空腔體積(V)連接抽氣速率(S)的幫浦抽氣，則體積抽氣所需的時間常數估算為：","options":["V/S","S/V","V S","(S/V)¹ᐟ²"],"answer":0},
+      {"number":57,"text":"真空系統抽真空時，腔體表面吸附的氣體分子脫附離開的方向與表面的夾角多趨近幾度：","options":["0度(平行)","90度(垂直)","45度","30度"],"answer":1},
+      {"number":58,"text":"真空系統由一大氣壓開始抽真空到後來氣壓下降速率變慢，主要是哪種釋氣分子的影響？","options":["氫氣","氧氣","水氣","氮氣"],"answer":2},
+      {"number":59,"text":"真空蒸鍍時為減少真空系統中殘留水氣分子的吸附滲入膜層，改善的辦法哪個較有效？","options":["選用冷凍幫浦抽水氣","先均溫烘烤真空腔抽除水氣","通入氮氣沖淡水氣","提高蒸鍍速率"],"answer":1},
+      {"number":60,"text":"下列哪種不是常用引發電漿的電源供應器？","options":["直流","射頻","微波","遠紅外線"],"answer":3},
+      {"number":61,"text":"下列何者不是電漿的特性？","options":["人造電漿游離率可達100%","帶負電粒子數與帶正電粒子數相等","有鞘層","電漿本體電位是最高的"],"answer":0},
+      {"number":62,"text":"下列何者不是電漿的用途？","options":["蝕刻","鍍膜","離子佈植","液相磊晶"],"answer":3},
+      {"number":63,"text":"下列何者是計算德拜長度所需的參數？","options":["電子溫度","磁導率","重力加速度","折射係數"],"answer":0},
+      {"number":64,"text":"人造電漿的德拜長度約為多少？","options":["100公里","1公里","0.1公尺","0.1公厘"],"answer":3},
+      {"number":65,"text":"人造電漿的電子溫度約為幾伏特？","options":["幾百千伏特","幾千伏特","幾伏特","零點零零幾伏特"],"answer":2},
+      {"number":66,"text":"人造電漿的電子密度約為多少？","options":["每立方公分1E10個","每立方公尺1E10個","每立方公里1E10個","每立方微米1E10個"],"answer":0},
+      {"number":67,"text":"旋翼(Vane)式油封幫浦可由一大氣壓抽氣，其排氣的原理在以下的答案中哪個不正確？","options":["靠油的黏滯性密封","靠油的高蒸氣壓","靠油潤滑轉子","靠油的高熱容量"],"answer":1},
+      {"number":68,"text":"在利用氬氣產生電漿製程的真空系統，以下哪個幫浦不適用？","options":["魯式幫浦","離子幫浦","鈦昇華幫浦","渦輪分子幫浦"],"answer":1},
+      {"number":69,"text":"下列何者不是冷凍幫浦的抽氣方式？","options":["凝結","吸附","捕捉","改變動量"],"answer":3},
+      {"number":70,"text":"真空系統中使用材料的選擇，以下何者與氣壓無關？","options":["材料蒸氣壓","表面釋氣率","表面粗糙度","材料導電度"],"answer":3},
+      {"number":71,"text":"以下哪種材料因蒸氣壓高而不適用於真空系統？","options":["鈷","銅","鋅","鋼"],"answer":2},
+      {"number":72,"text":"一般高真空系統常使用O-Ring軟墊圈，以下哪個缺點較討厭？","options":["密封度不良","不耐高溫烘烤","會滲透氦氣","用在方形法蘭"],"answer":2},
+      {"number":73,"text":"不鏽鋼高真空腔使用Conflat(有刀口)金屬法蘭時應使用哪種材料的密封墊圈？","options":["無氧銅","不鏽鋼","Viton O-Ring","氧化鋁"],"answer":0},
+      {"number":74,"text":"圓形的Conflat金屬法蘭有多種標準規格，以下何者不是？","options":["16CF","63CF","135CF","200CF"],"answer":2},
+      {"number":75,"text":"超高真空腔使用Conflat金屬法蘭及配合的密封金屬墊圈，為了烘烤不漏氣，兩種金屬材質需有一個相近的特性為何：","options":["彈性係數","熔點","硬度","熱膨脹係數"],"answer":3},
+      {"number":76,"text":"一般高真空系統使用機械導引傳送樣品，其傳動部位真空界面的密封方式以下何者不可行？","options":["磁流體","Bellows","O-ring","滾珠軸承"],"answer":3},
+      {"number":77,"text":"一樣長度的成型軟管(Formed Bellows)與銲接軟管(Welded Bellows)哪一個伸縮量較大？","options":["成型軟管","銲接軟管","不一定","都一樣"],"answer":1},
+      {"number":78,"text":"下列何種金屬材料少見於真空中？","options":["6063鋁合金","304不鏽鋼","鑄鐵","無氧銅"],"answer":2},
+      {"number":79,"text":"真空系統組成的要件，以下何者為非？","options":["真空腔","真空幫浦","真空計","真空閥"],"answer":3},
+      {"number":80,"text":"要檢測真空系統是否有漏氣，以下何種方法不可靠？","options":["氦氣測漏儀","四極質譜儀","輝光放電管","塗抹泡沫法"],"answer":3},
+      {"number":81,"text":"氣壓增建法(Pressure Buildup Method)實驗的好處為：","options":["估算系統釋氣率或漏氣率","隔離幫浦的氣體回流","提高真空計測量精度","估算系統抽氣的時間常數"],"answer":0},
+      {"number":82,"text":"一個差分抽氣(Differential Pumping)系統需依不同部位的局部氣壓範圍來選用幫浦，主要是哪類幫浦？","options":["機械幫浦","離子幫浦","吸附幫浦","冷凍幫浦"],"answer":0},
+      {"number":83,"text":"當真空系統以100 L/s幫浦抽真空，但因系統有漏氣使得最低氣壓停留在2E-7 mbar，則系統的漏氣率約為多少？","options":["1E-5 mbar L/s","2E-5 atm cc/s","4E-5 Torr L/s","2E-3 Pa m³/s"],"answer":1},
+      {"number":84,"text":"維護真空系統若要使用氦氣測漏儀測漏時，測漏儀最好裝哪個位置？","options":["前級粗抽機械幫浦前端","真空腔閥門外側","可調漏氣閥外側","高真空幫浦前端"],"answer":0},
+      {"number":85,"text":"何謂真空的定義？","options":["一容器內的壓力低於一大氣壓","一容器中無水氣","一容器中溫度加熱至攝氏100度","一容器中無聲波傳遞"],"answer":0},
+      {"number":86,"text":"國際上真空度使用的通用單位(SI)為何？","options":["Torr","Pa","mbar","atm"],"answer":1},
+      {"number":87,"text":"溫度攝氏20度，壓力為750 Torr時，氣流型態為何？","options":["過渡流","分子流","黏滯流","以上皆非"],"answer":2},
+      {"number":88,"text":"真空度的物理單位顯示為何？","options":["氣體數目/時間","氣體數目/單位面積","力/(單位面積*時間)","力/單位面積"],"answer":3},
+      {"number":89,"text":"下列何者非等值換算單位？","options":["760 mbar","1 atm","760 torr","760 mmHg"],"answer":0},
+      {"number":90,"text":"真空中平均自由徑越長代表？","options":["氣體濃度越高","氣體壓力越低","氣體種類越多","氣體活性越大"],"answer":1},
+      {"number":91,"text":"在SI制中，氣流的單位為何？","options":["(Pa·m)/s","(Pa·m²)/s","(Pa·m³)/s","Pa/s"],"answer":2},
+      {"number":92,"text":"在SI制中，抽氣速率的單位為何？","options":["m/s","m²/s","1/s","m³/s"],"answer":3},
+      {"number":93,"text":"在SI制中，氣導的單位為何？","options":["m³/s","m³/(s·Pa)","1/(s·Pa)","m/(s·Pa)"],"answer":0},
+      {"number":94,"text":"想從一大氣壓將系統降至粗略真空範圍需要選用什麼樣的幫浦？","options":["擴散幫浦","乾式幫浦","冷凍幫浦","離子幫浦"],"answer":1},
+      {"number":95,"text":"何者為高真空幫浦？","options":["油封式機械幫浦","魯式幫浦","冷凍幫浦","爪式幫浦"],"answer":2},
+      {"number":96,"text":"何者為儲氣式幫浦？","options":["冷凍幫浦","渦輪幫浦","爪式幫浦","擴散幫浦"],"answer":0},
+      {"number":97,"text":"何者為排氣式幫浦？","options":["冷凍幫浦","魯式幫浦","離子幫浦","getter幫浦"],"answer":1},
+      {"number":98,"text":"真空計的量測方式通常可分為直接量測及間接量測兩種，下列何種真空儀表的量測方式是屬於間接量測？","options":["熱傳導真空計","離子真空計","黏滯性真空計","以上皆是"],"answer":3},
+      {"number":99,"text":"下列何種真空儀表適合用來量測1×10⁻⁵ Torr～1×10⁻⁷ Torr範圍的壓力值？","options":["派藍尼真空計","熱電偶真空計","離子真空計","包登管式真空計"],"answer":2},
+      {"number":100,"text":"下列何種真空儀表是藉由高電壓解離氣體分子形成離子，再利用偵測氣體分子解離的離子數目來推測真空環境中所含的氣體量，間接求出壓力值？","options":["冷陰極離子真空計","熱離子真空計","派藍尼真空計","電容真空計"],"answer":0},
+      {"number":101,"text":"單位時間內脫離材料表面的氣化分子與從真空腔中返回材料表面再吸附的分子數平衡，此時的蒸氣壓稱為？","options":["飽和蒸氣壓","不飽和蒸氣壓","終極蒸氣壓","以上皆非"],"answer":0},
+      {"number":102,"text":"當材料處於真空環境中時，會因外在壓力與溫度條件釋出所固溶或吸附的氣體分子，此一釋出氣體分子的現象稱為？","options":["擴散","逸氣","昇華","沸騰"],"answer":1},
+      {"number":103,"text":"真空系統結構元件包括腔體、管件等，其主要要求不包括？","options":["低蒸氣壓","高強度","低逸氣率","多孔結構"],"answer":3},
+      {"number":104,"text":"何種材料蒸氣壓最低？","options":["水","酒精","金屬","橡膠"],"answer":2},
+      {"number":105,"text":"渦輪幫浦敘述，何者為非？","options":["高真空幫浦","儲氣式幫浦","排氣式幫浦","以上皆非"],"answer":1},
+      {"number":106,"text":"真空環境中氣體分子平均自由徑大代表？","options":["壓力低","真空度低","氣體分子多","氣體總類多"],"answer":0},
+      {"number":107,"text":"1大氣壓的氣體型態是？","options":["黏滯流","分子流","過度流","超高真空"],"answer":0},
+      {"number":108,"text":"幫浦之抽氣速率常用單位，何者為非？","options":["L/min","m³/h","L/s","m²/h"],"answer":3},
+      {"number":109,"text":"對於一個真空系統而言，氣體的來源可分為？","options":["漏氣","蒸發","表面釋氣","以上皆是"],"answer":3},
+      {"number":110,"text":"隨著真空腔體內氣體壓力變小，腔體內氣體分子之平均自由徑(mean free path)？","options":["變大","變小","與氣體壓力無關","不存在"],"answer":0},
+      {"number":111,"text":"下列那一型真空幫浦不能在大氣壓力下直接啟動運轉？","options":["滑片式機械幫浦","渦輪分子幫浦","螺旋乾式幫浦","旋片式機械幫浦"],"answer":1},
+      {"number":112,"text":"何者不是真空腔體常用的材料？","options":["鋁合金","不鏽鋼","水銀","純銅"],"answer":2},
+      {"number":113,"text":"何種幫浦是利用表面吸附的原理以達到抽氣的作用？","options":["冷凍幫浦","離子幫浦","結拖幫浦","以上皆是"],"answer":3},
+      {"number":114,"text":"氣體分子在運動時，各個分子在碰撞到其他分子前，所行走之距離的平均值稱為？","options":["平均自由徑","氣導","氣流","氣阻"],"answer":0},
+      {"number":115,"text":"在已知時間中通過一平面的氣體的量稱為？","options":["氣體阻力","氣流通量","平均自由徑","質量"],"answer":1},
+      {"number":116,"text":"為了達到超高真空，一般以何種方法去除這些水氣？","options":["氣流擾動","電擊","烘烤","以上皆非"],"answer":2},
+      {"number":117,"text":"在高真空環境時，相較於低真空何者為非？","options":["氣體屬黏滯流","氣體屬分子流","壓力較低","平均自由徑較長"],"answer":0},
+      {"number":118,"text":"渦輪分子幫浦何種氣流狀態時，會有較好的抽氣性能？","options":["黏滯流","過度流","分子流","紊流"],"answer":2},
+      {"number":119,"text":"何者不是渦輪分子幫浦的性能規格？","options":["抽氣速率","壓縮比","終極壓力","質量"],"answer":3},
+      {"number":120,"text":"何者不是儲氣式幫浦的工作原理？","options":["物理吸附","化學吸附","冷凍凝結","高溫昇華"],"answer":3},
+      {"number":121,"text":"運用電場作用，將被離子化了的氣體分子吸出真空腔室，再利用結拖(getter)材料與氣體分子化合而儲存於幫浦，是屬於何種幫浦？","options":["離子幫浦","渦輪幫浦","擴散幫浦","魯式幫浦"],"answer":0},
+      {"number":122,"text":"何種真空計數屬於直接量測？","options":["派然尼真空計","壓力天平","離子真空計","熱傳導真空計"],"answer":1},
+      {"number":123,"text":"利用加熱之燈絲產生熱電子，並經由電場加速成為帶有充分能量之電子，再撞擊氣體分子使其離子化；由氣體分子離子化之比率估算出剩餘氣體分子之數量，進而推導出真空度的真空計是？","options":["熱傳導真空計","派然尼真空計","熱離子式真空計","真空壓力表"],"answer":2},
+      {"number":124,"text":"何者儀器不屬於真空度量使用？","options":["殘氣分析儀","電容真空計","離子真空計","流量計"],"answer":3},
+      {"number":125,"text":"下述何為氦氣測漏儀的工作壓力？","options":["0.00001 Torr","100 Torr","10 Torr","1 Torr"],"answer":0},
+      {"number":126,"text":"腔體逸氣率跟何者有關？","options":["腔體材料","溫度","腔壁粗糙度","以上皆是"],"answer":3},
+      {"number":127,"text":"何者不是壓力的單位？","options":["Torr","mbar","Pa","sccm"],"answer":3},
+      {"number":128,"text":"空氣中含量最多的氣體是？","options":["氮氣","氧氣","二氧化碳","一氧化碳"],"answer":0},
+      {"number":129,"text":"真空系統通入並可控制氣體的儀器為何？","options":["真空計","流量計","溫度計","幫浦"],"answer":1},
+      {"number":130,"text":"何者為低真空幫浦？","options":["渦輪幫浦","冷凍幫浦","離子幫浦","魯式幫浦"],"answer":3},
+      {"number":131,"text":"真空的英文拼音為何？","options":["vacuum","vacum","vaccum","vaccuum"],"answer":0},
+      {"number":132,"text":"超高真空系統指系統中的氣壓應低於多少值？","options":["1E-9 Pa","1E-8 Pa","1E-7 Pa","1E-6 Pa"],"answer":2},
+      {"number":133,"text":"常溫(25°C)下，氮氣(N₂)的速度約為多少 m/s?","options":["47.3","473","4730","47300"],"answer":1},
+      {"number":134,"text":"氣體分子的運動速度與分子質量的關係是：","options":["成正比","成反比","成平方反比","開根號成反比"],"answer":3},
+      {"number":135,"text":"氣體分子的運動速度與環境的絕對溫度(Kelvin)的關係是：","options":["開根號成正比","成正比","成平方正比","成反比"],"answer":0},
+      {"number":136,"text":"根據理想氣體方程式PV=nRT，想把一個小氣球變大，以下答案何者可行？","options":["把氣球丟到保鮮罐抽氣","把氣球放到冰箱","把氣球拉長","把氣球帶到山上"],"answer":0},
+      {"number":137,"text":"當氣體分子接近材料表面時被吸附，概分為物理吸附與化學吸附兩種。以下描述何者不正確？","options":["物理吸附為凡德瓦力作用","化學吸附牽涉電子轉移形成鍵結","物理吸附的能量比化學吸附還低","化學吸附可利用烘烤使氣體脫附"],"answer":3},
+      {"number":138,"text":"以下哪個氣體分子於常溫下吸附在金屬材料表面所滯留的時間最短？","options":["氫氣","水氣","氬氣","氧氣"],"answer":2},
+      {"number":139,"text":"渦輪分子幫浦的高速運轉靠對氣體分子的壓縮比來排氣，以下哪個氣體效能最低？","options":["水氣","氮氣","氫氣","氬氣"],"answer":2},
+      {"number":140,"text":"離子幫浦靠放電方式將氣體分子游離抽氣，則能夠啟動抽氣作用的最高氣壓為何？","options":["0.1 atm","0.1 mbar","0.01 Torr","0.01 Pa"],"answer":3},
+      {"number":141,"text":"旋翼(Vane)式油封幫浦可由一大氣壓抽氣，其排氣的原理在以下的答案中哪個不正確？","options":["靠油的黏滯性密封","靠油的高蒸氣壓","靠油潤滑轉子","靠油的高熱容量"],"answer":1},
+      {"number":142,"text":"乾式機械幫浦抽氣時因轉子間無油封的密封度，但較油封式幫浦有優勢，以下原因何者不正確？","options":["油氣會回流系統","油會變質","轉子不用散熱","製程產生的微塵較容易排除"],"answer":2},
+      {"number":143,"text":"以下哪一個幫浦可在一大氣壓抽氣？","options":["離子幫浦","冷凍幫浦","乾式幫浦","渦輪分子幫浦"],"answer":2},
+      {"number":144,"text":"一般高真空系統處在分子流狀態抽氣，以下哪個幫浦不適用？","options":["渦輪分子幫浦","冷凍幫浦","魯式幫浦","離子幫浦"],"answer":2},
+      {"number":145,"text":"以下哪個幫浦不抽氬氣？","options":["鈦昇華幫浦","魯式幫浦","離子幫浦","冷凍幫浦"],"answer":0},
+      {"number":146,"text":"冷凍幫浦對於氫氣的抽氣原理為：","options":["低溫冷凝","低溫捕獲","低溫吸附","化學吸附"],"answer":1},
+      {"number":147,"text":"下列何者不屬於機械幫浦運作方式？","options":["單旋轉閥門","分子篩吸收","噴流輔助","搖動活塞"],"answer":1},
+      {"number":148,"text":"那一種幫浦常用作高低真空的連接送風系統？","options":["魯氏幫浦","冷凍幫浦","吸收幫浦","濺射離子幫浦"],"answer":0},
+      {"number":149,"text":"一個密閉的真空系統若要知道內部是否為真空狀態，最好安裝何種真空計？","options":["熱導式真空計","離子真空計","冷陰極真空計","黏滯球真空計"],"answer":0},
+      {"number":150,"text":"真空系統中使用材料的選擇，以下何者與氣壓無關？","options":["材料蒸氣壓","表面釋氣率","表面粗糙度","材料導電度"],"answer":3},
+      {"number":151,"text":"電導引元件使用的絕緣陶瓷與金屬管或法蘭之間的銲接一般使用哪種方式？","options":["MIG銲接","TIG氬銲","真空硬銲(Brazing)","錫銲"],"answer":2},
+      {"number":152,"text":"真空軟管(Bellows)在真空系統中的用途，以下何者不正確？","options":["吸收熱變形","吸收安裝誤差","吸收法蘭螺孔旋轉對位之偏差","吸收接合法蘭面不平行的偏差"],"answer":2},
+      {"number":153,"text":"能夠靠與氣體分子產生化學吸附鍵結作用來達到抽氣效能的材料多為何種元素？","options":["鎢","鈦","銅","銀"],"answer":1},
+      {"number":154,"text":"真空法蘭封合的原理主要靠鎖螺絲逼緊密封接觸面以隔離大氣的氣體分子滲透到真空端。以下條件何者不正確？","options":["不能有棉絮毛髮","不能有徑向裂縫或缺口","不能有水漬","表面粗糙度不能大於1微米"],"answer":2},
+      {"number":155,"text":"下列何者是選擇鋁合金為真空腔體材料的缺點？","options":["銲接難易度","重量","磁性","加工速度"],"answer":0},
+      {"number":156,"text":"下列何種化學物質不用於真空元件之化學清洗？","options":["硝酸(HNO₃)","醋酸(CH₃COOH)","氫氧化鈉(NaOH)","氫氟酸(HF)"],"answer":1},
+      {"number":157,"text":"不鏽鋼CF法蘭，通常以下列哪一項為其墊圈？","options":["O環(O-ring)","鋁線","Helicoflex","無氧銅墊片(OFHC gasket)"],"answer":3},
+      {"number":158,"text":"以下哪一種幫浦組合可由一大氣壓抽氣並有機會達到超高真空？","options":["離子幫浦＋鈦昇華幫浦","渦輪分子幫浦＋乾式幫浦","冷凍幫浦＋離子幫浦","渦輪分子幫浦＋離子幫浦"],"answer":1},
+      {"number":159,"text":"真空系統要破真空到一大氣壓才能打開法蘭，應利用以下何種真空閥？","options":["閘閥","直角閥","可調漏氣閥","針閥"],"answer":2},
+      {"number":160,"text":"設計真空系統以達到預期的真空氣壓，以下何種因素是關鍵？","options":["幫浦抽氣速率","真空材料表面釋氣率","真空計測量範圍","真空腔透氣率"],"answer":1},
+      {"number":161,"text":"使用氣動真空閥的好處，以下何者不正確？","options":["停電時可自動關閉保護真空系統","設計連鎖控制邏輯自動監控","不需要電力驅動","避免人為的誤動作操控"],"answer":2},
+      {"number":162,"text":"超高真空系統以使用全金屬的材料為主，其原因以下何者不正確？","options":["要耐高溫烘烤","表面釋氣率低","蒸氣壓低","好加工成型"],"answer":3},
+      {"number":163,"text":"氣壓增建法(Pressure Buildup Method)實驗的公式為：","options":["Q = C (P1-P2)","Q = V (dP/dt)","Q = 2CL (Pₗ-P₀)","Q = SP"],"answer":1},
+      {"number":164,"text":"真空系統由一大氣壓開始抽真空到後來氣壓下降變慢，要花十倍的時間氣壓才減為1/10，此抽氣趨勢的主要原因為何？","options":["系統漏氣","腔體內水釋氣","材料表面擴散釋氣","腔體滲透"],"answer":1},
+      {"number":165,"text":"維護真空系統要充填氣體到一大氣壓時，最好使用何種氣體？","options":["壓縮空氣","超高氮氣","氬氣","氦氣"],"answer":1},
+      {"number":166,"text":"下列對真空度的描述何者是正確的？","options":["高真空表示高壓力","低真空表示真空系統中氣體分子較少","低真空表示低壓力","高真空表示低壓力"],"answer":3},
+      {"number":167,"text":"下面對於真空壓力單位的描述何者錯誤？","options":["1 mbar = 1.33 Torr","1 mbar = 100 Pa","1 Torr = 133 Pa","1 atm = 1013 mbarr"],"answer":0},
+      {"number":168,"text":"下面對於一大氣壓(1 atm)的描述何者錯誤？","options":["1 atm = 760 mmHg","1 atm = 1013 mbar","1 atm = 133 Pa","1 mbar = 9.87E-4 atm"],"answer":2},
+      {"number":169,"text":"在760至100 Torr間真空度為何？","options":["高真空","中度高真空","中度真空","低真空"],"answer":3},
+      {"number":170,"text":"小於10⁻⁷ Pa的真空度一般稱之為何？","options":["超高真空","高真空","中度真空","低真空"],"answer":0},
+      {"number":171,"text":"以動量移轉來輸送氣體的幫浦為何？","options":["低溫幫浦","渦輪分子幫浦","迴旋翼式幫浦","馬達"],"answer":1},
+      {"number":172,"text":"下列何種幫浦為吸附型真空幫浦？","options":["渦輪分子幫浦","油迴轉幫浦","低溫幫浦","油擴散幫浦"],"answer":2},
+      {"number":173,"text":"下列何種幫浦為機械式真空幫浦？","options":["離子幫浦","低溫幫浦","油擴散幫浦","魯式幫浦"],"answer":3},
+      {"number":174,"text":"在真空系統中抽氣速率下降的原因可能為何？","options":["漏氣發生","已達較高之真空度","加入反應氣體於腔體內","以上皆是"],"answer":0},
+      {"number":175,"text":"做為初始真空(粗真空)的抽氣幫浦為？","options":["機械幫浦","擴散幫浦","渦輪式幫浦","以上皆非"],"answer":0},
+      {"number":176,"text":"冷凍幫浦為提高抽氣效果，以下何者不是其採用的作用機制？","options":["低溫壓縮","低溫捕獲","低溫吸附","低溫冷凝"],"answer":0},
+      {"number":177,"text":"下圖為一真空幫浦之抽氣速率曲線，依據其特性曲線，請問該類型幫浦適用於哪個階段的真空抽氣程序？","options":["中低真空","高真空","超高真空","以上皆可"],"answer":0},
+      {"number":178,"text":"下圖為一真空幫浦抽氣速率曲線，依據其特性曲線，請問該類型幫浦適用於哪個階段的真空抽氣程序？","options":["粗略真空","中度真空","高真空","以上皆可"],"answer":2},
+      {"number":179,"text":"高真空系統設計時，在進行真空幫浦之形式與大小之選用時，下列何者不是需要考慮的因素？","options":["產品的形狀與尺寸","真空度範圍","真空腔體尺寸大小","考量製程特性"],"answer":0},
+      {"number":180,"text":"真空計為能測量低於大氣壓力之氣體壓力的裝置，而部分的壓力顯示與氣體性質有關，請問下列何種真空計之壓力顯示與氣體性質有關？","options":["壓力天平","液位壓力計","熱傳導真空計","壓縮式真空計"],"answer":2},
+      {"number":181,"text":"用來量測高真空及超高真空的真空計為何？","options":["包登管式真空計","派蘭尼真空計","熱電偶真空計","離子真空計"],"answer":3},
+      {"number":182,"text":"在真空鍍膜製程應用中，適合選擇何種類型的真空計作為製程真空度的控制？","options":["派蘭尼真空計","離子真空計","電容式真空計","熱電偶真空計"],"answer":2},
+      {"number":183,"text":"真空計的校正方法中之比較校正法是以參考真空計作為標準器來與待校真空計做比較性的量測比對。請問下列何者真空計不適合做為真空標準器？","options":["電容式真空計","熱傳導真空計","轉球式真空計","離子真空計"],"answer":1},
+      {"number":184,"text":"真空系統設計時在材料選用上，下列何者特性不屬於材料本質的真空性能？","options":["材料的滲透","氣體分子的擴散","表面逸氣","表面吸附"],"answer":3},
+      {"number":185,"text":"真空系統結構元件，如腔體、管件等，在下列選項中，何者不是主要的要求項目？","options":["低蒸氣壓","加工容易","氣密性","多孔性結構"],"answer":3},
+      {"number":186,"text":"一般條件下，金屬的蒸氣壓都很低，但下列何種金屬因在低壓高溫下具有較高的蒸氣壓而不適用於真空系統中？","options":["鋁","鋅","銅","鎳"],"answer":1},
+      {"number":187,"text":"橡膠彈性佳，是真空中可拆卸封合材料的最佳選擇之一，除了彈性之外需選用含硫少、耐油，並適用於一定工作溫度範圍之材質，下列何種真空橡膠材料適用於高溫的高真空環境？","options":["矽膠(Silicons)+C35","維通(Viton)","天然橡膠","硝酸基橡膠(Nitrile)"],"answer":1},
+      {"number":188,"text":"在不考慮漏氣率時，影響超高真空系統真空度之氣體主要來源為真空腔體表面之逸氣，超高真空系統需要","options":["使用低逸氣率材料","光滑表面之材料","減少不必要之表面","以上皆是"],"answer":0},
+      {"number":189,"text":"在不考慮漏氣率時，影響超高真空系統真空度之氣體主要來源為真空腔體表面之逸氣，因此下列何種形狀之真空腔體適合於超高真空系統？","options":["球形","圓柱形","矩形","以上均可"],"answer":3},
+      {"number":190,"text":"使用於超高真空系統之材料，除了一般真空系統須考量的因素，如機械強度、易加工銲接、耐酸鹼之外，更須符合低逸氣率及耐高溫烘烤，下列何種材料不適用於超高真空系統？","options":["不鏽鋼","碳鋼","鋁","銅"],"answer":1},
+      {"number":191,"text":"用於永久封合之真空銲接技術與一般機械工件銲接有所不同，材料之封合效果、蒸氣壓、滲漏、逸氣以及氣體包陷等問題，均是真空永久封合的主要考慮因素。請問下列的真空銲接方式何者錯誤？","options":["示意圖A（見附圖）","示意圖B（見附圖）","示意圖C（見附圖）","示意圖D（見附圖）"],"answer":1},
+      {"number":192,"text":"真空封合之可拆卸封合又可分為靜態封合與動態封合，請問下列何種材料不適合應用於真空之靜態封合？","options":["銅","不鏽鋼","鋁","金"],"answer":1},
+      {"number":193,"text":"真空系統中除永久性製程氣體例如氮、氧、氫、氬等造成的真空負荷外，一般常見的氣體負荷為蒸氣壓包括水或溶劑。若在一般環境下於真空系統中置入一杯水，並開始抽真空，請問在水還沒有全部消失之前，此時的真空值可能會是多少？","options":["760 mmHg","0.1 Pa","25 mbar","5 mTorr"],"answer":2},
+      {"number":194,"text":"真空系統中材料表面氣體的釋放其原因包括表面受熱脫附、擴散作用及材料本身受激發等。下圖為典型的氣壓與抽氣時間的變化曲線，請問擴散作用會發生在哪個階段？","options":["(a)","(b)","(c)","(d)"],"answer":2},
+      {"number":195,"text":"真空系統造成漏氣的原因包括實漏、虛漏及逸氣。漏氣率通常以漏氣孔漏入氣體的氣流通量來表示，其單位為：","options":["m³/hr","Torr-Liter/sec","sccm","Liter/sec"],"answer":1},
+      {"number":196,"text":"可以感測氣體分壓的質譜儀可用來做為真空系統檢漏的儀器，下列何種是常用來做為真空測漏使用的氣體？","options":["H₂","He","Ar","N₂"],"answer":1},
+      {"number":197,"text":"真空系統中材料表面氣體的釋放，通稱為釋氣或逸氣(outgassing)，對一般金屬材料而言，主要的釋氣來源為表面脫附以及…","options":["蒸發","滲透作用","擴散作用","溶解作用"],"answer":2},
+      {"number":198,"text":"物質在另一物質中因濃度不同而產生的遷移現象，在真空壁與真空中的氣體分子濃度有一梯度分布，此時濃度梯度會驅使壁中的分子或原子遷移至表面，此作用稱為","options":["擴散作用","遷移現象","滲透作用","溶解現象"],"answer":0},
+      {"number":199,"text":"真空系統中材料表面氣體的釋放，通稱為釋氣或逸氣(outgassing)，請問下列何者不是影響氣體釋氣率的因素？","options":["表面粗糙度","材料密度","通入氣體的乾燥度","表面處理方法"],"answer":1},
+      {"number":200,"text":"真空的定義為何？","options":["密閉容器內的壓力＜一大氣壓","密閉容器內的壓力＝一大氣壓","密閉容器內的壓力＞一大氣壓","密閉容器內的壓力＜1000 torr"],"answer":0},
+      {"number":201,"text":"國際真空壓力單位使用的真空單位為何？","options":["Pa","Torr","mbar","atm"],"answer":0},
+      {"number":202,"text":"真空壓力的計算中，下列何者非等值換算單位？","options":["1 atm","760 torr","750 mbar","1.013×10⁵ Pa"],"answer":2},
+      {"number":203,"text":"當真空壓力下降，有一部分氣流轉變成分子氣流，而剩下的部分仍維持在黏滯氣流，此氣流為何種氣流？","options":["黏滯流","層流","過渡流","分子流"],"answer":2},
+      {"number":204,"text":"真空中，定義為黏滯氣流(Viscous Flow)的條件為何？","options":["氣體的平均自由徑<<儀器的主要尺寸","儀器的主要尺寸<<氣體的平均自由徑","氣體的平均自由徑>>儀器的主要尺寸","氣體的平均自由徑=儀器的主要尺寸"],"answer":0},
+      {"number":205,"text":"當氣體分子之間無互相作用，且相遇時為彈性碰撞，碰撞作用遵循動能守恆與動量守恆定律，同時氣體分子與容器器壁碰撞的機會較互相之間碰撞的機會為大。以上敘述為何種氣流狀態？","options":["紊流","分子流","過渡流","層流"],"answer":1},
+      {"number":206,"text":"在真空抽氣系統中，何者會影響氣體流動與抽氣速率的大小？","options":["真空油","溫度","氣導","氣體種類"],"answer":2},
+      {"number":207,"text":"真空抽氣系統中，氣體通量(Q)定義為？","options":["每單位面積內通過固定平面的氣體量","每單位體積內通過固定平面的氣體量","每單位長度內通過固定平面的氣體量","每單位時間內通過固定平面的氣體量"],"answer":3},
+      {"number":208,"text":"對一個真空系統而言，下列何者是主要的氣體來源？","options":["漏氣","逸氣","滲透","以上皆是"],"answer":3},
+      {"number":209,"text":"下列何者為儲氣式幫浦？","options":["活塞式幫浦","渦輪分子幫浦","冷凍幫浦","渦卷幫浦"],"answer":2},
+      {"number":210,"text":"選用下列何種幫浦組合可以達到中度真空？","options":["乾式幫浦＋擴散幫浦","擴散幫浦＋冷凍幫浦","冷凍幫浦＋渦輪分子幫浦","擴散幫浦＋渦輪分子幫浦"],"answer":0},
+      {"number":211,"text":"假設在不受氣體分子影響的真空中，羽毛與保齡球何者會先落下？","options":["羽毛","保齡球","兩者同時落下","兩者都漂浮"],"answer":2},
+      {"number":212,"text":"真空系統中，高真空所使用的真空計為下列何者？","options":["離子真空計","熱電偶真空計","派藍尼真空計","液位壓力計"],"answer":0},
+      {"number":213,"text":"到達高真空系統(10E-6 Torr)所需的真空計組合為何？","options":["熱電偶真空計＋派藍尼真空計","熱電偶真空計＋冷陰極真空計","派藍尼真空計＋壓力天平","鮑登壓力計(Bourdon gauge)＋派藍尼真空計"],"answer":1},
+      {"number":214,"text":"下列哪一種真空幫浦具有油氣污染的疑慮而須加設油氣捕捉陷阱","options":["擴散幫浦","渦輪分子幫浦","冷凍幫浦","乾式幫浦"],"answer":0},
+      {"number":215,"text":"真空度單位的定義為何？","options":["力/單位面積","力/單位體積","力/單位時間","力/單位長度"],"answer":0},
+      {"number":216,"text":"抽氣速率單位的定義為何？","options":["體積/時間","力/(體積*時間)","力/時間","力/面積"],"answer":0},
+      {"number":217,"text":"1 Torr的電容真空計代表含意為何？","options":["可量測的最小壓力值為1 Torr","可量測的壓力值為1 Torr向左右延伸","可量測到的平均壓力為1 Torr","可量測的最大壓力值為1 Torr"],"answer":3},
+      {"number":218,"text":"波以爾定律為何？","options":["PV = K","PV = nRT","V = KT","PV = RT"],"answer":0},
+      {"number":219,"text":"真空計主要是測量何種訊號並直接或間接得到壓力？","options":["溫度","水氣","氣體分子數目","電位差"],"answer":2},
+      {"number":220,"text":"下列何者為間接式量測真空計？","options":["離子真空計","包登管真空計","電容真空計","壓縮式真空計"],"answer":0},
+      {"number":221,"text":"真空幫浦中若幫浦液為油類，經長時間使用後造成油蒸氣回流的現象，可用甚麼方式改善？","options":["改用水作為幫浦液","關掉幫浦","加裝冷凝阱","無須理會，待保養時再清潔即可"],"answer":2},
+      {"number":222,"text":"真空系統在抽氣過程中，下列何者氣體是以滲透過程進入真空容器中？","options":["氧氣","氫氣","氮氣","氬氣"],"answer":1},
+      {"number":223,"text":"真空系統中的抽氣過程會遇到釋氣(Outgassing)，請指出下列何者為釋氣？","options":["從真空容器外部跑進內部的氣體","從真空容器內部跑到容器外部的氣體","從真空幫浦流進真空容器的氣體","從真空容器內部跑出的氣體"],"answer":3},
+      {"number":224,"text":"下列何者不是釋氣的來源？","options":["油脂","水氣","真空腔體內的金屬","真空計"],"answer":3},
+      {"number":225,"text":"氣態之物質在一定溫度下所壓縮凝結的是？","options":["蒸氣壓","蒸氣","飽和蒸汽壓","逸氣"],"answer":1},
+      {"number":226,"text":"閥門在真空系統中的功能為何？","options":["控制氣體流通","銜接管路","隔絕熱","控制水流量"],"answer":0},
+      {"number":227,"text":"下列何者閥門控制方式是用氣壓的方式推擠閥門？","options":["蝴蝶閥","閘閥","截止閥","直通閥"],"answer":1},
+      {"number":228,"text":"一般在需要常破真空且可重複使用的封合材料為何？","options":["無氧銅","鋁合金","O型環(O-ring)","鎳合金"],"answer":2},
+      {"number":229,"text":"下列何者不是真空封合常用的材料？","options":["高分子","鋁","無氧銅","塑膠"],"answer":3},
+      {"number":230,"text":"下列何者是超高真空系統最常使用的封合方式？","options":["高分子","鋁","無氧銅","塑膠"],"answer":2},
+      {"number":231,"text":"下列何者為真空系統會用的永久接合？","options":["硬銲","玻璃與金屬接合","熔接","以上皆是"],"answer":3},
+      {"number":232,"text":"真空系統在不破真空的狀態下需要透過介質的引入方能驅動系統內的其他元件，謂之真空引入(feedthrough)，下列何者不屬於真空引入？","options":["機械運動引入","電引入","流體引入","聲音引入"],"answer":3},
+      {"number":233,"text":"真空腔體最常使用的材料為何？","options":["石英","304不鏽鋼","303不鏽鋼","陶瓷材料"],"answer":1},
+      {"number":234,"text":"真空幫浦對真空系統抽氣，這些被抽的氣體是為氣體負荷，下列何者不是真空系統的氣體負荷？","options":["水氣","灰塵","氫氣","油氣回流"],"answer":1},
+      {"number":235,"text":"下列何者是真空系統最常使用的視窗材質？","options":["高分子","玻璃","石英","塑膠"],"answer":2},
+      {"number":236,"text":"逸氣率之SI單位為何？","options":["W/m²","atm-cc/sec","torr-l/sec","Pa-m³/m²-sec"],"answer":3},
+      {"number":237,"text":"以下哪一種壓力範圍為高真空系統？","options":["760 - 1 Torr","1 - 10⁻³ Torr","10⁻³ - 10⁻⁷ Torr","10⁻⁷ - 10⁻¹⁰"],"answer":2},
+      {"number":238,"text":"應用於超高真空的腔體設計，一般是甚麼形狀居多？","options":["圓柱形","方形","圓形","橢圓形"],"answer":2},
+      {"number":239,"text":"半導體設備常用叢集式(clustered system)的製程腔體中，哪一個腔體是連接大氣與真空的？","options":["基板傳送室","基板載入/出室","表面分析室","製程室"],"answer":1},
+      {"number":240,"text":"一般應用於真空系統視窗的材料為何？","options":["石英","藍寶石","強化玻璃","黑曜石"],"answer":0},
+      {"number":241,"text":"下列哪一種真空幫浦適用於粗略真空？","options":["擴散幫浦","渦輪分子幫浦","冷凍幫浦","機械幫浦"],"answer":3},
+      {"number":242,"text":"一般真空腔體內部需要拋光，主要是考量何種原因？","options":["減低逸氣","避免熱被腔壁吸收","降低腔體內部氣流的阻力","避免因製程造成的污染"],"answer":0},
+      {"number":243,"text":"分子平均自由徑的定義為？","options":["氣體分子單次碰撞前所行走的距離","兩顆分子行走距離的平均值","氣體分子兩次碰撞之間的時間內經過路程的統計平均值","氣體分子撞擊到基板的距離"],"answer":2},
+      {"number":244,"text":"當系統壓力未達背景壓力時，即會測漏，下列何者是常用來進行中高真空測漏的方式？","options":["使用較稠性液體塗抹於待測件上，觀察是否產生泡沫","保壓法","氦氣測漏儀","系統壓力上升法"],"answer":2},
+      {"number":245,"text":"何種幫浦是利用動量移轉方式將動量轉移至傳輸的氣體上，以連續的方式將氣體由幫浦的進口傳至幫浦的出口？","options":["鈦昇華幫浦","渦輪分子幫浦","擴散幫浦","冷凍幫浦"],"answer":1},
+      {"number":246,"text":"如果將氣體加熱至極高溫或任其與高能量粒子相撞擊，電子可由原分子中釋出，形成一帶正負電粒子的集合體，稱為甚麼？","options":["電漿(Plasmas)","電弧","離子束","電子束"],"answer":0},
+      {"number":247,"text":"哪一種真空計主要採隔膜式之結構，並透過隔膜受力(壓力)之機械變形產生電容的變化且將其轉換為電子信號，再經由電子及數位電路將真空壓力感測值直接顯示出來？","options":["萊艙式真空計","機械式真空計","熱傳式真空計","電容式真空計"],"answer":3},
+      {"number":248,"text":"渦輪分子幫浦較適合長時間用於何種氣流狀態下？","options":["分子流","紊流","層流","過度流"],"answer":0},
+      {"number":249,"text":"在實際抽氣的過程中，當真空度達到中高真空時，氣壓下降的速率變得緩慢，主要的殘留氣體是甚麼？","options":["氦氣","氬氣","水氣","氮氣"],"answer":2},
+      {"number":250,"text":"當氣體分子撞擊真空腔表面時，有機會被捕捉於表面上形成吸附作用，其中具有較強的吸附作用為？","options":["物理吸附","化學吸附","熱吸附","電吸附"],"answer":1},
+      {"number":251,"text":"真空系統常使用低碳鋼、鋁與銅為主要材料，主要原因為何？","options":["氣體分子的滲透率很低","材質相較之下比較便宜","較易取得","具備好的加工特性"],"answer":0},
+      {"number":252,"text":"下列何者為真空幫浦抽氣速率的定義？","options":["氣體通量(Q)/體積(V)","氣體通量(Q)/面積(A)","氣體通量(Q)/時間(T)","氣體通量(Q)/壓力(P)"],"answer":3},
+      {"number":253,"text":"當一真空系統配置了一組可抽至高真空背景的真空幫浦，而該系統的幫浦其終極壓力由何種因素決定？","options":["氣體滲透率","真空幫浦的抽氣速率","抽氣時間","溫度"],"answer":0},
+      {"number":254,"text":"以下何者為粗略真空用的幫浦？","options":["擴散幫浦","離子幫浦","活塞式幫浦","冷凍幫浦"],"answer":2},
+      {"number":255,"text":"下列何者是係利用動量移轉方式(移動機械式以及高速氣流式)將動量轉移至傳輸的氣體上，以連續的方式將氣體由幫浦的進口傳至幫浦的出口？","options":["魯式幫浦","離子幫浦","鈦昇華幫浦","渦輪分子幫浦"],"answer":3},
+      {"number":256,"text":"下列幫浦中因長時間抽氣後何者需要做「再生」的動作？","options":["渦輪分子幫浦","擴散幫浦","冷凍幫浦","魯式幫浦"],"answer":2},
+      {"number":257,"text":"真空度量中，分成直接量測與間接量測，以下何者不屬於直接量測式真空計？","options":["波爾登真空計","膜盒真空計","電容真空計","離子真空計"],"answer":3},
+      {"number":258,"text":"高真空系統在設計上常會使用基板載入室，目的為何？","options":["減少製程腔體被污染的機會","基板需做表面處理","避免基板氧化","因主腔體尺寸太大，無法以人工方式置放基板"],"answer":0},
+      {"number":259,"text":"在射頻電漿系統中，電漿吸收射頻功率以維持放電現象，但隨著操作條件不同造成反射功率上升，因此可以用甚麼方式降低反射功率？","options":["加裝一磁場","可調式電阻","可調式阻抗匹配器","降低製程溫度"],"answer":2},
+      {"number":260,"text":"下列何者為閘閥(gate valve)的常用符號？","options":["符號A（見附圖）","符號B（見附圖）","符號C（見附圖）","符號D（見附圖）"],"answer":3},
+      {"number":261,"text":"請問下圖為何種真空計？","options":["熱導式真空計","分壓壓力計","冷陰極離子真空計","電容式真空計"],"answer":3},
+      {"number":262,"text":"在高真空幫浦抽至終極壓力時，此時腔體內所存在之氣體大多數以甚麼為主？","options":["氬氣","氫氣","氧氣","氮氣"],"answer":1},
+      {"number":263,"text":"下列何種幫浦在使用一段時間後需要做「再生」的動作？","options":["擴散幫浦","冷凍幫浦","離子幫浦","渦輪分子幫浦"],"answer":1},
+      {"number":264,"text":"不鏽鋼真空腔體在製程前，通常會加熱烘烤腔體，此步驟是為了什麼？","options":["達到製程的熱平衡","避免製程中的溫差造成損壞","去除氮氣","去除水氣"],"answer":3},
+      {"number":265,"text":"下列何者不適用於轉移標準器？","options":["機械式真空計","旋轉轉子式黏滯性真空計","離子真空計","電容式真空計"],"answer":0},
+      {"number":266,"text":"下列何者不是真空計比較校正系統的組成？","options":["校正室","真空幫浦抽氣系統","氣體引入與系統監測儀器","以上皆是"],"answer":3},
+      {"number":267,"text":"真空計在開始校正前，所需校正壓力點，由低至高，每一校正範圍至少取幾個校正點？","options":["0個","1個","2個","3個"],"answer":3},
+      {"number":268,"text":"下列何者較不容易影響到真空計校正量測的不確定度？","options":["真空計的氣導與方向性","溫度","壓力梯度","以上皆是"],"answer":3},
+      {"number":269,"text":"高度真空(High Vacuum)的氣壓範圍為何？","options":["1 atm–10² Pa","10²–10⁻¹ Pa","10⁻¹–10⁻⁷ Pa","10⁻⁷–10⁻¹⁰ Pa"],"answer":2},
+      {"number":270,"text":"超高真空(Ultrahigh Vacuum)的氣壓範圍為何？","options":["1 atm–10² Pa","10²–10⁻¹ Pa","10⁻¹–10⁻⁷ Pa","10⁻⁷–10⁻¹⁰ Pa"],"answer":3},
+      {"number":271,"text":"粗略真空(Low Vacuum)的氣壓範圍為何？","options":["1 atm–10² Pa","10²–10⁻¹ Pa","10⁻¹–10⁻⁷ Pa","10⁻⁷–10⁻¹⁰ Pa"],"answer":0},
+      {"number":272,"text":"渦輪分子幫浦的正常工作氣流為何？","options":["黏滯流","過渡流","分子流","亂流"],"answer":2},
+      {"number":273,"text":"離子真空計的正常工作氣流為何？","options":["黏滯流","過渡流","分子流","亂流"],"answer":2},
+      {"number":274,"text":"濺鍍的工作氣壓通常在那一個範圍？","options":["1 atm–10² Pa","10²–10 Pa","1–10⁻¹ Pa","10⁻²–10⁻³ Pa"],"answer":2},
+      {"number":275,"text":"同步加速器之電子儲存環與分子束磊晶的工作氣壓屬那一個範圍？","options":["10⁻²–10⁻³ Pa","10⁻⁴–10⁻⁵ Pa","10⁻⁶–10⁻⁷ Pa","10⁻⁷–10⁻⁸ Pa"],"answer":3},
+      {"number":276,"text":"下列哪種抽氣機組合之系統不合理？","options":["機械幫浦＋擴散幫浦","機械幫浦＋渦輪分子幫浦","渦輪分子幫浦＋濺射離子幫浦","鈦昇華幫浦＋吸收幫浦"],"answer":2},
+      {"number":277,"text":"高真空範圍內，以那種氣體為主？","options":["N₂","O₂","H₂","H₂O"],"answer":3},
+      {"number":278,"text":"以下何者為是？","options":["真空系統是指幫浦的串連","真空系統是一完善系統不需要加裝真空計辨識真空度","真空計在真空系統中是辨識真空度的重要指標","高真空計通常單獨使用"],"answer":2},
+      {"number":279,"text":"何謂真空的定義？","options":["一容器內的壓力低於一大氣壓","一容器中沒有任何的氣體","一容器中氣體密度小於2.5×10¹⁹ mol/cm³","一容器內的壓力高於一大氣壓"],"answer":0},
+      {"number":280,"text":"低真空範圍，欲縮短抽真空時間，何者最有效？","options":["更換較大抽速幫浦","增加另一顆幫浦","腔體加熱，降低表面釋氣量","增大管路氣導"],"answer":3},
+      {"number":281,"text":"超高真空系統多為球形腔體，其原因是，在相同的容積下？","options":["表面積最小","最易加工","成本最低","組裝容易"],"answer":0},
+      {"number":282,"text":"中度真空(Medium Vacuum)的氣壓範圍為何？","options":["1 atm～10² Pa","10²～10⁻¹ Pa","10⁻¹～10⁻⁷ Pa","10⁻⁷～10⁻¹⁰ Pa"],"answer":1},
+      {"number":283,"text":"在氣壓為10⁻⁴ Pa的真空環境下蒸鍍光學薄膜時，蒸鍍原子與真空氣體的平均自由徑(mean free path)接近那個數值？","options":["7 cm","70 cm","200 cm","7000 cm"],"answer":3},
+      {"number":284,"text":"一大氣壓(1 atm)以不同的壓力單位表示時，以下答案何者錯誤？","options":["760 Torr","1013 mbar","1333 Pa","1.03 kg/cm²"],"answer":2},
+      {"number":285,"text":"在直徑1米的真空腔中，抽真空到低於多少氣壓時氣體分子平均自由徑大於真空腔直徑？","options":["0.05 mTorr","0.5 mTorr","5 mTorr","50 mTorr"],"answer":0},
+      {"number":286,"text":"真空系統抽氣受到抽氣管路氣導的限制，以下答案中哪一個最嚴重？","options":["黏滯流","層流","過渡流","分子流"],"answer":3},
+      {"number":287,"text":"常溫下一根長100 cm、內徑4 cm真空圓管的氣導約為多少 L/s？","options":["1","10","100","1000"],"answer":1},
+      {"number":288,"text":"當抽真空到分子流狀態時，氣體分子在真空腔內壁往返碰撞運動直到進入幫浦才被抽除，此抽氣現象似乎不受幫浦抽氣速率大小的影響，稱為什麼限制？","options":["氣導","排氣","吸氣","氣流"],"answer":0},
+      {"number":289,"text":"常溫下的真空系統中氣體分子接近腔體材料表面時的運動，應如何描述較恰當？","options":["入射表面再反彈","入射表面再滲透","先吸附再脫附","吸附但不脫附"],"answer":2},
+      {"number":290,"text":"渦輪分子幫浦抽氣靠高速旋轉的葉片對氣體分子的壓縮比來排氣，以下哪個氣體效能最低？","options":["氫氣","水氣","氮氣","氬氣"],"answer":0},
+      {"number":291,"text":"當真空系統以100 L/s幫浦抽真空，但因系統有漏氣使得最低氣壓停留在2×10⁻⁷ mbar不再下降。則系統的漏氣率約為多少？","options":["1×10⁻⁵ mbar L/s","2×10⁻⁵ atm cc/s","4×10⁻⁵ Torr L/s","2×10⁻³ Pa m³/s"],"answer":1},
+      {"number":292,"text":"超高真空系統，依工作底壓分類，屬於","options":["760～1 Torr","1～10⁻³ Torr","10⁻³～10⁻⁹ Torr","<10⁻⁹ Torr"],"answer":3},
+      {"number":293,"text":"下列何者為真空腔體之設計要點？","options":["腔體的強度","極限/工作壓力與抽氣設計","操作溫度與製程氣體","以上皆是"],"answer":3},
+      {"number":294,"text":"下列何者為真空系統的氣體來源？","options":["材料的逸氣","材料的滲透","污染物的蒸發與昇華","以上皆是"],"answer":3},
+      {"number":295,"text":"為達最佳的有效系統抽氣速率，真空管路的氣導設計必須？","options":["大於真空幫浦抽氣速率","等於真空幫浦抽氣速率","小於真空幫浦抽氣速率","以上皆非"],"answer":0},
+      {"number":296,"text":"下列何者為真空幫浦選用的要點？","options":["有效的壓力範圍","極限壓力","抽氣速率","以上皆是"],"answer":3},
+      {"number":297,"text":"下列何種真空幫浦不適於中度真空系統？","options":["機械真空幫浦","擴散真空幫浦","乾式真空幫浦","渦卷真空幫浦"],"answer":1},
+      {"number":298,"text":"下列何種真空計的精確度最高，不受氣體特性的影響？","options":["派蘭尼真空計","離子真空計","電容式真空計","熱傳導真空計"],"answer":2},
+      {"number":299,"text":"下列何種為非壓力控制型的閥門？","options":["蝶閥","閘閥","鐘擺閥","直角閥"],"answer":0},
+      {"number":300,"text":"CF（Conflat Flange）形式的真空法蘭，以不鏽鋼法蘭配合無氧銅墊圈密封的方式，有什麼優點？","options":["不同材質可避免電化學反應黏死","熱膨脹係數相近避免烘烤後漏氣","兩者皆容易加工達到精度","兩者材料容易取得且成本低廉"],"answer":1},
+      {"number":301,"text":"真空系統欲充填乾燥氮氣破真空到一大氣壓時，以下哪一種真空閥不宜使用？","options":["可調式漏氣閥","直角閥","真空閘閥","針閥"],"answer":2},
+      {"number":302,"text":"以下材料哪一個熱導率最低？","options":["不鏽鋼","鋁合金","無氧銅","鈦合金"],"answer":3},
+      {"number":303,"text":"鋁合金材料用在真空系統的優點，以下哪一個錯誤？","options":["質量輕","無磁性","容易銲接","容易加工"],"answer":2},
+      {"number":304,"text":"以下哪一種幫浦的抽氣範圍最廣？","options":["魯式幫浦","離子幫浦","鈦昇華幫浦","渦輪分子幫浦"],"answer":3},
+      {"number":305,"text":"冷凍幫浦（Cryo-pump）最適合抽何種氣體？","options":["氫氣","水氣","氬氣","氦氣"],"answer":1},
+      {"number":306,"text":"真空計若安裝在幫浦附近其測量的氣壓會受何種因素影響？","options":["幫浦的抽氣速率","幫浦能抽的氣體","幫浦氣體回流","幫浦抽氣飽和"],"answer":1},
+      {"number":307,"text":"真空腔以化學清洗時，以下哪一個論述錯誤？","options":["鹼洗主要去油污","強酸清洗主要為洗去氧化層","去離子水超音波震盪可移除殘留油漬","酸洗無法清洗油污"],"answer":2},
+      {"number":308,"text":"真空腔的銲接是永久接合，則銲接造成漏氣的可能原因為何？","options":["環境溼度","銲道產生氣孔","表面氧化層未清除","以上皆是"],"answer":3},
+      {"number":309,"text":"真空烘烤過程中最容易漏氣的時段為何？","options":["升溫","高溫持（定）溫","降溫","長時間高溫烘烤"],"answer":2},
+      {"number":310,"text":"縮短抽真空時間，有哪些方式？","options":["增加幫浦數目","增大氣導","減少腔體表面釋氣量","以上皆是"],"answer":3},
+      {"number":311,"text":"超高真空系統多為球形腔體，是因為相同容積下","options":["表面積最小","最易加工","成本最低","組裝容易"],"answer":0},
+      {"number":312,"text":"低真空範圍，欲縮短抽真空時間，何者最有效？","options":["更換較大抽速幫浦","增加另一顆幫浦","腔體加熱，降低表面釋氣量","增大粗抽管路氣導"],"answer":3},
+      {"number":313,"text":"粗抽管路口徑超過多少 mm，即無管損問題？","options":["50","100","150","300"],"answer":3},
+      {"number":314,"text":"超高真空範圍內，高真空幫浦抽速以何者為主？","options":["N₂","O₂","H₂O","CO₂"],"answer":2},
+      {"number":315,"text":"相同口徑下，直線閥氣導比直角閥","options":["大","小","相同","視真空範圍而定"],"answer":0},
+      {"number":316,"text":"下列何者不是擴散幫浦特性？","options":["使用矽油","使用高轉速葉片","抽氣速率正比於管口面積","抽氣速率隨氣體種類改變"],"answer":1},
+      {"number":317,"text":"下列何者不屬於封閉式抽氣機？","options":["吸收幫浦","冷凍幫浦","搖動活塞機械幫浦","鈦昇華幫浦"],"answer":2},
+      {"number":318,"text":"下列何者是渦輪分子幫浦特性？","options":["使用冷表面","葉片在氣體排出處較密而氣體進入處較疏","於黏滯流領域運轉","屬於低真空抽氣機"],"answer":1},
+      {"number":319,"text":"何者非真空計常用的單位？","options":["Pa","Torr","mbar","atm"],"answer":3},
+      {"number":320,"text":"何者不是選擇真空計需考慮之選項？","options":["依照工作環境溫度","依照系統所需真空度","依照系統配置","依照緯度高低"],"answer":3},
+      {"number":321,"text":"何者非低真空計？","options":["離子真空計","熱電偶真空計","派藍尼真空計","真空錶"],"answer":0},
+      {"number":322,"text":"任何物質在真空中若不斷釋放出氣體或蒸氣，稱為？","options":["釋氣","融化","固化","儲氣"],"answer":0},
+      {"number":323,"text":"直徑50 cm的真空腔，當氣壓為0.1 mbar時，Knudsen number的大小數量級為","options":["0.01","0.1","1","10"],"answer":2},
+      {"number":324,"text":"氣導（conductance）與氣體分子質量的關係是","options":["成正比","成反比","成平方反比","開根號成反比"],"answer":3},
+      {"number":325,"text":"在10⁻⁶ mbar氣壓且黏著係數為1時，真空中材料表面覆蓋一層氣體分子約需多少秒？","options":["0.01","0.1","1","10"],"answer":2},
+      {"number":326,"text":"一真空腔暴露在一般環境下，從一大氣壓開始抽氣20分鐘後，真空中最多的殘留氣體是？","options":["N₂","O₂","H₂O","CO₂"],"answer":2},
+      {"number":327,"text":"以下哪一個幫浦可在一大氣壓抽氣？","options":["離子幫浦","冷凍幫浦","渦輪分子幫浦","以上皆非"],"answer":3},
+      {"number":328,"text":"以下哪種幫浦不僅不抽氬氣，而且還會產生CH₄？","options":["離子幫浦","冷凍幫浦","渦輪分子幫浦","結托幫浦"],"answer":3},
+      {"number":329,"text":"真空系統由一大氣壓開始抽真空到後來氣壓下降變慢，要花十倍的時間氣壓才減為1/10，此抽氣趨勢的主要原因為何？","options":["系統漏氣","腔體表面釋氣","材料內部氣體擴散釋氣","腔體滲透"],"answer":1},
+      {"number":330,"text":"在幫浦的操作上，以下敘述何者正確？","options":["測漏時將離子幫浦OFF","TMP因為有平衡設計，因此可在全速運轉下，導入氣體破真空","為了快速達到冷卻效果，擴散幫浦的油蒸氣加熱器開啟的次序在開腔體冷卻水之後","TMP可以在磁場環境下運轉"],"answer":0},
+      {"number":331,"text":"當真空系統以500 L/s幫浦抽真空，但因系統有漏氣使得最低氣壓停留在2×10⁻⁶ mbar不再下降。則系統的漏氣率約為多少？","options":["1×10⁻⁵ mbar L/s","1×10⁻³ atm cc/s","4×10⁻⁹ Torr L/s","4×10⁻³ Pa m³/s"],"answer":1},
+      {"number":332,"text":"超高真空所使用的Conflat金屬法蘭、金屬墊圈以及固定用的螺絲螺帽，必須耐多次烘烤而不漏氣，下述條件何者是對這幾種金屬材質的主要特性要求，必須具有相近的？","options":["彈性係數","熔點","硬度","熱膨脹係數"],"answer":3},
+      {"number":333,"text":"以下哪種金屬材料因蒸氣壓高而不適用於高真空及超高真空系統？","options":["鉛","錫","鋅","以上皆是"],"answer":3},
+      {"number":334,"text":"以下哪一種材料在真空in-situ烘烤後的熱釋氣率最差（高）？","options":["不鏽鋼","鋁合金","無氧銅","鈦合金"],"answer":0},
+      {"number":335,"text":"鋁合金材料用在真空系統有許多優點，以下哪個錯誤？","options":["質量輕","易加工","烘烤後釋氣率低","以上皆非"],"answer":3},
+      {"number":336,"text":"真空腔的銲接最好從內部銲接，原因為何？","options":["銲接較容易","避免假漏","不容易漏氣","不易變形"],"answer":1},
+      {"number":337,"text":"當真空系統要充填氣體到一大氣壓時，使用下列何種氣體破真空，可以縮短下次抽氣時間？","options":["周圍之空氣","水蒸汽","CO₂","不含水氣成份的氮氣"],"answer":3},
+      {"number":338,"text":"為了降低真空腔的釋氣率，化學清洗方法是一種非常有效的方法，以下哪一項並非化學清洗方法絕對必要的功能？","options":["減少表面粗糙度（增加亮度）","移除表面油污","去除被污染的氧化層","再形成乾淨且緻密具保護作用的氧化層"],"answer":0},
+      {"number":339,"text":"不鏽鋼CF法蘭，通常以下列哪一項為其墊圈？","options":["Viton-O環（O-ring）","鋁線","不鏽鋼墊片","無氧銅墊片"],"answer":3},
+      {"number":340,"text":"一般使用氦氣來測漏，下列原因何者不對？","options":["化學性惰性","分子小","背景氣體干擾低","較易操做"],"answer":3},
+      {"number":341,"text":"單位時間內流過真空系統中某一斷面的氣體分子數稱為？","options":["壓力","抽氣速率","氣導","氣流通量"],"answer":3},
+      {"number":342,"text":"下列何者不是放氣率的單位？","options":["毫巴・公升／秒","托爾・公升／秒","帕・立方米／秒","立方米／小時"],"answer":3},
+      {"number":343,"text":"評估一真空系統從起動至實際運作所需要的時間？","options":["抽真空時間","抽氣速率","氣導","氣流通量"],"answer":0},
+      {"number":344,"text":"下列何者不是真空系統的特徵？","options":["真空包含的壓力範圍很廣","高真空意味著真空壓力值很大","高度潔淨","材料在真空中的性質與在大氣中不同"],"answer":1},
+      {"number":345,"text":"真空系統內的氣體依靠哪一個元件移除？","options":["真空室","真空計","真空幫浦","閥"],"answer":2},
+      {"number":346,"text":"下列何者不是永久氣體？","options":["氮","氧","苯","氖"],"answer":2},
+      {"number":347,"text":"氣體分子在運動時各個分子在碰撞其他分子前所行走的距離的平均值稱為？","options":["黏滯性氣流","抽真空時間","路徑","平均自由徑"],"answer":3},
+      {"number":348,"text":"下列何者不是除氣及乾燥製程？","options":["必須處理大量的氣體、水蒸氣或有機物蒸氣","真空幫浦抽氣，隨時間約久，壓力越低","製程中所用的機件及襯墊等要用耐高溫材料","設計重點為真空幫浦僅用作維持抽氣系統中的空氣或氣體"],"answer":2},
+      {"number":349,"text":"下列何者不是分子流的特徵？","options":["氣體分子之間有互相碰撞的作用","氣體分子完全呈自由任意運動（random motion）的形態","氣體的平均自由徑≫儀器的主要尺寸","氣體分子漫步到真空幫浦而被抽入其中為抽氣的機制"],"answer":0},
+      {"number":350,"text":"物理氣相沉積薄膜設備，依真空系統分類，屬於","options":["粗略真空","中度真空","高／超高真空","極高真空"],"answer":2},
+      {"number":351,"text":"未烘烤的真空系統，主要殘留的氣體為？","options":["水蒸氣","氮氣","氧氣","氦氣"],"answer":0},
+      {"number":352,"text":"為達最佳的有效系統抽氣速率，真空管路的氣導設計必須？","options":["大於真空幫浦抽氣速率","等於真空幫浦抽氣速率","小於真空幫浦抽氣速率","以上皆非"],"answer":0},
+      {"number":353,"text":"下列何者為輔助真空幫浦能大幅縮短高真空系統至極限壓力的時間？","options":["機械真空幫浦","擴散真空幫浦","低溫水氣真空幫浦","渦輪分子幫浦"],"answer":2},
+      {"number":354,"text":"下列何種非真空控制閥門？","options":["蝶閥","閘閥","鐘擺閥","直角閥"],"answer":3},
+      {"number":355,"text":"下列何者不是漏氣率的單位？","options":["大氣壓・立方公分／秒（atm・cc/s）","托爾・公升／秒（Torr・l/s）","帕・米／秒（Pa・m/s）","毫巴・公升／秒（mbar・l/s）"],"answer":2},
+      {"number":356,"text":"［理想氣體定律］當抽氣達到1×10⁻⁶ Torr氣壓時，1立方公分（cc）體積中大約有多少個氣體分子？","options":["3千萬個","3億個","30億個","300億個"],"answer":3},
+      {"number":357,"text":"當一個真空系統抽氣達到分子流時，氣體分子的平均自由徑長度比真空腔的尺寸？","options":["長","短","一樣長","短很多"],"answer":0},
+      {"number":358,"text":"一個正方體保鮮罐，密封蓋子的長寬各10公分，內部抽真空後，需多大的力量才能開啟蓋子？","options":["70公斤","90公斤","110公斤","以上皆非"],"answer":2},
+      {"number":359,"text":"以下哪個辦法可以馬上判斷真空系統有漏氣？","options":["隔離幫浦測量氣壓上升速率","抽氣曲線斜率偏離-1變平（趨近0）","系統的最低氣壓","抽氣時間變長"],"answer":1},
+      {"number":360,"text":"以下哪個不是決定真空系統最低氣壓的因素？","options":["氣導","漏氣率","抽氣速率","釋氣率"],"answer":0},
+      {"number":361,"text":"直徑6 mm小孔的氣導約3.2公升／秒，換成直徑3 mm的小孔時氣導約多少公升／秒？","options":["1.6","1.2","0.8","0.4"],"answer":2},
+      {"number":362,"text":"真空腔安裝一個500公升／秒的抽氣幫浦其連接管的氣導約500公升／秒，則系統有效抽氣速率約為多少公升／秒？","options":["50","250","500","1000"],"answer":1},
+      {"number":363,"text":"要改善圓管的氣導，增大管內徑為兩倍，則氣導增加？","options":["1倍","2倍","4倍","8倍"],"answer":2},
+      {"number":364,"text":"哪一個鍍膜方式不屬於真空鍍膜？","options":["電鍍","蒸鍍","濺鍍","磊晶"],"answer":0},
+      {"number":365,"text":"真空系統在一大氣壓下要有最高的抽氣速率，以下哪個幫浦較適合？","options":["離子幫浦","魯式幫浦","渦輪分子幫浦","乾式機械幫浦"],"answer":3},
+      {"number":366,"text":"以下那個真空計可測量5×10⁻⁴ mbar的真空度？","options":["電容式","熱導式","冷陰極式","熱游離式"],"answer":2},
+      {"number":367,"text":"銲接真空腔體若在內外兩側都銲接密封，則容易產生那個問題？","options":["假漏","真漏","滲透","擴散"],"answer":0},
+      {"number":368,"text":"一般超高真空不鏽鋼法蘭接合時常用那種墊圈？","options":["不鏽鋼墊圈","橡皮墊圈","O-ring","無氧銅墊圈"],"answer":3},
+      {"number":369,"text":"真空腔採用化學清洗時，其中酸洗的目的為何？","options":["洗去表面油質","表面拋光","去除表面氧化層","形成保護膜層"],"answer":2},
+      {"number":370,"text":"那種材料不適合用於真空腔的電性絕緣？","options":["陶瓷","PEEK","鈦","玻璃"],"answer":2},
+      {"number":371,"text":"那個幫浦不抽氦氣？","options":["離子幫浦","鈦昇華幫浦","冷凍幫浦","渦輪分子幫浦"],"answer":1},
+      {"number":372,"text":"那個真空元件不用到異質金屬銲接？","options":["玻璃視窗","電導引","機械導引","真空計"],"answer":2},
+      {"number":373,"text":"真空系統中要產生電漿，以下那個元件不能少？","options":["冷凍幫浦","機械導引","玻璃視窗","電導引"],"answer":3},
+      {"number":374,"text":"真空腔設計的考慮因素，以下哪個不需要？","options":["材料","結構","變形","測漏"],"answer":3},
+      {"number":375,"text":"當真空系統需與外界隔離維持密閉抽氣時，以下哪個元件不需要？","options":["閥門","吸附幫浦","機械幫浦","真空計"],"answer":2},
+      {"number":376,"text":"真空系統在一大氣壓下要有最高的抽氣速率，以下哪個幫浦較佳？","options":["離子幫浦","渦輪分子幫浦","冷凍幫浦","乾式幫浦"],"answer":3},
+      {"number":377,"text":"以下哪個不是真空腔銲接後的檢驗項目？","options":["潔淨","測漏","尺寸","目測檢視"],"answer":0},
+      {"number":378,"text":"那種材料不適合用於真空腔的電性絕緣？","options":["玻璃","銅","Viton","陶瓷"],"answer":1},
+      {"number":379,"text":"那個不是真空法蘭接合時常用的密封墊圈？","options":["Gasket墊圈","無氧銅墊圈","O-ring墊圈","Washer墊圈"],"answer":3},
+      {"number":380,"text":"真空系統支架只有一個定位固定點，其他支架為配合固定，為何不能多幾個固定點？","options":["不方便測量","法蘭會漏氣","安裝困難","支架難鎖緊"],"answer":1},
+      {"number":381,"text":"下圖內真空符號1,2,3,4，何者是代表真空幫浦組合？","options":["1,2","1,3","1,4","2,3"],"answer":2},
+      {"number":382,"text":"真空系統中要產生電漿，以下那個元件不必要？","options":["質譜儀","機械幫浦","電導引","漏氣閥"],"answer":0},
+      {"number":383,"text":"下列何者不是抽氣速率的單位？","options":["大氣壓力・立方厘米／分","公升／秒","立方厘米／秒","立方米／小時"],"answer":0},
+      {"number":384,"text":"下列何者是單一魯式幫浦真空能力範圍？","options":["10⁻¹ torr～10⁻² torr","10⁻³ torr～10⁻⁴ torr","10⁻⁵ torr～10⁻⁶ torr","10⁻⁶ torr～10⁻⁷ torr"],"answer":0},
+      {"number":385,"text":"渦輪分子幫浦構造有哪些類型","options":["雙轉子水平式","單轉子垂直式","兩者皆是","以上皆非"],"answer":2},
+      {"number":386,"text":"冷凍幫浦中活性碳功能的特徵","options":["冷凝器降溫用","再生加熱用","吸附不易凝結氣體如He、H₂等","防止油污"],"answer":2},
+      {"number":387,"text":"下列何者是渦輪分子幫浦特性","options":["使用冷表面","葉片在氣體排出處較密而氣體進入處較疏","於黏滯流領域運轉","屬於低真空抽氣機"],"answer":1},
+      {"number":388,"text":"下列對濺射離子幫浦之敘述何者錯誤","options":["屬於開放式抽氣機","添加磁場設計","桶狀陽極設計","不可在大氣壓下操作"],"answer":0},
+      {"number":389,"text":"下列何種幫浦是高真空幫浦","options":["魯氏幫浦","渦輪分子幫浦","機械幫浦","吸附幫浦"],"answer":1},
+      {"number":390,"text":"下列何者屬於機械幫浦運作方式","options":["離子幫浦","分子篩吸附","擴散幫浦","迴轉幫浦"],"answer":3},
+      {"number":391,"text":"魯氏幫浦須配合下列哪一種幫浦組合成為低真空抽氣系統","options":["迴轉幫浦","冷凍幫浦","吸收幫浦","濺射離子幫浦"],"answer":0},
+      {"number":392,"text":"下列何者是擴散幫浦特性","options":["抽氣速率正比於管口直徑","使用高轉速葉片","使用矽油","抽氣速率不隨氣體種類改變"],"answer":2},
+      {"number":393,"text":"下列何者不是渦輪分子幫浦特性","options":["使用冷表面","葉片在氣體排出處較密而氣體進入處較疏","於分子流領域運轉","屬於高真空抽氣"],"answer":0},
+      {"number":394,"text":"下列何者不屬於開放式抽氣機","options":["渦輪分子幫浦","渦卷幫浦","搖動活塞機械幫浦","鈦昇華幫浦"],"answer":3},
+      {"number":395,"text":"下列對濺射離子幫浦之敘述何者正確","options":["屬於開放式抽氣機","需要矽油","桶狀陽極設計","可從大氣壓下開始抽氣"],"answer":2},
+      {"number":396,"text":"下列何者是冷凍幫浦的抽氣方式之一","options":["以高分子量液體與氣體碰","吸附","以鈦表面捕捉","改變動量"],"answer":1},
+      {"number":397,"text":"下列何者是擴散幫浦使用冷阻板的目的","options":["防止油氣回流","造價增加","矽油噴流加速","增加抽氣速率"],"answer":0},
+      {"number":398,"text":"下列哪種抽氣機組合之系統是合理的","options":["機械幫浦＋渦卷幫浦","機械幫浦＋渦輪分子幫浦","渦輪分子幫浦＋濺射離子幫浦","鈦昇華幫浦＋NEG"],"answer":1},
+      {"number":399,"text":"下列何者是擴散幫浦使用冷阻板的效應","options":["氣體回流增加","造價降低","矽油噴流減速","抽氣速率下降"],"answer":3},
+      {"number":400,"text":"下列何種幫浦不是高真空幫浦","options":["擴散幫浦","渦輪分子幫浦","機械幫浦","冷凍幫浦"],"answer":2},
+      {"number":401,"text":"下列何者不屬於機械幫浦運作方式","options":["單旋轉滑翼","分子篩吸收","噴流輔助","搖動活塞"],"answer":1},
+      {"number":402,"text":"下列何者不是擴散幫浦特性","options":["使用矽油","使用高轉速葉片","抽氣速率正比於管口面積","抽氣速率隨氣體種類改變"],"answer":1},
+      {"number":403,"text":"下列何者不屬於封閉式抽氣機","options":["吸收幫浦","冷凍幫浦","搖動活塞機械幫浦","鈦昇華幫浦"],"answer":2},
+      {"number":404,"text":"以下哪一種方式不能達到高度真空？","options":["乾式幫浦+渦輪分子幫浦","乾式幫浦+冷凍幫浦","乾式幫浦+擴散幫浦","以上皆非"],"answer":3},
+      {"number":405,"text":"有機會到達超高真空所需的高真空幫浦","options":["渦輪分子幫浦","擴散幫浦","旋片幫浦","魯式幫浦"],"answer":0},
+      {"number":406,"text":"到達高真空系統所需的真空計組合為何？","options":["熱電偶真空計+派藍尼真空計","熱電偶真空計+冷陰極真空計","派藍尼真空計","真空錶+派藍尼真空計"],"answer":1},
+      {"number":407,"text":"何者非真空計常用的單位","options":["Pa","Torr","mbar","atm"],"answer":3},
+      {"number":408,"text":"S.I.制使用的真空單位","options":["Pa","Torr","mbar","atm"],"answer":0},
+      {"number":409,"text":"到達高真空系統所需的真空計組合為何","options":["熱電偶真空計+派藍尼真空計","熱電偶真空計+冷陰極真空計","派藍尼真空計+真空錶","派藍尼真空計+電容式真空計"],"answer":1},
+      {"number":410,"text":"下列哪一種真空幫浦具有油氣污染的疑慮而須加設油氣捕捉陷阱","options":["擴散幫浦","渦輪分子幫浦","冷凍幫浦","乾式幫浦"],"answer":0},
+      {"number":411,"text":"濺鍍時是採用哪種氣體來產生電漿","options":["Ar","N₂","H₂","O₂"],"answer":0},
+      {"number":412,"text":"破真空一般是採用哪種氣體","options":["Ar","N₂","H₂","He"],"answer":1},
+      {"number":413,"text":"抽氣速率單位的定義為何","options":["體積/時間","力/(體積*時間)","力/時間","面積/時間"],"answer":0},
+      {"number":414,"text":"漏氣率單位的定義為何","options":["氣壓/時間","(氣壓*體積)/時間","體積/時間","氣體密度/時間"],"answer":1},
+      {"number":415,"text":"何者非真空系統用材料","options":["水","金屬","石英","橡膠"],"answer":0},
+      {"number":416,"text":"何者非永久性封合","options":["熔銲","彈性體襯墊封合","錫銲","銅銲"],"answer":1},
+      {"number":417,"text":"高溫燈絲放出熱電子被加速後與氣體分子碰撞而將其離子化。離子進入質譜儀後依其荷質比分離，最後經由偵測器將離子訊號轉換為電子訊號，得到質譜圖。藉由質譜圖我們可以分析腔體中氣體種類與數量。上述為何種儀器？","options":["派藍尼真空計","質流量計","真空錶","殘餘氣體分析儀"],"answer":3},
+      {"number":418,"text":"任何物質在真空中若不斷釋放出氣體或蒸氣，稱為","options":["釋氣","融化","固化","儲氣"],"answer":0},
+      {"number":419,"text":"下列何者是選擇鋁合金為真空腔體材料的缺點","options":["銲接難易度","重量","磁性","加工速度"],"answer":0},
+      {"number":420,"text":"下列何者不是常用於真空中的非金屬材料","options":["玻璃(Pyrex、石英、藍寶石等)","FRP","陶瓷(氧化鋁等)","O環(Viton等)"],"answer":1},
+      {"number":421,"text":"下列何種化學物質不用於真空元件之化學清洗","options":["硝酸(HNO₃)","醋酸(CH₃COOH)","氫氧化鈉(NaOH)","氫氟酸(HF)"],"answer":1},
+      {"number":422,"text":"不銹鋼CF法蘭，通常以下列哪一項為其墊圈？","options":["O環(O-ring)","鋁線","Helicoflex","無氧銅墊片(OFHC gasket)"],"answer":3},
+      {"number":423,"text":"下列哪一項接合方式，常用於金屬真空腔體本身之製作？","options":["真空膠黏合","爆接","TIG(氬銲)","真空硬銲"],"answer":2},
+      {"number":424,"text":"下列哪一個元素不適合用在真空系統中？","options":["鋁","銅","鈦","鋅"],"answer":3}
+    ];
+    const DEFAULT_CHAPTERS_116 = [{"id":"1","name":"真空基礎與氣體性質","questionNumbers":[23,25,26,27,31,42,43,45,46,48,49,50,51,52,53,54,55,56,57,58,59,70,71,85,86,87,88,89,90,91,92,93,101,102,104,106,107,108,109,110,114,115,116,117,126,127,128,129,131,132,133,134,135,136,137,138,150,160,162,164,165,166,167,168,169,170,184,185,186,188,189,193,194,195,197,198,199,200,201,202,203,204,205,206,207,208,211,215,216,218,222,223,224,225,234,236,237,238,242,243,249,250,252,253,262,264,269,270,271,275,277,279,280,281,282,283,284,285,286,287,288,289,292,293,294,295,309,310,311,312,313,314,322,323,324,325,326,329,333,337,341,342,343,344,346,347,349,351,352,356,357,358,360,361,362,363,383,408,412,413,418,424]},{"id":"2","name":"真空幫浦","questionNumbers":[67,68,69,82,94,95,96,97,105,111,113,118,119,120,121,130,139,140,141,142,143,144,145,146,147,148,153,158,171,172,173,175,176,177,178,179,209,210,214,221,241,245,248,254,255,256,263,272,276,290,296,297,304,305,316,317,318,327,328,330,345,353,365,371,375,376,381,384,385,386,387,388,389,390,391,392,393,394,395,396,397,398,399,400,401,402,403,404,405,410]},{"id":"3","name":"真空計與壓力量測","questionNumbers":[1,2,3,18,19,44,47,98,99,100,122,123,124,149,180,181,182,183,212,213,217,219,220,247,257,261,265,266,267,268,273,278,298,306,319,320,321,366,406,407,409,417]},{"id":"4","name":"真空材料與元件","questionNumbers":[4,5,6,7,8,9,10,11,12,22,24,28,29,30,32,33,34,35,36,37,38,39,40,41,72,73,74,75,76,77,78,112,151,152,154,155,156,157,159,161,187,190,191,192,226,227,228,229,230,231,232,233,235,240,251,260,299,300,301,302,303,307,308,315,332,334,335,336,338,339,354,367,368,369,370,372,374,377,378,379,380,415,416,419,420,421,422,423]},{"id":"5","name":"真空系統與抽氣管路","questionNumbers":[79,81,103,163,174,348,359]},{"id":"6","name":"真空測漏與故障診斷","questionNumbers":[80,83,84,125,196,244,291,331,340,355,414]},{"id":"7","name":"光學薄膜、鍍膜與電漿","questionNumbers":[13,14,15,16,17,20,21,60,61,62,63,64,65,66,239,246,258,259,274,350,364,373,382,411]}];
+    // The same figures have different question numbers in the two editions.
+    const figureNumbers116 = {"177":187,"178":188,"191":201,"194":204,"260":270,"261":271,"381":391};
+    for(const [target,original] of Object.entries(figureNumbers116)){
+      DEFAULT_BANK_116[Number(target)-1].image=DEFAULT_BANK_115.find(q=>q.number===original).image;
+    }
+
     const YEAR_BANKS_KEY="tc-vacuum-question-banks-by-year-v1",ACTIVE_BANK_YEAR_KEY="tc-vacuum-active-bank-year-v1";
     let SAVED_YEAR_BANKS={},CURRENT_YEAR="115";
     try{const stored=JSON.parse(localStorage.getItem(YEAR_BANKS_KEY)||"{}");if(stored&&typeof stored==="object"&&!Array.isArray(stored))SAVED_YEAR_BANKS=stored;CURRENT_YEAR=localStorage.getItem(ACTIVE_BANK_YEAR_KEY)==="116"?"116":"115";}catch{}
-    const initialYearBank=SAVED_YEAR_BANKS[CURRENT_YEAR];
+    const linkedEdition=new URLSearchParams(location.search).get("bank");
+    if(linkedEdition==="115"||linkedEdition==="116") CURRENT_YEAR=linkedEdition;
+    let useDefault=new Set();
+    try{useDefault=new Set(JSON.parse(localStorage.getItem(YEAR_BANKS_KEY+"-defaults")||"[]"));}catch{}
+    function storeBankPreference(){try{localStorage.setItem(YEAR_BANKS_KEY+"-defaults",JSON.stringify([...useDefault]));}catch{}}
+    const initialYearBank=useDefault.has(CURRENT_YEAR)?null:SAVED_YEAR_BANKS[CURRENT_YEAR];
     if(initialYearBank&&Array.isArray(initialYearBank.questions)){BANK=initialYearBank.questions;CHAPTERS=Array.isArray(initialYearBank.chapters)?initialYearBank.chapters:[];}
-    else if(CURRENT_YEAR==="116"){BANK=[];CHAPTERS=[];}
+    else if(CURRENT_YEAR==="116"){BANK=DEFAULT_BANK_116;CHAPTERS=DEFAULT_CHAPTERS_116;}
     const state = { mode: 'exam', questions: [], answers: [], flagged: new Set(), current: 0, seconds: 0, timerId: null, submitted: false, notes: {}, chapterId: null, chapterName: '' };
     const $ = id => document.getElementById(id);
     const THEME_KEY='tc-vacuum-study-theme-v1';
@@ -958,15 +1398,38 @@
     }
     function showView(view) { views.forEach(v => v.classList.toggle('active', v === view)); document.body.classList.toggle('in-exam', view.id === 'exam-view'); const tab=view.id==='lookup-view'?'lookup':view.id==='study-view'?'study':view.id==='progress-view'?'progress':view.id==='stats-view'?'stats':'practice'; document.querySelectorAll('[data-app-nav]').forEach(button=>{if(button.dataset.appNav===tab)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');}); window.scrollTo({top:0,behavior:'smooth'}); }
     const HISTORY_KEY='nano-quiz-history-v1';
-    const STUDY_PROGRESS_KEY='tc-vacuum-study-progress-v1';
+    const studyProgressKey=()=>CURRENT_YEAR==='115'?'tc-vacuum-study-progress-v1':'tc-vacuum-study-progress-v1-116';
     function getHistory(){try{return JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]');}catch{return [];}}
     function getYearHistory(){return getHistory().filter(attempt=>String(attempt.bankYear||"115")===CURRENT_YEAR);}
-    function saveHistory(history){try{localStorage.setItem(HISTORY_KEY,JSON.stringify(history.slice(0,30)));}catch{toast('無法儲存歷史紀錄，請檢查瀏覽器儲存空間。');}}
+    function saveHistory(history){
+      const counts=new Map();
+      const recent=history.filter(attempt=>{
+        const year=String(attempt.bankYear||'115');
+        counts.set(year,(counts.get(year)||0)+1);
+        return counts.get(year)<=30;
+      });
+      try{localStorage.setItem(HISTORY_KEY,JSON.stringify(recent));return true;}
+      catch{toast('無法儲存歷史紀錄，請檢查瀏覽器儲存空間。');return false;}
+    }
     function getMissedQuestions(){const missed=new Map();for(const attempt of getHistory()){if(String(attempt.bankYear||"115")!==CURRENT_YEAR)continue;for(const q of attempt.wrongQuestions||[]){const id=q.id||q.text;const item=missed.get(id)||{...q,id,bankYear:CURRENT_YEAR,count:0};item.count++;missed.set(id,item);}}return [...missed.values()].sort((a,b)=>b.count-a.count);}
-    function getYearBankCount(year){const saved=SAVED_YEAR_BANKS[year];if(saved&&Array.isArray(saved.questions))return saved.questions.length;return year==="115"?DEFAULT_BANK_115.length:0;}
-    function syncBankYearUI(){document.querySelectorAll("[data-bank-year]").forEach(button=>{const year=button.dataset.bankYear;button.setAttribute("aria-pressed",String(year===CURRENT_YEAR));const count=getYearBankCount(year),label=button.querySelector(".year-bank-count");if(label)label.textContent=count?count+" 題":"尚未匯入";});const intro=$("lookup-intro");if(intro)intro.textContent=CURRENT_YEAR+" 年題庫 · "+BANK.length+" 題";const note=$("bank-year-note");if(note)note.textContent=BANK.length?CURRENT_YEAR+" 年題庫已載入，共 "+BANK.length+" 題。章節 50 題內自動全練；超過 50 題可選順序或隨機。":CURRENT_YEAR+" 年題庫尚未匯入；請展開下方「題庫管理」匯入 Excel／CSV。章節 50 題內自動全練；超過 50 題可選模式。";const start=$("start-btn");if(start)start.disabled=!BANK.length;}
+    function getYearBankCount(year){const saved=useDefault.has(year)?null:SAVED_YEAR_BANKS[year];if(saved&&Array.isArray(saved.questions))return saved.questions.length;return year==="115"?DEFAULT_BANK_115.length:DEFAULT_BANK_116.length;}
+    function syncBankYearUI(){
+      $("edition-source").classList.toggle("hidden",CURRENT_YEAR!=="116");
+      const custom=SAVED_YEAR_BANKS[CURRENT_YEAR];
+      $("import-note").textContent=custom&&BANK===custom.questions?CURRENT_YEAR+" 年正在使用本機匯入的題庫。":"";
+      $("bank-source-toggle").classList.toggle("hidden",!custom);
+      $("bank-source-toggle").textContent=BANK===custom?.questions?"使用內建題庫":"使用本機題庫";
+      document.querySelectorAll("[data-bank-year]").forEach(button=>{const year=button.dataset.bankYear;button.setAttribute("aria-pressed",String(year===CURRENT_YEAR));const count=getYearBankCount(year),label=button.querySelector(".year-bank-count");if(label)label.textContent=count?count+" 題":"尚未匯入";});const intro=$("lookup-intro");if(intro)intro.textContent=CURRENT_YEAR+" 年題庫 · "+BANK.length+" 題";const note=$("bank-year-note");if(note)note.textContent=BANK.length?CURRENT_YEAR+" 年題庫已載入，共 "+BANK.length+" 題。章節 50 題內自動全練；超過 50 題可選順序或隨機。":CURRENT_YEAR+" 年題庫尚未匯入；請展開下方「題庫管理」匯入 Excel／CSV。章節 50 題內自動全練；超過 50 題可選模式。";const start=$("start-btn");if(start)start.disabled=!BANK.length;}
     function fillCountInput(){const bankCount=Math.max(1,BANK.length),count=$("bank-count");if(count)count.textContent=String(BANK.length);$("count-input").max=bankCount;$("count-input").value=Math.min(30,BANK.length)||1;$("count-input").disabled=!BANK.length;$("practice-start").max=bankCount;$("practice-end").max=bankCount;$("practice-start").disabled=!BANK.length;$("practice-end").disabled=!BANK.length;if(Number($("practice-end").value)>BANK.length||!Number($("practice-end").value))$("practice-end").value=Math.min(20,BANK.length)||1;}
-    function selectBankYear(year){if(year!=="115"&&year!=="116")return;CURRENT_YEAR=year;const saved=SAVED_YEAR_BANKS[year];if(saved&&Array.isArray(saved.questions)){BANK=saved.questions;CHAPTERS=Array.isArray(saved.chapters)?saved.chapters:[];}else if(year==="115"){BANK=DEFAULT_BANK_115;CHAPTERS=DEFAULT_CHAPTERS_115;}else{BANK=[];CHAPTERS=[];}try{localStorage.setItem(ACTIVE_BANK_YEAR_KEY,year);}catch{}$("lookup-number").value="";$("lookup-message").textContent="";$("lookup-result").replaceChildren();$("lookup-result").classList.add("hidden");syncBankYearUI();fillCountInput();renderChapters();renderDashboard();}
+    function selectBankYear(year){if(year!=="115"&&year!=="116")return;CURRENT_YEAR=year;
+      if(linkedEdition){try{const url=new URL(location.href);url.searchParams.set("bank",year);window.history.replaceState(null,"",url);}catch{}}
+      const saved=useDefault.has(year)?null:SAVED_YEAR_BANKS[year];if(saved&&Array.isArray(saved.questions)){BANK=saved.questions;CHAPTERS=Array.isArray(saved.chapters)?saved.chapters:[];}else if(year==="115"){BANK=DEFAULT_BANK_115;CHAPTERS=DEFAULT_CHAPTERS_115;}else{BANK=DEFAULT_BANK_116;CHAPTERS=DEFAULT_CHAPTERS_116;}try{localStorage.setItem(ACTIVE_BANK_YEAR_KEY,year);}catch{}$("lookup-number").value="";$("lookup-message").textContent="";$("lookup-result").replaceChildren();$("lookup-result").classList.add("hidden");syncBankYearUI();fillCountInput();renderChapters();renderDashboard();}
+    $("bank-source-toggle").addEventListener("click",()=>{
+      if(useDefault.has(CURRENT_YEAR))useDefault.delete(CURRENT_YEAR);
+      else useDefault.add(CURRENT_YEAR);
+      storeBankPreference();
+      selectBankYear(CURRENT_YEAR);
+    });
     function persistYearBanks(){try{localStorage.setItem(YEAR_BANKS_KEY,JSON.stringify(SAVED_YEAR_BANKS));return true;}catch{return false;}}
     function chapterTitle(id,chapter){const card=[...document.querySelectorAll('.review-card')].find(item=>item.querySelector('[data-review-chapter]')?.dataset.reviewChapter===String(id));return card?.querySelector('.review-summary strong')?.textContent.trim()||chapter?.name||`第 ${id} 章`;}
     function questionNumberButton(number,className='question-number-chip'){const button=document.createElement('button');button.type='button';button.className=className;button.dataset.chapterQuestion=String(number);button.textContent=String(number);button.setAttribute('aria-label',`查詢第 ${number} 題`);return button;}
@@ -1008,8 +1471,8 @@
       const missedOption=$('practice-pool').querySelector('option[value="missed"]');missedOption.textContent=`曾答錯的題目（${missed.length} 題）`;missedOption.disabled=!missed.length;
        renderHomeProgressSummary();
     }
-    function getStudyProgress(){try{const value=JSON.parse(localStorage.getItem(STUDY_PROGRESS_KEY)||'{}');return value&&typeof value==='object'&&!Array.isArray(value)?value:{};}catch{return {};}}
-    function saveStudyProgress(progress){try{localStorage.setItem(STUDY_PROGRESS_KEY,JSON.stringify(progress));return true;}catch{toast('無法儲存學習進度，請檢查瀏覽器儲存空間。');return false;}}
+    function getStudyProgress(){try{const value=JSON.parse(localStorage.getItem(studyProgressKey())||'{}');return value&&typeof value==='object'&&!Array.isArray(value)?value:{};}catch{return {};}}
+    function saveStudyProgress(progress){try{localStorage.setItem(studyProgressKey(),JSON.stringify(progress));return true;}catch{toast('無法儲存學習進度，請檢查瀏覽器儲存空間。');return false;}}
     function getProgressTopics(){return [...document.querySelectorAll('.review-card')].map(card=>{const practice=card.querySelector('[data-review-chapter]'),title=card.querySelector('.review-summary strong');return practice&&title?{id:String(practice.dataset.reviewChapter),title:title.textContent.trim(),card}:null;}).filter(Boolean);}
      function renderHomeProgressSummary(){const topics=getProgressTopics(),progress=getStudyProgress(),completed=topics.filter(topic=>Boolean(progress[topic.id])).length,percent=topics.length?Math.round(completed/topics.length*100):0,next=topics.find(topic=>!progress[topic.id]);$('home-progress-count').textContent=`${completed} / ${topics.length} 個複習主題已完成`;$('home-progress-completed').textContent=String(completed);$('home-progress-total').textContent=`/ ${topics.length}`;$('home-progress-next').textContent=next?'下一個主題：'+next.title:(topics.length?'全部主題已完成，繼續練習鞏固觀念。':'目前沒有可追蹤的複習主題。');$('home-progress-track-fill').style.width=percent+'%';const ring=$('home-progress-ring');ring.style.setProperty('--progress-percent',percent+'%');ring.setAttribute('aria-valuemax',String(topics.length));ring.setAttribute('aria-valuenow',String(completed));}
     function openProgressTopic(id){const topic=getProgressTopics().find(item=>item.id===String(id));if(!topic)return;showView($('study-view'));topic.card.open=true;setTimeout(()=>topic.card.scrollIntoView({behavior:'smooth',block:'start'}),50);}
@@ -1060,7 +1523,7 @@
       const historyList=$('stats-history-list');historyList.replaceChildren();if(!history.length){historyList.innerHTML='<div class="stats-empty">尚無測驗紀錄。</div>'; }else history.slice(0,30).forEach(a=>{const row=document.createElement('div');row.className='compact-entry';const info=document.createElement('div');const title=document.createElement('strong');title.textContent=`${a.mode==='chapter'?'章節練習':a.mode==='practice'?'練習':'模擬考'} · ${a.correct}/${a.total} 題答對`;const date=document.createElement('small');date.textContent=new Date(a.date).toLocaleString('zh-TW');info.append(title,date);const score=document.createElement('span');score.className='compact-score';score.textContent=`${a.percent}%`;row.append(info,score);historyList.append(row);});
       const wrongList=$('stats-wrong-list');wrongList.replaceChildren();if(!missed.length){wrongList.innerHTML='<div class="stats-empty">目前沒有錯題紀錄。</div>'; }else missed.slice(0,20).forEach(q=>{const row=document.createElement('div');row.className='wrong-entry-compact';const number=document.createElement('span');number.className='wrong-num';number.textContent=`第 ${q.number??'—'} 題`;const text=document.createElement('p');text.textContent=q.text;const count=document.createElement('span');count.className='wrong-times';count.textContent=`錯 ${q.count} 次`;row.append(number,text,count);wrongList.append(row);});
     }
-    function clearTestHistory(){const history=getHistory();if(!history.length){toast('目前沒有可清除的測驗紀錄。');return;}if(!confirm(`確定清空最近 ${history.length} 次測驗及錯題統計嗎？這只會移除此裝置的測驗紀錄。`))return;try{localStorage.removeItem(HISTORY_KEY);}catch{saveHistory([]);}renderDashboard();renderStatistics();toast('測驗紀錄已清空。');}
+    function clearTestHistory(){const history=getYearHistory();if(!history.length){toast('目前沒有可清除的測驗紀錄。');return;}if(!confirm(`確定清空 ${CURRENT_YEAR} 年最近 ${history.length} 次測驗及錯題統計嗎？這只會移除此裝置的測驗紀錄。`))return;if(!saveHistory(getHistory().filter(attempt=>String(attempt.bankYear||'115')!==CURRENT_YEAR)))return;renderDashboard();renderStatistics();toast('測驗紀錄已清空。');}
     function parseCsv(text) {
       const rows=[];let row=[],cell='',quoted=false;
       text=text.replace(/^\uFEFF/,'');
@@ -1123,7 +1586,7 @@
         const allowSourceGap=optionValues.slice(0,3).every(Boolean)&&!optionValues[3];
         if(optionValues.some(x=>!x)&&!allowSourceGap)throw new Error(`第 ${rowIndex+1} 列的題目或四個選項不完整。`);
         const answer=/^[1-4]$/.test(rawAnswer)?Number(rawAnswer)-1:'ABCD'.indexOf(rawAnswer);
-        if(answer<0||answer>3)throw new Error(`第 ${rowIndex+1} 列的正確答案須為 A、B、C、D 或 1、2、3、4。`);
+        if(!rawAnswer||answer<0||answer>3||!optionValues[answer])throw new Error(`第 ${rowIndex+1} 列的正確答案須為 A、B、C、D 或 1、2、3、4。`);
         const explicitNumber=numberColumn>=0?Number(row[numberColumn]):NaN;
         const match=rawQuestion.match(/^\s*(\d+)[.．、]\s*/);
         const explanationIndex=columns[6];
@@ -1132,7 +1595,7 @@
       }
       if(!imported.length)throw new Error('檔案中沒有可匯入的題目。');
       const chapterSheet=workbookData.sheets.find(s=>['章節分類','章節設定','章節對照'].includes(normalize(s.name)))||workbookData.sheets[2];
-      const importedChapters=chapterSheet?readChapters(chapterSheet.rows):[];SAVED_YEAR_BANKS[CURRENT_YEAR]={questions:imported,chapters:importedChapters};const persisted=persistYearBanks();CHAPTERS=importedChapters;BANK=imported;syncBankYearUI();fillCountInput();renderChapters();const sourceGap=imported.some(q=>q.options.length===3)?'來源第 18 題缺少第 4 個選項，已保留三個選項。 ':'';$('import-note').textContent=`已更新為 ${BANK.length} 題（${file.name}）。${sourceGap}${CHAPTERS.length?`讀取到 ${CHAPTERS.length} 個章節。`:'尚未讀取到章節分類，請填寫第三張「章節分類」工作表。'}`;toast(`題庫已更新，共 ${BANK.length} 題${CHAPTERS.length?`，包含 ${CHAPTERS.length} 個章節`:''}。`);if(!persisted){$("import-note").textContent+=" 本機空間不足，重新整理後可能無法保留此題庫。";}renderDashboard();
+      const importedChapters=chapterSheet?readChapters(chapterSheet.rows):[];useDefault.delete(CURRENT_YEAR);storeBankPreference();SAVED_YEAR_BANKS[CURRENT_YEAR]={questions:imported,chapters:importedChapters};const persisted=persistYearBanks();CHAPTERS=importedChapters;BANK=imported;syncBankYearUI();fillCountInput();renderChapters();const sourceGap=imported.some(q=>q.options.length===3)?'來源第 18 題缺少第 4 個選項，已保留三個選項。 ':'';$('import-note').textContent=`已更新為 ${BANK.length} 題（${file.name}）。${sourceGap}${CHAPTERS.length?`讀取到 ${CHAPTERS.length} 個章節。`:'尚未讀取到章節分類，請填寫第三張「章節分類」工作表。'}`;toast(`題庫已更新，共 ${BANK.length} 題${CHAPTERS.length?`，包含 ${CHAPTERS.length} 個章節`:''}。`);if(!persisted){$("import-note").textContent+=" 本機空間不足，重新整理後可能無法保留此題庫。";}renderDashboard();
     }
     function shuffle(list) { const a = [...list]; for (let i=a.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
     document.querySelectorAll('.mode-tabs button').forEach(button => button.addEventListener('click', () => {
@@ -1176,7 +1639,8 @@
       if(!Number.isInteger(requested)||requested<1){toast('請輸入至少 1 題。');$('count-input').focus();return;}
       const count=Math.min(requested,orderedPool.length);$('count-input').value=count;$('count-input').max=pool.length;
       const randomize=state.mode==='exam'&&$('shuffle-toggle').checked;if(randomize)orderedPool=shuffle(orderedPool);
-      state.questions=orderedPool.slice(0,count).map(q=>{const order=shuffle(q.options.map((_,i)=>i));return {...q,options:order.map(i=>q.options[i]),answer:order.indexOf(q.answer)};});
+      state.questions=orderedPool.slice(0,count).map(q=>{const indices=q.options.map((_,i)=>i).filter(i=>q.options[i]);
+        const order=q.image?indices:shuffle(indices);return {...q,options:order.map(i=>q.options[i]),answer:order.indexOf(q.answer)};});
       state.answers=Array(count).fill(null); state.flagged=new Set(); state.current=0; state.submitted=false;
       state.seconds=state.mode==='exam'?Number($('duration-select').value)*60:0;
       if(fromChapterDialog){const dialog=$('chapter-practice-dialog');if(dialog.open)dialog.close();else dialog.removeAttribute('open');}
