@@ -689,6 +689,7 @@
     body[data-theme="light"] .advanced-tools{background:#fff;border-color:#dce5f0}
     @media(max-width:560px){.bank-year-tabs button{min-height:46px;padding:8px 9px;font-size:13px}.bank-year-tabs small{font-size:10px}.lookup-chapter-select-label{align-items:stretch;flex-direction:column;gap:5px}.advanced-tools>summary{padding:12px}.advanced-tools .import-row{padding:0 10px 10px}}
   </style>
+  <link rel="stylesheet" href="./interface.css">
 </head>
 <body class="auth-checking" data-theme="dark">
   <section id="first-open-gate" role="dialog" aria-modal="true" aria-labelledby="first-open-title">
@@ -708,6 +709,13 @@
   </section>
   <header class="portal-header"><div class="shell topbar">
     <div class="brand"><div class="brand-mark" title="真空技術學習室"><img src="./vacuum-study-icon-192.png" alt="真空技術學習室" /></div><div class="brand-name">真空技術學習室 <span class="brand-pro">TC 專業認證版</span><small>模擬測驗 ・ 章節練習 ・ 智慧複習</small></div></div>
+    <nav class="desktop-nav" aria-label="主要導覽">
+      <button type="button" data-app-nav="practice" aria-current="page">練習</button>
+      <button type="button" data-app-nav="study">複習</button>
+      <button type="button" data-app-nav="progress">進度</button>
+      <button type="button" data-app-nav="stats">統計</button>
+      <button type="button" data-app-nav="lookup">查題</button>
+    </nav>
     <div class="top-actions"><button class="lookup-nav-btn" type="button" data-app-nav="lookup"><span aria-hidden="true">⌕</span> 查詢題目</button><button class="theme-toggle" id="theme-toggle" type="button" aria-label="切換至淺色模式"><span class="theme-icon" id="theme-icon" aria-hidden="true">☀</span><span id="theme-label">淺色模式</span><span class="theme-switch-indicator" aria-hidden="true"></span></button></div>
   </div></header>
   <main class="shell">

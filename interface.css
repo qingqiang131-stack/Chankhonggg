@@ -1,0 +1,165 @@
+/* Shared visual system for the study workspace. */
+body[data-theme="dark"] {
+  --ui-bg: #0d1420; --ui-surface: #151f2e; --ui-raised: #1b283a;
+  --ui-line: #2b3a4e; --ui-text: #e8eef6; --ui-muted: #a0afc2;
+  --ui-accent: #67c8dd; --ui-selected: #203c50; --ui-action: #257b99;
+}
+body[data-theme="light"] {
+  --ui-bg: #f3f6fa; --ui-surface: #fff; --ui-raised: #edf3f8;
+  --ui-line: #d6e1eb; --ui-text: #203247; --ui-muted: #51677e;
+  --ui-accent: #176882; --ui-selected: #e1f1f5; --ui-action: #176b87;
+}
+body[data-theme] {background:var(--ui-bg);color:var(--ui-text)}
+body[data-theme] .portal-header {background:var(--ui-surface);border-color:var(--ui-line);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.portal-header .topbar {height:68px;gap:18px}
+.portal-header .brand {flex-shrink:0;gap:10px}
+.portal-header .brand-mark {width:40px;height:40px;border-radius:12px}
+.portal-header .brand-name {font-size:17px;letter-spacing:0;line-height:1.35;color:var(--ui-text)}
+.portal-header .brand small {font-size:11px;letter-spacing:.02em;color:var(--ui-muted)}
+.portal-header .brand-pro {display:none}
+.desktop-nav {display:flex;align-items:center;gap:3px;margin-left:auto}
+.desktop-nav button {border:0;background:transparent;border-radius:9px;padding:9px 12px;min-height:40px;color:var(--ui-muted);font:inherit;font-size:14px;font-weight:650;white-space:nowrap}
+.desktop-nav button:hover,.desktop-nav button[aria-current="page"] {background:var(--ui-selected);color:var(--ui-accent)}
+.portal-header .top-actions {margin-left:0}
+.portal-header .top-actions .lookup-nav-btn {display:none}
+.portal-header .top-actions .theme-toggle {height:40px;min-height:40px;padding:4px 9px!important;background:var(--ui-raised);color:var(--ui-text);border:1px solid var(--ui-line);box-shadow:none}
+.portal-header .theme-icon {width:25px;height:25px;font-size:16px;background:var(--ui-selected);color:var(--ui-accent)}
+.portal-header .theme-switch-indicator {display:none}
+body.in-exam .desktop-nav {display:none}
+body.in-exam .portal-header .top-actions {margin-left:auto}
+main.shell {width:min(1120px,calc(100% - 48px))}
+#home-view.landing {padding:30px 0 36px;display:none}
+#home-view.landing.active {display:block}
+#home-view .hero {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px 24px;align-items:start}
+#home-view .hero>div:first-child {grid-column:1/-1;padding:0;align-self:auto}
+#home-view .eyebrow {font-size:11px;letter-spacing:.06em;color:var(--ui-accent);margin:0 0 5px}
+#home-view .hero h1 {font-size:clamp(27px,3.4vw,42px);line-height:1.3;letter-spacing:-.035em;margin:5px 0 6px;max-width:none;color:var(--ui-text)}
+#home-view .hero h1 br {display:none}
+#home-view .hero h1 span {color:var(--ui-accent);background:none;-webkit-text-fill-color:currentColor;font-size:inherit;white-space:normal}
+#home-view .hero-copy {font-size:15px;line-height:1.65;margin:0;color:var(--ui-muted);max-width:none}
+body[data-theme] #setup-card,body[data-theme] .lookup-panel,body[data-theme] .lookup-chapter-browser,
+body[data-theme] .home-summary,body[data-theme] .home-progress-card,body[data-theme] .review-card,
+body[data-theme] .doc-card,body[data-theme] .advanced-tools,body[data-theme] .question-card,
+body[data-theme] .side-card,body[data-theme] .progress-main-card,body[data-theme] .progress-metric,
+body[data-theme] .progress-topic-card,body[data-theme] .stats-panel {
+  background:var(--ui-surface);border:1px solid var(--ui-line);box-shadow:none;backdrop-filter:none;color:var(--ui-text)
+}
+#setup-card {padding:22px;border-radius:18px;overflow:visible}
+#setup-card:after,.home-progress-card:after {display:none}
+#setup-card h2 {font-size:21px;margin:0;color:var(--ui-text)}
+#setup-card .setup-intro {font-size:13px;margin:2px 0 14px;color:var(--ui-muted)}
+.bank-year-tabs,.mode-tabs {border:1px solid var(--ui-line);background:var(--ui-raised);border-radius:11px;padding:4px;gap:4px;margin-bottom:14px}
+body[data-theme] .bank-year-tabs {background:var(--ui-raised);border-color:var(--ui-line)}
+body[data-theme] .bank-year-tabs button,.mode-tabs button {color:var(--ui-muted);font-size:13px;min-height:40px;padding:8px;border-radius:8px}
+body[data-theme] .bank-year-tabs button[aria-pressed="true"],.mode-tabs button.active {background:var(--ui-selected);border-color:var(--ui-accent);color:var(--ui-accent);box-shadow:none}
+body[data-theme] .bank-year-tabs small {color:var(--ui-muted)}
+body[data-theme] .bank-year-tabs button[aria-pressed="true"] small {color:var(--ui-accent)}
+#setup-card .field-label,#setup-card .toggle-line {color:var(--ui-muted)}
+#setup-card .setup-foot {font-size:12px;line-height:1.55;color:var(--ui-muted);margin:12px 0 0;text-align:left}
+body[data-theme] .field input,body[data-theme] .field select,body[data-theme] .lookup-form input,
+body[data-theme] .lookup-chapter-select-label select,body[data-theme] .app-select-picker-trigger {
+  background:var(--ui-raised);color:var(--ui-text);border:1px solid var(--ui-line);box-shadow:none;border-radius:10px
+}
+body[data-theme] .app-select-picker-menu {background:var(--ui-surface);border-color:var(--ui-line);color:var(--ui-text)}
+body[data-theme] .app-select-picker-option {color:var(--ui-text)}
+body[data-theme] .app-select-picker-option:hover,body[data-theme] .app-select-picker-option[aria-selected="true"] {background:var(--ui-selected);color:var(--ui-accent)}
+#setup-card .primary,body[data-theme] #lookup-form .primary {background:var(--ui-action);color:#fff;box-shadow:none;border:1px solid transparent;border-radius:10px}
+#setup-card .study-link-btn {padding:11px 12px;margin-top:10px;background:var(--ui-raised);border:1px solid var(--ui-line);color:var(--ui-text);box-shadow:none;border-radius:11px}
+#setup-card .study-link-copy small {display:none}
+#setup-card .study-link-icon {display:grid;place-items:center;width:30px;height:30px;background:var(--ui-selected);border-radius:8px;font-size:16px}
+#home-view .home-overview-section {margin:18px 0 0}
+.home-overview-section .home-section-heading {margin:0 0 10px;align-items:baseline}
+.home-section-kicker {display:none}
+.home-section-heading h2 {font-size:19px;margin:0;color:var(--ui-text)}
+.home-section-heading p {color:var(--ui-muted);font-size:11px}
+.home-overview-section .home-progress-card {padding:18px;gap:12px;border-radius:16px;grid-template-columns:minmax(0,1fr) 82px}
+.home-progress-kicker {font-size:11px;color:var(--ui-accent)}
+.home-progress-copy h2 {font-size:18px;color:var(--ui-text);margin:3px 0}
+.home-progress-copy p,.home-progress-next {font-size:12px;color:var(--ui-muted)}
+.home-progress-ring {width:78px;height:78px;box-shadow:none}
+.home-progress-ring:before {inset:7px;background:var(--ui-surface)}
+.home-progress-ring-center strong,.home-progress-ring-center span {color:var(--ui-text)}
+.home-progress-open,.view-stats-btn {color:var(--ui-accent);background:var(--ui-selected);border:1px solid var(--ui-line);box-shadow:none;border-radius:9px}
+.home-summary {padding:16px;border-radius:16px}
+.home-summary-head h2 {font-size:17px;color:var(--ui-text)}
+.home-summary-head p,.home-latest {color:var(--ui-muted);font-size:12px}
+body[data-theme] .home-kpi {background:var(--ui-raised);border:1px solid var(--ui-line);border-radius:10px;box-shadow:none}
+.home-kpi span {color:var(--ui-muted)}
+.home-kpi strong {color:var(--ui-text);font-size:22px}
+.lookup-panel,.lookup-chapter-browser {border-radius:16px;padding:20px;max-width:none;margin:20px auto 0}
+.lookup-panel h1 {font-size:24px;color:var(--ui-text)}
+.lookup-intro,.lookup-chapter-browser-head>span,.chapter-map-note {color:var(--ui-muted)}
+.lookup-chapter-browser-head h2 {color:var(--ui-text)}
+.lookup-chapter-grid {gap:6px}
+.question-number-chip {min-height:34px;border-radius:8px}
+.study-view .study-materials {border:0;padding:0;margin:20px 0 24px}
+.study-view .doc-card {min-height:70px;padding:12px;border-radius:12px;gap:8px}
+.study-view .doc-card strong {font-size:14px;color:var(--ui-text)}
+.study-view .doc-open {color:var(--ui-accent);background:var(--ui-selected);border:1px solid var(--ui-line);box-shadow:none;white-space:nowrap}
+.review-topic-groups {gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.review-card {border-radius:12px;overflow:hidden}
+.review-card summary {min-height:60px;padding:10px 12px;gap:10px}
+.review-summary strong {font-size:15px;line-height:1.5;color:var(--ui-text)}
+.review-number,.review-count {background:var(--ui-selected);color:var(--ui-accent);border-color:var(--ui-line)}
+.review-card[open] {grid-column:1/-1}
+body[data-theme] :is(button,input,select,textarea):focus-visible {outline:2px solid var(--ui-accent);outline-offset:2px}
+@media(min-width:701px) and (max-width:1000px) {
+  .desktop-nav button {padding:8px;font-size:13px}
+  .portal-header .brand-name {font-size:15px}
+  #home-view .hero {gap:16px}
+  .home-overview-section .home-progress-card {grid-template-columns:1fr}
+  .home-progress-ring {display:none}
+}
+@media(max-width:700px) {
+  .desktop-nav {display:none}
+  .portal-header .topbar {height:58px;gap:6px}
+  .portal-header .brand {min-width:0;flex:1}
+  .portal-header .brand-mark {width:34px;height:34px;flex:none}
+  .portal-header .brand-name {font-size:14px}
+  .portal-header .brand small {display:none}
+  .portal-header .top-actions .theme-toggle {gap:5px;height:36px;min-height:36px;padding:3px 7px!important;font-size:12px}
+  .portal-header .theme-icon {width:22px;height:22px;font-size:14px}
+  main.shell {width:calc(100% - 24px)}
+  #home-view.landing {padding:18px 0 20px}
+  #home-view .hero {display:block}
+  #home-view .hero h1 {font-size:clamp(24px,6.4vw,34px);line-height:1.35;margin:5px 0}
+  #home-view .hero h1 span {display:inline;font-size:inherit;letter-spacing:inherit;white-space:normal}
+  #home-view .hero-copy {font-size:13px;margin-bottom:15px}
+  #setup-card {padding:15px;border-radius:15px}
+  #setup-card h2 {font-size:19px}
+  #setup-card .mode-tabs button {font-size:12px;padding:6px 2px}
+  #home-view .home-overview-section {margin-top:20px}
+  .home-overview-section .home-progress-card {padding:13px;grid-template-columns:minmax(0,1fr) 66px}
+  .home-progress-ring {width:64px;height:64px}
+  .home-progress-copy h2 {font-size:16px}
+  .lookup-panel,.lookup-chapter-browser {padding:14px;margin-top:12px}
+  .lookup-panel h1 {font-size:21px}
+  .review-topic-groups {grid-template-columns:1fr}
+  .study-view .doc-card {min-height:54px}
+  .app-bottom-nav {border-top:1px solid var(--ui-line);box-shadow:none}
+  body[data-theme] .app-bottom-nav {background:var(--ui-surface);border-color:var(--ui-line)}
+  body[data-theme] .app-bottom-nav button {color:var(--ui-muted)}
+  body[data-theme] .app-bottom-nav button[aria-current="page"] {background:var(--ui-selected);color:var(--ui-accent)}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+@media(min-width:901px) {
+  #home-view.landing.active {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px 24px;align-items:start}
+  #home-view .hero {display:contents}
+  #home-view .hero>div:first-child {grid-column:1/-1}
+  #home-view .home-overview-section {margin:0;min-width:0}
+  #home-view .advanced-tools {grid-column:1/-1;margin:0}
+  #home-view .home-section-heading {min-height:28px}
+  #home-view .home-progress-ring {display:grid}
+  #home-view .home-progress-card {grid-template-columns:minmax(0,1fr) 82px}
+}
+@media(min-width:701px) and (max-width:900px) {
+  #home-view .hero {display:block}
+  #home-view .hero>div:first-child {margin-bottom:16px}
+}
+@media(max-width:700px) {
+  #setup-card .field input,#setup-card .field select,.lookup-form input {font-size:16px}
+  #setup-card .field-label {line-height:1.45}
+  .lookup-chapter-grid .question-number-chip {min-height:36px;min-width:36px}
+}
