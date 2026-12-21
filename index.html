@@ -259,8 +259,9 @@
       body.in-exam .app-bottom-nav{display:none}
       .results{padding-bottom:28px}.stats{margin-bottom:18px}.review-head{margin-top:23px}
       .review-filter{min-height:46px;padding:9px 15px}
-      .review-actions{position:sticky;bottom:calc(75px + env(safe-area-inset-bottom));z-index:5;margin:14px 0 18px;padding:8px;background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:0 5px 18px #0002}
-      .review-actions button{min-height:50px}
+      .results > .review-actions{position:sticky;bottom:calc(75px + env(safe-area-inset-bottom));z-index:5;margin:14px 0 18px;padding:8px;background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:0 5px 18px #0002}
+      .results > .review-actions button{min-height:50px}
+      .review-content .review-practice{width:100%;min-height:48px}
       .mode-tabs button,.header-nav-btn,.theme-toggle,.study-back,.view-stats-btn,.danger-btn,.import-btn,.secondary,.submit-btn,.primary,.exit-link,.flag-btn,.map-btn,.review-practice,.doc-card a{min-height:48px;touch-action:manipulation}
       .option{min-height:58px;touch-action:manipulation}.review-item{padding:16px}
     }
@@ -689,7 +690,7 @@
     body[data-theme="light"] .advanced-tools{background:#fff;border-color:#dce5f0}
     @media(max-width:560px){.bank-year-tabs button{min-height:46px;padding:8px 9px;font-size:13px}.bank-year-tabs small{font-size:10px}.lookup-chapter-select-label{align-items:stretch;flex-direction:column;gap:5px}.advanced-tools>summary{padding:12px}.advanced-tools .import-row{padding:0 10px 10px}}
   </style>
-  <link rel="stylesheet" href="./interface.css">
+  <link rel="stylesheet" href="./interface.css?v=20261221-buttons">
 </head>
 <body class="auth-checking" data-theme="dark">
   <section id="first-open-gate" role="dialog" aria-modal="true" aria-labelledby="first-open-title">

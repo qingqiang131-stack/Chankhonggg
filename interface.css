@@ -63,6 +63,11 @@ body[data-theme] .lookup-chapter-select-label select,body[data-theme] .app-selec
 body[data-theme] .app-select-picker-menu {background:var(--ui-surface);border-color:var(--ui-line);color:var(--ui-text)}
 body[data-theme] .app-select-picker-option {color:var(--ui-text)}
 body[data-theme] .app-select-picker-option:hover,body[data-theme] .app-select-picker-option[aria-selected="true"] {background:var(--ui-selected);color:var(--ui-accent)}
+/* Keep the chapter dropdown arrow clear and independent of font rendering. */
+#lookup-chapter-select-picker .app-select-picker-trigger {min-height:52px;padding-right:56px;touch-action:manipulation}
+#lookup-chapter-select-picker .app-select-picker-chevron {display:grid;place-items:center;right:8px;width:36px;height:36px;border:1px solid var(--ui-line);border-radius:10px;background:var(--ui-selected);color:var(--ui-accent);font-size:0;line-height:1;pointer-events:none}
+#lookup-chapter-select-picker .app-select-picker-chevron::before {content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+#lookup-chapter-select-picker .app-select-picker-trigger[aria-expanded="true"] {border-color:var(--ui-accent)}
 #setup-card .primary,body[data-theme] #lookup-form .primary {background:var(--ui-action);color:#fff;box-shadow:none;border:1px solid transparent;border-radius:10px}
 #setup-card .study-link-btn {padding:11px 12px;margin-top:10px;background:var(--ui-raised);border:1px solid var(--ui-line);color:var(--ui-text);box-shadow:none;border-radius:11px}
 #setup-card .study-link-copy small {display:none}
