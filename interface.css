@@ -1,13 +1,15 @@
 /* Shared visual system for the study workspace. */
 body[data-theme="dark"] {
   --ui-bg: #0d1420; --ui-surface: #151f2e; --ui-raised: #1b283a;
-  --ui-line: #2b3a4e; --ui-text: #e8eef6; --ui-muted: #a0afc2;
-  --ui-accent: #67c8dd; --ui-selected: #203c50; --ui-action: #257b99;
+  --ui-line: #2d4060; --ui-text: #e8eef6; --ui-muted: #a0b2cb;
+  --ui-accent: #82b1ff; --ui-selected: #20385e; --ui-action: #245bc5;
+  --ui-red: #ff7185; --ui-red-surface: #402536;
 }
 body[data-theme="light"] {
   --ui-bg: #f3f6fa; --ui-surface: #fff; --ui-raised: #edf3f8;
   --ui-line: #d6e1eb; --ui-text: #203247; --ui-muted: #51677e;
-  --ui-accent: #176882; --ui-selected: #e1f1f5; --ui-action: #176b87;
+  --ui-accent: #245ac1; --ui-selected: #e3edff; --ui-action: #245ac1;
+  --ui-red: #bd2444; --ui-red-surface: #fff0f2;
 }
 body[data-theme] {background:var(--ui-bg);color:var(--ui-text)}
 body[data-theme] .portal-header {background:var(--ui-surface);border-color:var(--ui-line);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -68,6 +70,11 @@ body[data-theme] .app-select-picker-option:hover,body[data-theme] .app-select-pi
 #lookup-chapter-select-picker .app-select-picker-chevron {display:grid;place-items:center;right:8px;width:36px;height:36px;border:1px solid var(--ui-line);border-radius:10px;background:var(--ui-selected);color:var(--ui-accent);font-size:0;line-height:1;pointer-events:none}
 #lookup-chapter-select-picker .app-select-picker-chevron::before {content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
 #lookup-chapter-select-picker .app-select-picker-trigger[aria-expanded="true"] {border-color:var(--ui-accent)}
+#lookup-chapter-select-picker .app-select-picker-chevron {color:var(--ui-red);background:var(--ui-red-surface)}
+body[data-theme] .review-content .review-practice {background:var(--ui-action);color:#fff;border:1px solid transparent}
+body[data-theme] .review-content .review-practice:hover {background:#194aa9}
+body[data-theme] .danger-btn,body[data-theme] .option.wrong,body[data-theme] .review-item.no {color:var(--ui-red);border-color:var(--ui-red)}
+body[data-theme] .danger-btn {background:var(--ui-red-surface)}
 #setup-card .primary,body[data-theme] #lookup-form .primary {background:var(--ui-action);color:#fff;box-shadow:none;border:1px solid transparent;border-radius:10px}
 #setup-card .study-link-btn {padding:11px 12px;margin-top:10px;background:var(--ui-raised);border:1px solid var(--ui-line);color:var(--ui-text);box-shadow:none;border-radius:11px}
 #setup-card .study-link-copy small {display:none}
@@ -97,6 +104,8 @@ body[data-theme] .home-kpi {background:var(--ui-raised);border:1px solid var(--u
 .lookup-chapter-browser-head h2 {color:var(--ui-text)}
 .lookup-chapter-grid {gap:6px}
 .question-number-chip {min-height:34px;border-radius:8px}
+body[data-theme] .question-number-chip {color:var(--ui-accent);background:var(--ui-selected);border-color:var(--ui-line)}
+body[data-theme] .question-number-chip:hover,body[data-theme] .question-number-chip:focus-visible {color:var(--ui-red);background:var(--ui-red-surface);border-color:var(--ui-red);outline-color:var(--ui-red)}
 .study-view .study-materials {border:0;padding:0;margin:20px 0 24px}
 .study-view .doc-card {min-height:70px;padding:12px;border-radius:12px;gap:8px}
 .study-view .doc-card strong {font-size:14px;color:var(--ui-text)}
