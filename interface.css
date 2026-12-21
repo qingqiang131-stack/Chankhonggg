@@ -1,15 +1,19 @@
 /* Shared visual system for the study workspace. */
 body[data-theme="dark"] {
-  --ui-bg: #0d1420; --ui-surface: #151f2e; --ui-raised: #1b283a;
-  --ui-line: #2d4060; --ui-text: #e8eef6; --ui-muted: #a0b2cb;
-  --ui-accent: #82b1ff; --ui-selected: #20385e; --ui-action: #245bc5;
-  --ui-red: #ff7185; --ui-red-surface: #402536;
+  --ui-bg: #0b1120; --ui-surface: #1e293b; --ui-raised: #172554;
+  --ui-line: #334155; --ui-text: #f8fafc; --ui-muted: #cbd5e1;
+  --ui-accent: #93c5fd; --ui-selected: #172554; --ui-action: #2563eb;
+  --ui-red: #f87171; --ui-red-surface: #450a0a;
+  --ui-choice-line: #60a5fa; --ui-correct: #4ade80; --ui-correct-bg: #052e16;
+  --ui-wrong: #fca5a5; --ui-wrong-bg: #450a0a;
 }
 body[data-theme="light"] {
-  --ui-bg: #f3f6fa; --ui-surface: #fff; --ui-raised: #edf3f8;
-  --ui-line: #d6e1eb; --ui-text: #203247; --ui-muted: #51677e;
-  --ui-accent: #245ac1; --ui-selected: #e3edff; --ui-action: #245ac1;
-  --ui-red: #bd2444; --ui-red-surface: #fff0f2;
+  --ui-bg: #f8fafc; --ui-surface: #fff; --ui-raised: #f1f5f9;
+  --ui-line: #e2e8f0; --ui-text: #0f172a; --ui-muted: #475569;
+  --ui-accent: #1d4ed8; --ui-selected: #eff6ff; --ui-action: #1d4ed8;
+  --ui-red: #dc2626; --ui-red-surface: #fef2f2;
+  --ui-choice-line: #1d4ed8; --ui-correct: #15803d; --ui-correct-bg: #f0fdf4;
+  --ui-wrong: #b91c1c; --ui-wrong-bg: #fef2f2;
 }
 body[data-theme] {background:var(--ui-bg);color:var(--ui-text)}
 body[data-theme] .portal-header {background:var(--ui-surface);border-color:var(--ui-line);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -75,6 +79,10 @@ body[data-theme] .review-content .review-practice {background:var(--ui-action);c
 body[data-theme] .review-content .review-practice:hover {background:#194aa9}
 body[data-theme] .danger-btn,body[data-theme] .option.wrong,body[data-theme] .review-item.no {color:var(--ui-red);border-color:var(--ui-red)}
 body[data-theme] .danger-btn {background:var(--ui-red-surface)}
+body[data-theme] #exam-view .option.selected {background:var(--ui-selected);border-color:var(--ui-choice-line);box-shadow:0 0 0 1px var(--ui-choice-line)}
+body[data-theme] #exam-view .option.selected .option-key,body[data-theme] #exam-view .submit-btn {background:var(--ui-action);border-color:var(--ui-action);color:#fff}
+body[data-theme] #exam-view .option.correct,body[data-theme] #exam-view .feedback.good {background:var(--ui-correct-bg);border-color:var(--ui-correct);color:var(--ui-correct)}
+body[data-theme] #exam-view .option.wrong,body[data-theme] #exam-view .feedback.bad {background:var(--ui-wrong-bg);border-color:var(--ui-wrong);color:var(--ui-wrong)}
 #setup-card .primary,body[data-theme] #lookup-form .primary {background:var(--ui-action);color:#fff;box-shadow:none;border:1px solid transparent;border-radius:10px}
 #setup-card .study-link-btn {padding:11px 12px;margin-top:10px;background:var(--ui-raised);border:1px solid var(--ui-line);color:var(--ui-text);box-shadow:none;border-radius:11px}
 #setup-card .study-link-copy small {display:none}
