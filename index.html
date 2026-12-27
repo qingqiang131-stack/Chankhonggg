@@ -28,6 +28,13 @@
 
   .brand-mark img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
   </style>
+  <style id="combined-chapter-practice-style">
+    .setup.combined-mode .select-row{grid-template-columns:1fr}.combined-chapter-field{margin:14px 0 18px}.combined-chapter-heading{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:13px}.combined-chapter-heading span{color:var(--muted);font-size:12px}
+    .combined-chapter-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.combined-chapter-option{display:flex;align-items:center;gap:9px;min-height:44px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:var(--card);cursor:pointer}.combined-chapter-option input{width:18px;height:18px;accent-color:#176bd1;flex:none}.combined-chapter-option span{font-size:12px;line-height:1.35}.combined-chapter-option small{display:block;color:var(--muted);font-size:10px}.combined-chapter-help{margin:9px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
+    .combined-order-mode{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;border:0}.combined-order-mode legend{width:100%;margin-bottom:7px;font-size:12px;font-weight:750}.combined-order-mode label{display:flex;align-items:center;gap:6px;min-height:40px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:12px;cursor:pointer}.combined-order-mode input{accent-color:#176bd1}
+    .combined-order-range{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.combined-order-range .field{min-width:0}
+    @media(max-width:480px){.mode-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.combined-chapter-list{grid-template-columns:1fr}}
+  </style>
   <style>
     :root{--ink:#17263f;--muted:#61728b;--line:#dbe5f1;--paper:#f3f7fc;--white:#fff;--green:#1769d2;--green-dark:#102c55;--mint:#eaf3ff;--lime:#ff6878;--orange:#f05265;--red:#d9364f;--shadow:0 22px 60px rgba(25,62,112,.13)}
     body{background:radial-gradient(ellipse at 88% 2%,#e4efff 0,transparent 32rem),var(--paper)}
@@ -444,38 +451,7 @@
       #setup-card .setup-foot{font-size:11px;line-height:1.7}
     }
     body[data-theme="dark"] #setup-card .select-row:not(.hidden) .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23c3cfdf%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m7 10 5 5 5-5%22/%3E%3C/svg%3E")}
-  </style><style id="pdf-reader-modal-styles">
-  .doc-card{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:11px 13px}
-  .doc-card strong{min-height:0;margin:0;font-size:12px;line-height:1.45}
-  .doc-open{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:40px;padding:0 12px;border:1px solid #8fb9ff66;border-radius:11px;background:#3478f610;color:var(--accent,#2673dc)!important;font-size:12px;font-weight:750;text-decoration:none!important;white-space:nowrap}
-  .doc-open:hover{background:#3478f61c}
-  .doc-open:focus-visible,.review-pdf-link:focus-visible,.pdf-reader button:focus-visible,.pdf-reader a:focus-visible{outline:3px solid #5bc9ef;outline-offset:3px}
-  .pdf-reader[hidden]{display:none!important}
-  .pdf-reader{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:clamp(0px,3vh,24px);background:rgba(5,10,20,.82);backdrop-filter:blur(6px)}
-  .pdf-reader-panel{display:flex;width:min(1120px,100%);height:min(92vh,940px);height:min(92dvh,940px);min-height:0;flex-direction:column;overflow:hidden;border:1px solid #34425b;border-radius:16px;background:#111827;box-shadow:0 24px 80px #0008}
-  .pdf-reader-toolbar{display:flex;min-height:54px;align-items:center;gap:12px;padding:8px 12px 8px 16px;border-bottom:1px solid #2d3748;background:#111827;color:#f2f6ff}
-  .pdf-reader-title{overflow:hidden;flex:1;margin:0;font-size:14px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
-  .pdf-reader-actions{display:flex;align-items:center;gap:7px}
-  .pdf-reader-new-tab,.pdf-reader-close{display:grid;width:38px;height:38px;place-items:center;border:1px solid #43516b;border-radius:10px;background:#1b2638;color:#f2f6ff;text-decoration:none;font-size:18px;font-weight:700}
-  .pdf-reader-new-tab{font-size:15px}
-  .pdf-reader-close{cursor:pointer}
-  .pdf-reader-content{position:relative;display:flex;min-height:0;flex:1;background:#202a3a}
-  .pdf-reader-frame{display:block;width:100%;min-height:0;flex:1;border:0;background:#202a3a}
-  .pdf-reader-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;background:#202a3a;color:#dbe5f7;text-align:center;font-size:14px}
-  .pdf-reader-loading[hidden]{display:none!important}
-  .pdf-reader-spinner{width:28px;height:28px;border:3px solid #8291aa55;border-top-color:#67c8f2;border-radius:50%;animation:pdf-reader-spin .8s linear infinite}
-  .pdf-reader-loading small{color:#a9b7cc;font-size:12px}
-  @keyframes pdf-reader-spin{to{transform:rotate(360deg)}}
-  body.pdf-reader-open{overflow:hidden}
-  @media(max-width:700px){
-    .doc-card{min-height:58px;padding:9px 10px}
-    .doc-open{min-height:40px;padding:0 10px}
-    .pdf-reader{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-    .pdf-reader-panel{width:100%;height:100vh;height:100dvh;border:0;border-radius:0}
-    .pdf-reader-toolbar{min-height:50px;padding:6px 9px 6px 12px}
-    .pdf-reader-title{font-size:13px}
-  }
-</style>
+  </style>
 <style id="chapter-layout-polish">
   .study-section-head{align-items:flex-end;margin:25px 0 11px}
   .study-section-head h2{font-size:18px;letter-spacing:-.02em}
@@ -606,7 +582,7 @@
     @media(max-width:1000px){.review-topic-groups,.lookup-chapter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:700px){#study-view .study-section-head{margin:12px 0 9px}.review-topic-groups,.lookup-chapter-grid{grid-template-columns:1fr;gap:8px}.review-card summary{min-height:59px;padding:10px;gap:8px}.review-summary strong{font-size:13px}.review-content{padding:11px}.lookup-chapter-browser{margin:12px auto 28px;padding:13px;border-radius:15px}.lookup-chapter-browser-head{margin-bottom:9px}.lookup-chapter-browser-head h2{font-size:16px}.lookup-chapter-summary{min-height:54px;padding:9px 10px}.lookup-question-number-grid,.question-number-grid{max-height:205px}}
   </style>
-  
+
   <style id="mobile-answer-color-harmony">
     /* Calm, consistent answer controls for both page themes. */
     .portal-header .brand-mark{overflow:hidden;border:0!important;background:transparent!important;box-shadow:none!important}
@@ -691,6 +667,36 @@
     @media(max-width:560px){.bank-year-tabs button{min-height:46px;padding:8px 9px;font-size:13px}.bank-year-tabs small{font-size:10px}.lookup-chapter-select-label{align-items:stretch;flex-direction:column;gap:5px}.advanced-tools>summary{padding:12px}.advanced-tools .import-row{padding:0 10px 10px}}
   </style>
   <link rel="stylesheet" href="./interface.css?v=20261221-no-arrow">
+<style id="mobile-content-visibility">
+    @media(max-width:700px) {
+      body { padding-bottom:env(safe-area-inset-bottom) !important; }
+      .portal-header, .exam-head, .q-footer, .review-actions {
+        position:static !important; inset:auto !important;
+      }
+      .portal-header { backdrop-filter:none; -webkit-backdrop-filter:none; }
+      .app-bottom-nav {
+        position:static !important; inset:auto !important;
+        min-height:0; padding:6px 10px; box-shadow:none;
+        backdrop-filter:none; border-bottom:1px solid var(--line);
+      }
+      .app-bottom-nav button { min-height:46px; }
+      body.in-exam .app-bottom-nav { display:none !important; }
+      .review-actions, .q-footer { box-shadow:none; }
+      .question-card, .review-card, .lookup-result { scroll-margin:12px; }
+    }
+  </style>
+<style id="navigation-layout">
+    .setup.combined-mode .shuffle-setting{display:none}
+    .mode-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:480px){.mode-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .desktop-nav { display:flex; align-items:center; gap:4px; }
+    .desktop-nav button { border:0; background:transparent; color:var(--muted); padding:10px; border-radius:10px; font:inherit; cursor:pointer; }
+    .desktop-nav button[aria-current="page"] { color:var(--ink); background:var(--card); }
+    @media(max-width:700px) {
+      .desktop-nav, .top-actions .lookup-nav-btn { display:none !important; }
+      .portal-header .topbar { height:auto; min-height:58px; }
+    }
+  </style>
+
 </head>
 <body class="auth-checking" data-theme="dark">
   <section id="first-open-gate" role="dialog" aria-modal="true" aria-labelledby="first-open-title">
@@ -719,6 +725,12 @@
     </nav>
     <div class="top-actions"><button class="lookup-nav-btn" type="button" data-app-nav="lookup"><span aria-hidden="true">⌕</span> 查詢題目</button><button class="theme-toggle" id="theme-toggle" type="button" aria-label="切換至淺色模式"><span class="theme-icon" id="theme-icon" aria-hidden="true">☀</span><span id="theme-label">淺色模式</span><span class="theme-switch-indicator" aria-hidden="true"></span></button></div>
   </div></header>
+  <nav class="app-bottom-nav" aria-label="主要導覽">
+    <button type="button" data-app-nav="practice" aria-current="page"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m3.5 10.5 8.5-7 8.5 7v9a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></svg></span><span>練習</span></button>
+    <button type="button" data-app-nav="study"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span>複習</span></button>
+    <button type="button" data-app-nav="progress"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg></span><span>進度</span></button><button type="button" data-app-nav="stats"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 20h16M6.5 16.5l4-4 3 2 5-7"/><circle cx="18.5" cy="7.5" r="1"/></svg></span><span>統計</span></button>
+    <button type="button" data-app-nav="lookup"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></span><span>查題</span></button>
+  </nav>
   <main class="shell">
     <section class="view landing active" id="home-view">
       <div class="hero">
@@ -733,13 +745,14 @@
           <h2>開始練習</h2>
           <p class="setup-intro">選擇題庫年份與作答模式。</p>
           <div class="bank-year-tabs" role="group" aria-label="題庫年份"><button type="button" data-bank-year="115" aria-pressed="true"><span>115 年</span><small class="year-bank-count">437 題</small></button><button type="button" data-bank-year="116" aria-pressed="false"><span>116 年</span><small class="year-bank-count">424 題</small></button></div>
-          <div class="mode-tabs" role="tablist" aria-label="作答模式"><button class="active" data-mode="exam" role="tab" aria-selected="true">計時模擬考</button><button data-mode="practice" role="tab" aria-selected="false">練習模式</button><button data-mode="chapter" role="tab" aria-selected="false">章節練習</button></div>
+          <div class="mode-tabs" role="tablist" aria-label="作答模式"><button class="active" data-mode="exam" role="tab" aria-selected="true">計時模擬考</button><button data-mode="practice" role="tab" aria-selected="false">練習模式</button><button data-mode="chapter" role="tab" aria-selected="false">章節練習</button><button data-mode="combined" role="tab" aria-selected="false">自選合併</button></div>
           <div class="select-row">
             <label class="field" id="count-field"><span class="field-label">題數（可自行輸入）</span><input id="count-input" type="number" min="1" max="437" value="30" inputmode="numeric"></label>
             <label class="field" id="duration-field"><span class="field-label">作答時間</span><select id="duration-select"><option value="15">15 分鐘</option><option value="30">30 分鐘</option><option value="45" selected>45 分鐘</option><option value="60">60 分鐘</option><option value="90">90 分鐘</option></select></label>
           </div>
           <label class="field practice-pool hidden" id="practice-pool-field"><span class="field-label">練習範圍</span><select id="practice-pool"><option value="all">全部題庫</option><option value="missed">曾答錯的題目</option></select></label>
           <label class="field hidden" id="chapter-field"><span class="field-label">選擇章節</span><select id="chapter-select" disabled><option value="">請先匯入章節分類表</option></select><span class="import-note" id="chapter-note">請在 Excel 第三張「章節分類」填入題號清單，再上傳活頁簿。</span></label>
+          <section class="combined-chapter-field hidden" id="combined-chapter-field" aria-labelledby="combined-chapter-title"><div class="combined-chapter-heading"><strong id="combined-chapter-title">選擇要合併練習的章節</strong><span id="combined-chapter-total">尚未選章</span></div><div class="combined-chapter-list" id="combined-chapter-list"></div><fieldset class="combined-order-mode"><legend>題目方式</legend><label><input type="radio" name="combined-order-mode" value="ordered"><span>依題庫順序</span></label><label><input type="radio" name="combined-order-mode" value="all"><span>全部題目</span></label><label><input type="radio" name="combined-order-mode" value="random" checked><span>隨機抽題</span></label></fieldset><div class="combined-order-range" id="combined-order-range"><label class="field"><span class="field-label">從第幾題</span><input id="combined-order-start" type="number" min="1" value="1" inputmode="numeric"></label><label class="field"><span class="field-label">到第幾題</span><input id="combined-order-end" type="number" min="1" value="50" inputmode="numeric"></label></div><p class="combined-chapter-help" id="combined-chapter-help">輸入題數，系統會從所選章節隨機抽題。</p></section>
           <div class="select-row hidden" id="practice-range-field">
             <label class="field"><span class="field-label">從第幾題開始</span><input id="practice-start" type="number" min="1" max="437" value="1" inputmode="numeric"></label>
             <label class="field"><span class="field-label">做到第幾題</span><input id="practice-end" type="number" min="1" max="437" value="20" inputmode="numeric"></label>
@@ -793,14 +806,7 @@
     <section class="view study-view" id="study-view">
       <div class="study-head"><button class="study-back" id="study-back-btn" type="button">← 返回練習</button><div class="study-title"><h1>考前複習</h1></div></div>
 
-      <section class="study-materials" aria-labelledby="study-materials-title">
-        <div class="study-section-head"><div><h2 id="study-materials-title">原始課堂講義</h2></div></div>
-        <div class="doc-grid" aria-label="原始課堂教材">
-          <article class="doc-card" id="pdf-vacuum-04"><strong>真空技術講義｜第 0 章至第 4 章</strong><a class="doc-open" href="./pdf/vacuum-lecture-chapters-0-4.pdf#view=FitH" target="_blank" rel="noopener" data-pdf-open data-pdf-title="真空技術講義｜第 0 章至第 4 章">閱讀 PDF ↗</a></article>
-          <article class="doc-card" id="pdf-vacuum-56"><strong>真空技術講義｜第 5 章至第 6 章</strong><a class="doc-open" href="./pdf/vacuum-lecture-chapters-5-6.pdf#view=FitH" target="_blank" rel="noopener" data-pdf-open data-pdf-title="真空技術講義｜第 5 章至第 6 章">閱讀 PDF ↗</a></article>
-          <article class="doc-card" id="pdf-optical-film"><strong>光學薄膜技術講義</strong><a class="doc-open" href="./pdf/optical-film-lecture.pdf#view=FitH" target="_blank" rel="noopener" data-pdf-open data-pdf-title="光學薄膜技術講義">閱讀 PDF ↗</a></article>
-        </div>
-      </section>
+
       <div class="study-section-head"><div><h2>章節練習</h2></div></div>
       <div class="review-topic-groups">
         <section class="review-topic-group" aria-labelledby="review-group-foundations">
@@ -887,12 +893,7 @@
       <div class="review-list" id="review-list"></div>
     </section>
   </main>
-  <nav class="app-bottom-nav" aria-label="主要導覽">
-    <button type="button" data-app-nav="practice" aria-current="page"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m3.5 10.5 8.5-7 8.5 7v9a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></svg></span><span>練習</span></button>
-    <button type="button" data-app-nav="study"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span>複習</span></button>
-    <button type="button" data-app-nav="progress"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg></span><span>進度</span></button><button type="button" data-app-nav="stats"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 20h16M6.5 16.5l4-4 3 2 5-7"/><circle cx="18.5" cy="7.5" r="1"/></svg></span><span>統計</span></button>
-    <button type="button" data-app-nav="lookup"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></span><span>查題</span></button>
-  </nav>
+
   <footer class="portal-signature"><strong>TC</strong> ・ 以好奇心探索真空，以練習把理解變成能力。</footer>
   <div class="toast" id="toast" role="status"></div>
 
@@ -1457,11 +1458,16 @@
       const duplicates=[...assignedCounts].filter(([,count])=>count>1).map(([number])=>number).sort((a,b)=>a-b),parts=[assigned.size+" / "+bankNumbers.length+" 題已分類",unassigned.length+" 題未分類"];
       if(CURRENT_YEAR==="115"&&CHAPTERS.some(chapter=>String(chapter.id)==="2"&&(chapter.questionNumbers||[]).map(Number).includes(338)))parts.push("第 338 題未列於章節表，依題意暫列第 2 章");if(duplicates.length)parts.push("題號 "+duplicates.join("、")+" 暫列於多個章節");note.textContent=BANK.length?parts.join(" · "):CURRENT_YEAR+" 年題庫尚未匯入。";
     }
+    let combinedCountChosen=false;
+    function selectedCombinedChapters(){const ids=new Set([...document.querySelectorAll('[data-combined-chapter]:checked')].map(input=>input.value));return CHAPTERS.filter(chapter=>ids.has(String(chapter.id)));}
+    function updateCombinedChapterTotal(){const chosen=selectedCombinedChapters(),numbers=new Set(chosen.flatMap(chapter=>(chapter.questionNumbers||[]).map(Number))),available=BANK.filter(question=>numbers.has(Number(question.number))).length;$('combined-chapter-total').textContent=chosen.length?chosen.length+' 章 · '+available+' 題可選':'尚未選章';if(state.mode!=='combined')return;$('count-input').max=String(Math.max(1,available));$('combined-order-start').max=String(Math.max(1,available));$('combined-order-end').max=String(Math.max(1,available));if(Number($('combined-order-end').value)>available&&available)$('combined-order-end').value=String(available);}
+    function syncCombinedPracticeControls(){const mode=document.querySelector('input[name="combined-order-mode"]:checked')?.value||'ordered',isCombined=state.mode==='combined';$('combined-order-range').classList.toggle('hidden',mode!=='ordered');$('count-field').classList.toggle('hidden',state.mode==='chapter'||(state.mode==='practice'&&$('practice-pool').value==='all')||(isCombined&&mode!=='random'));$('combined-chapter-help').textContent=mode==='ordered'?'輸入合併題庫中的起訖順序。':mode==='all'?'依章節順序作答所選章節的全部題目。':'輸入題數，系統會隨機抽題並打亂順序。'}
+    function renderCombinedChapterChoices(){const list=$('combined-chapter-list');if(!list)return;list.replaceChildren();[...CHAPTERS].sort((a,b)=>Number(a.id)-Number(b.id)).forEach(chapter=>{const numbers=(chapter.questionNumbers||[]).map(Number).filter(number=>BANK.some(q=>Number(q.number)===number));const label=document.createElement('label');label.className='combined-chapter-option';const input=document.createElement('input');input.type='checkbox';input.value=String(chapter.id);input.dataset.combinedChapter='true';input.addEventListener('change',updateCombinedChapterTotal);const copy=document.createElement('span');copy.append(document.createTextNode('第 '+chapter.id+' 章 '+chapter.name));const small=document.createElement('small');small.textContent=numbers.length+' 題';copy.append(small);label.append(input,copy);list.append(label);});updateCombinedChapterTotal();}
     function renderChapters(){
       const select=$('chapter-select');select.replaceChildren();const chapters=[...CHAPTERS].sort((a,b)=>Number(a.id)-Number(b.id));select.disabled=!chapters.length;
-      if(!chapters.length){const option=document.createElement('option');option.value='';option.textContent='請先匯入章節分類表';select.append(option);$('chapter-note').textContent='尚未載入章節題號。';renderChapterQuestionCards();renderLookupChapterCards();return;}
+      if(!chapters.length){const option=document.createElement('option');option.value='';option.textContent='請先匯入章節分類表';select.append(option);$('chapter-note').textContent='尚未載入章節題號。';renderChapterQuestionCards();renderLookupChapterCards();renderCombinedChapterChoices();return;}
       const ids=[...new Set([...chapters.map(chapter=>String(chapter.id)),'5'])].sort((a,b)=>Number(a)-Number(b));ids.forEach(id=>{const chapter=chapters.find(item=>String(item.id)===id),option=document.createElement('option');option.value=id;if(chapter)option.textContent=`第 ${id} 章｜${chapter.name} ${chapter.questionNumbers.length} 題`;else{option.textContent=`第 ${id} 章｜題號待確認`;option.disabled=true;}select.append(option);});
-      const classifiedNumbers=new Set(CHAPTERS.flatMap(chapter=>(chapter.questionNumbers||[]).map(Number)));const remainingQuestions=BANK.filter(question=>!classifiedNumbers.has(Number(question.number))).length;$('chapter-note').textContent=`${chapters.length} 個章節可練習；${remainingQuestions?`${remainingQuestions} 題尚未歸章，可在查題頁瀏覽`:'所有題目均已歸章'}。`;renderChapterQuestionCards();renderLookupChapterCards();
+      const classifiedNumbers=new Set(CHAPTERS.flatMap(chapter=>(chapter.questionNumbers||[]).map(Number)));const remainingQuestions=BANK.filter(question=>!classifiedNumbers.has(Number(question.number))).length;$('chapter-note').textContent=`${chapters.length} 個章節可練習；${remainingQuestions?`${remainingQuestions} 題尚未歸章，可在查題頁瀏覽`:'所有題目均已歸章'}。`;renderChapterQuestionCards();renderLookupChapterCards();renderCombinedChapterChoices();
     }
     function readChapters(rows){const norm=s=>String(s??'').trim().replace(/\s+/g,'').toLowerCase(),groups={id:['章節編號','章節','章次','chapter','chapterid'],name:['章節名稱','名稱','chaptername','name'],questions:['題號清單','題目清單','題號','包含題號','questionnumbers','questions']};const header=rows.findIndex(r=>{const h=r.map(norm);return groups.name.some(x=>h.includes(norm(x)))&&groups.questions.some(x=>h.some(v=>v===norm(x)||v.startsWith(norm(x))));});if(header<0)return [];const h=rows[header].map(norm),idx=Object.fromEntries(Object.entries(groups).map(([key,aliases])=>[key,h.findIndex(v=>aliases.some(a=>v===norm(a)||(key==='questions'&&v.startsWith(norm(a)))))]));const chapters=[];for(let i=header+1;i<rows.length;i++){const row=rows[i]||[],raw=String(row[idx.questions]??'').trim(),name=String(row[idx.name]??'').trim();if(!raw&&!name)continue;if(!raw)continue;const numbers=new Set();for(const token of raw.replace(/[–—~～至到]/g,'-').split(/[,，、;；\s]+/).filter(Boolean)){const range=token.match(/^(\d+)\s*-\s*(\d+)$/);if(range){const start=Number(range[1]),end=Number(range[2]);if(start<1||end<start)throw new Error(`章節分類第 ${i+1} 列的題號範圍無效：${token}`);for(let n=start;n<=end;n++)numbers.add(n);}else if(/^\d+$/.test(token))numbers.add(Number(token));else throw new Error(`章節分類第 ${i+1} 列無法辨識題號：${token}`);}if(numbers.size){const id=idx.id>=0?String(row[idx.id]??chapters.length+1).trim():String(chapters.length+1);chapters.push({id,name:name||`第 ${id} 章`,questionNumbers:[...numbers].sort((a,b)=>a-b)});}}return chapters;}
     function renderDashboard(){
@@ -1601,26 +1607,29 @@
     function shuffle(list) { const a = [...list]; for (let i=a.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
     document.querySelectorAll('.mode-tabs button').forEach(button => button.addEventListener('click', () => {
       document.querySelectorAll('.mode-tabs button').forEach(b => { const on=b===button; b.classList.toggle('active',on); b.setAttribute('aria-selected',on); });
-      state.mode=button.dataset.mode; $('duration-field').classList.toggle('hidden',state.mode!=='exam');$('practice-pool-field').classList.toggle('hidden',state.mode!=='practice');$('practice-range-field').classList.toggle('hidden',state.mode!=='practice'||$('practice-pool').value==='missed');$('chapter-field').classList.toggle('hidden',state.mode!=='chapter');$('count-field').classList.toggle('hidden',state.mode==='chapter'||(state.mode==='practice'&&$('practice-pool').value==='all')); $('start-btn').innerHTML=state.mode==='practice'?'開始練習 <span aria-hidden="true">↗</span>':state.mode==='chapter'?'開始章節練習 <span aria-hidden="true">↗</span>':'開始模擬考 <span aria-hidden="true">↗</span>';renderDashboard();
+      state.mode=button.dataset.mode;$('count-input').max=BANK.length;$('setup-card').classList.toggle('combined-mode',state.mode==='combined'); $('duration-field').classList.toggle('hidden',state.mode!=='exam');$('practice-pool-field').classList.toggle('hidden',state.mode!=='practice');$('practice-range-field').classList.toggle('hidden',state.mode!=='practice'||$('practice-pool').value==='missed');$('chapter-field').classList.toggle('hidden',state.mode!=='chapter');$('combined-chapter-field').classList.toggle('hidden',state.mode!=='combined');$('count-field').classList.toggle('hidden',state.mode==='chapter'||(state.mode==='practice'&&$('practice-pool').value==='all'));if(state.mode==='combined'){if(!combinedCountChosen)$('count-input').value='50';updateCombinedChapterTotal();}syncCombinedPracticeControls();$('start-btn').innerHTML=state.mode==='practice'?'開始練習 <span aria-hidden="true">↗</span>':state.mode==='chapter'?'開始章節練習 <span aria-hidden="true">↗</span>':state.mode==='combined'?'開始混合練習 <span aria-hidden="true">↗</span>':'開始模擬考 <span aria-hidden="true">↗</span>';renderDashboard();
     }));
     function syncChapterPracticeMode(){const mode=document.querySelector('input[name="chapter-practice-mode"]:checked')?.value||'ordered';document.querySelectorAll('.chapter-mode-option').forEach(option=>option.classList.toggle('active',option.querySelector('input')?.value===mode));$('chapter-ordered-fields').classList.toggle('hidden',mode!=='ordered');$('chapter-random-field').classList.toggle('hidden',mode!=='random');}
     function openChapterPracticeDialog(chapter,total){const dialog=$('chapter-practice-dialog');$('chapter-practice-title').textContent=`第 ${chapter.id} 章練習`;$('chapter-practice-description').textContent=`本章共有 ${total} 題，請選擇練習方式。`;$('chapter-practice-start').max=String(total);$('chapter-practice-end').max=String(total);$('chapter-practice-start').value='1';$('chapter-practice-end').value=String(Math.min(30,total));$('chapter-practice-random-count').max=String(total);$('chapter-practice-random-count').value=String(Math.min(30,total));document.querySelector('input[name="chapter-practice-mode"][value="ordered"]').checked=true;syncChapterPracticeMode();if(dialog.open)return;if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}
     function startQuiz(fromChapterDialog=false) {
       if(!BANK.length){toast(CURRENT_YEAR+" 年題庫尚未匯入，請先上傳題庫檔案。");return;}
-      const isRangePractice=state.mode==='practice'&&$('practice-pool').value==='all',isChapterPractice=state.mode==='chapter';
+      const isRangePractice=state.mode==='practice'&&$('practice-pool').value==='all',isChapterPractice=state.mode==='chapter',isCombinedPractice=state.mode==='combined';
       const start=Number($('practice-start').value),end=Number($('practice-end').value);
       if(isRangePractice&&(!Number.isInteger(start)||!Number.isInteger(end)||start<1||end<start||end>BANK.length)){toast('請輸入有效範圍：1 至 '+BANK.length+'，且結束題號不可小於開始題號。');$('practice-start').focus();return;}
-      if(isChapterPractice&&!CHAPTERS.length){toast('請先填寫 Excel 第三張「章節分類」，再上傳活頁簿。');return;}
+      if((isChapterPractice||isCombinedPractice)&&!CHAPTERS.length){toast('目前題庫沒有章節分類。');return;}
+      const combinedChapters=isCombinedPractice?selectedCombinedChapters():[];if(isCombinedPractice&&!combinedChapters.length){toast('請至少勾選一個章節。');return;}
       const selectedChapter=CHAPTERS.find(chapter=>chapter.id===String($('chapter-select').value));
       if(isChapterPractice&&!selectedChapter){toast('請先選擇要練習的章節。');$('chapter-select').focus();return;}
-      state.chapterId=isChapterPractice?String(selectedChapter.id):null;state.chapterName=isChapterPractice?selectedChapter.name:'';
+      state.chapterId=isChapterPractice?String(selectedChapter.id):null;state.chapterName=isChapterPractice?selectedChapter.name:isCombinedPractice?combinedChapters.map(chapter=>'第 '+chapter.id+' 章').join('、'):'';
       const missedIds=state.mode==='practice'&&$('practice-pool').value==='missed'?new Set(getMissedQuestions().map(q=>q.id||q.text)):null;
       const bankByNumber=new Map(BANK.map(question=>[Number(question.number),question]));
       const chapterPool=isChapterPractice?(selectedChapter.questionNumbers||[]).map(number=>bankByNumber.get(Number(number))).filter(Boolean):[];
-      const pool=isRangePractice?BANK.slice(start-1,end):missedIds?BANK.filter(q=>missedIds.has(q.text)):isChapterPractice?chapterPool:BANK;
-      if(!pool.length){toast(isChapterPractice?'本章尚未指定題號，請檢查章節分類表。':'此練習範圍目前沒有可練習的題目。');return;}
+      const combinedNumbers=new Set(isCombinedPractice?combinedChapters.flatMap(chapter=>(chapter.questionNumbers||[]).map(Number)):[]);const combinedPool=isCombinedPractice?BANK.filter(q=>combinedNumbers.has(Number(q.number))):[];
+      const pool=isRangePractice?BANK.slice(start-1,end):missedIds?BANK.filter(q=>missedIds.has(q.text)):isChapterPractice?chapterPool:isCombinedPractice?combinedPool:BANK;
+      if(!pool.length){toast(isChapterPractice?'本章尚未指定題號，請檢查章節分類表。':isCombinedPractice?'所選章節沒有可用題目。':'此練習範圍目前沒有可練習的題目。');return;}
       let orderedPool=pool;
       let requested=isRangePractice?pool.length:Number($('count-input').value);
+      if(isCombinedPractice){const combinedMode=document.querySelector('input[name="combined-order-mode"]:checked')?.value||'ordered';if(combinedMode==='ordered'){const first=Number($('combined-order-start').value),last=Number($('combined-order-end').value);if(!Number.isInteger(first)||!Number.isInteger(last)||first<1||last<first||last>pool.length){toast('請輸入有效順序範圍：1 至 '+pool.length+'，且結束題號不可小於開始題號。');$('combined-order-start').focus();return;}orderedPool=pool.slice(first-1,last);requested=orderedPool.length;}else if(combinedMode==='all'){requested=pool.length;}else{requested=Number($('count-input').value);if(!Number.isInteger(requested)||requested<1||requested>pool.length){toast('請輸入 1 至 '+pool.length+' 題。');$('count-input').focus();return;}orderedPool=shuffle(pool);}}
       if(isChapterPractice){
         if(pool.length<=50)requested=pool.length;
         else if(!fromChapterDialog){openChapterPracticeDialog(selectedChapter,pool.length);return;}
@@ -1645,7 +1654,7 @@
       state.answers=Array(count).fill(null); state.flagged=new Set(); state.current=0; state.submitted=false;
       state.seconds=state.mode==='exam'?Number($('duration-select').value)*60:0;
       if(fromChapterDialog){const dialog=$('chapter-practice-dialog');if(dialog.open)dialog.close();else dialog.removeAttribute('open');}
-      $('timer').classList.toggle('hidden',state.mode!=='exam'); $('exam-heading').textContent=state.mode==='exam'?'計時模擬考':isChapterPractice?selectedChapter.name:'練習模式'; $('exam-subtitle').textContent=state.mode==='exam'?`${count} 題 · 請選出最適合的答案`:`${count} 題 · 交卷後查看答案與解析`;
+      $('timer').classList.toggle('hidden',state.mode!=='exam'); $('exam-heading').textContent=state.mode==='exam'?'計時模擬考':isChapterPractice?selectedChapter.name:isCombinedPractice?'混合章節練習':'練習模式'; $('exam-subtitle').textContent=state.mode==='exam'?`${count} 題 · 請選出最適合的答案`:`${count} 題 · 交卷後查看答案與解析`;
       $('side-note').textContent=state.mode==='exam'?'交卷前可返回檢查答案。':'交卷前不會顯示正確答案。';$('count-input').max=pool.length;
       drawMap(); renderQuestion(); showView($('exam-view'));
       clearInterval(state.timerId); if(state.mode==='exam'){paintTimer();state.timerId=setInterval(()=>{state.seconds--;paintTimer();if(state.seconds<=0)finishQuiz(true);},1000);}
@@ -1662,6 +1671,8 @@
     function move(by){state.current=Math.max(0,Math.min(state.questions.length-1,state.current+by));renderQuestion();drawMap();}
     function finishQuiz(auto=false){if(state.submitted)return;const blanks=state.answers.filter(a=>a===null).length;if(!auto&&!confirm(blanks?`還有 ${blanks} 題未作答，確定要交卷嗎？`:'確定交卷並查看成績？'))return;state.submitted=true;clearInterval(state.timerId);const correct=state.questions.reduce((n,q,i)=>n+(state.answers[i]===q.answer?1:0),0);const wrong=state.answers.filter((a,i)=>a!==null&&a!==state.questions[i].answer).length;const percent=Math.round(correct/state.questions.length*100);const wrongQuestions=state.questions.filter((q,i)=>state.answers[i]!==null&&state.answers[i]!==q.answer).map(q=>({id:q.text,number:q.number,text:q.text,options:q.options,answer:q.answer}));const history=getHistory();history.unshift({date:new Date().toISOString(),bankYear:CURRENT_YEAR,mode:state.mode,total:state.questions.length,correct,wrong,blanks,percent,wrongQuestions,chapterId:state.chapterId,chapterName:state.chapterName});saveHistory(history);renderDashboard();renderStatistics();$('score-percent').textContent=`${percent}%`;$('result-progress-fill').style.width=`${percent}%`;$('result-progress').setAttribute('aria-valuenow',String(percent));$('result-progress-note').textContent=`${percent}% 正確`;$('stat-correct').textContent=`${correct} / ${state.questions.length}`;$('stat-wrong').textContent=wrong;$('stat-blank').textContent=blanks;$('result-title').textContent=percent>=80?'表現很好！':percent>=50?'測驗已完成':'練習已完成';$('result-caption').textContent=`答對 ${correct}／${state.questions.length} 題${auto?' · 作答時間已到':''}。`;
       const list=$('review-list');list.replaceChildren();state.questions.forEach((q,i)=>{const ok=state.answers[i]===q.answer;const card=document.createElement('article');card.className=`review-item ${ok?'ok':'no'}`;card.dataset.resultState=state.answers[i]===null?'blank':ok?'correct':'wrong';const title=document.createElement('h3');title.textContent=`${i+1}. ${q.text}`;card.append(title);const yours=document.createElement('p');yours.innerHTML='你的作答：';const yoursB=document.createElement('b');yoursB.textContent=state.answers[i]===null?'未作答':`選項${optionLabels[state.answers[i]]}：${q.options[state.answers[i]]}`;yours.append(yoursB);const right=document.createElement('p');right.innerHTML='正確答案：';const rightB=document.createElement('b');rightB.textContent=`選項${optionLabels[q.answer]}：${q.options[q.answer]}`;right.append(rightB);card.append(yours,right);if(q.image){const image=document.createElement('img');image.className='question-image';image.src=q.image;image.alt='題目附圖';card.append(image);}if(q.explanation){const explain=document.createElement('p');explain.innerHTML='解析：';const explainText=document.createElement('b');explainText.textContent=q.explanation;explain.append(explainText);card.append(explain);}const note=state.notes[noteKey(q)];if(note){const noteRow=document.createElement('p');noteRow.innerHTML='本題筆記：';const noteText=document.createElement('b');noteText.textContent=note;noteRow.append(noteText);card.append(noteRow);}list.append(card);});showView($('results-view'));if(auto)toast('作答時間已到，系統已自動交卷。');}
+    $('count-input').addEventListener('input',()=>{if(state.mode==='combined')combinedCountChosen=true;});
+    document.querySelectorAll('input[name="combined-order-mode"]').forEach(input=>input.addEventListener('change',syncCombinedPracticeControls));
     $('practice-pool').addEventListener('change',()=>{const missed=$('practice-pool').value==='missed';$('practice-range-field').classList.toggle('hidden',state.mode!=='practice'||missed);$('count-field').classList.toggle('hidden',state.mode==='practice'&&!missed);});
     function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600);}
     document.querySelectorAll("[data-bank-year]").forEach(button=>button.addEventListener("click",()=>selectBankYear(button.dataset.bankYear)));
@@ -1817,65 +1828,7 @@
       });
     })();
   </script>
-<div class="pdf-reader" id="pdf-reader" hidden aria-hidden="true">
-  <section class="pdf-reader-panel" role="dialog" aria-modal="true" aria-labelledby="pdf-reader-title">
-    <header class="pdf-reader-toolbar">
-      <h2 class="pdf-reader-title" id="pdf-reader-title">PDF</h2>
-      <div class="pdf-reader-actions">
-        <a class="pdf-reader-new-tab" id="pdf-reader-new-tab" href="#" target="_blank" rel="noopener" aria-label="另開分頁">↗</a>
-        <button class="pdf-reader-close" id="pdf-reader-close" type="button" aria-label="關閉">×</button>
-      </div>
-    </header>
-    <div class="pdf-reader-content">
-      <iframe class="pdf-reader-frame" id="pdf-reader-frame" title="課堂講義 PDF"></iframe>
-      <div class="pdf-reader-loading" id="pdf-reader-loading" role="status" aria-live="polite" hidden><span class="pdf-reader-spinner" aria-hidden="true"></span><span>PDF 讀取中…</span><small>大檔案載入需要等候；也可點右上角另開閱讀</small></div>
-    </div>
-  </section>
-</div>
-<script id="inline-pdf-reader-behavior">
-(function(){
-  var reader=document.getElementById('pdf-reader');
-  var frame=document.getElementById('pdf-reader-frame');
-  var loading=document.getElementById('pdf-reader-loading');
-  var title=document.getElementById('pdf-reader-title');
-  var closeButton=document.getElementById('pdf-reader-close');
-  var newTab=document.getElementById('pdf-reader-new-tab');
-  if(!reader||!frame||!loading||!title||!closeButton||!newTab)return;
-  var lastTrigger=null;
-  frame.addEventListener('load',function(){loading.hidden=true;});
-  function closeReader(){
-    if(reader.hidden)return;
-    reader.hidden=true;
-    reader.setAttribute('aria-hidden','true');
-    document.body.classList.remove('pdf-reader-open');
-    frame.removeAttribute('src');
-    loading.hidden=true;
-    newTab.removeAttribute('href');
-    if(lastTrigger&&typeof lastTrigger.focus==='function')lastTrigger.focus();
-  }
-  function openReader(trigger){
-    var src=trigger.getAttribute('href');
-    if(!src)return;
-    lastTrigger=trigger;
-    title.textContent=trigger.getAttribute('data-pdf-title')||'PDF';
-    loading.hidden=false;
-    frame.src=src;
-    newTab.href=src;
-    reader.hidden=false;
-    reader.setAttribute('aria-hidden','false');
-    document.body.classList.add('pdf-reader-open');
-    closeButton.focus();
-  }
-  document.querySelectorAll('a[data-pdf-open]').forEach(function(link){if(!link.hasAttribute('target'))link.target='_blank';link.rel='noopener';});
-  document.addEventListener('click',function(event){
-    var trigger=event.target.closest('[data-pdf-open]');
-    if(trigger){if(window.matchMedia('(max-width:700px), (pointer:coarse)').matches)return;event.preventDefault();openReader(trigger);return;}
-    if(event.target===reader)closeReader();
-  });
-  closeButton.addEventListener('click',closeReader);
-  document.addEventListener('keydown',function(event){if(event.key==='Escape')closeReader();});
-})();
-</script>
+
 </body>
 </html>
 
