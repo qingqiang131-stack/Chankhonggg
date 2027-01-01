@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-theme="light" data-font="lg">
+<html lang="vi" data-theme="light" data-font="lg">
 <head>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./logo.svg">
@@ -14,7 +14,7 @@ if(location.protocol!=='file:'&&'serviceWorker' in navigator)navigator.serviceWo
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>真空技術 424 題全範圍總複習</title>
+  <title>Ôn thi kỹ thuật chân không</title>
   <style>
     /* =========================================================================
        1. 主題配色與字體變數（預設：亮白主題 + 大字體）
@@ -1165,20 +1165,162 @@ body.auth-locked>:not(#first-open-gate){display:none!important}#first-open-gate{
 #reviewScore{text-align:left;margin-top:20px}
 #reviewScore summary{cursor:pointer;font-weight:bold;color:var(--accent)}
 #reviewScore article{border-top:1px solid var(--border);padding:15px 0;overflow-wrap:anywhere}
+</style><style>:root{--ui:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--tc:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif}
+html[data-theme=light]{--bg-page:#f5f6f8;--accent:#215899;--accent-soft:#edf3fa;--accent-border:#aec6e1;--border:#dce1e7;--text:#192434}
+body,body #home,body #first-open-gate,button,input,select{font-family:var(--ui)!important;letter-spacing:normal}
+body button,body #exam .act-btn,body .seg button,body .filter-pill,body .stat-pill,body .badge{font-weight:550;letter-spacing:normal}
+#exam :is(.q-stem,.opt-text,.review-q,.review-opt),#answersList article{font-family:var(--tc);line-height:1.65}
+#exam .q-stem{font-weight:600;margin:20px 0 16px}
+#exam .opt-text{font-weight:400}
+#exam :is(.act-btn,.btn-nav,.btn-next-primary,.seg,.seg button,.opt-btn,.badge,.stat-pill),#home #install{border-radius:6px;box-shadow:none}
+#exam .act-btn,#prefs summary{font-size:14px;height:36px;display:inline-flex;align-items:center;justify-content:center;padding:0 11px;gap:6px;cursor:pointer}
+#exam .stat-pill{background:none;border:none;padding:0 6px;font-size:14px;color:var(--text-sub)}
+#exam .timer-btn{font-variant-numeric:tabular-nums;background:var(--bg-subtle);border:1px solid var(--border);padding:0 10px}
+#exam #scoreNow,#exam #btn-next.finish{background:#096c54;color:white;border:none;font-weight:600;padding:0 18px}
+#exam .topbar-inner,#exam .main,#exam .bottom-inner{max-width:1080px;padding-inline:20px}
+#exam .topbar-inner{padding-block:12px}
+#exam .brand-text h1{font-size:17px;font-weight:650}
+#exam .top-progress{height:2px;background:var(--border)}
+#exam .top-progress>div,#exam .mini-track>div{background:var(--accent)}
+#exam .brand{gap:16px}
+#exam .main{padding-top:16px;padding-bottom:104px}
+.tools{margin-bottom:14px}
+.toolLine,.quick,.filterLine,.secondary,.pair{display:flex;align-items:center;gap:8px}
+.toolLine,.filterLine{justify-content:space-between;flex-wrap:wrap}
+.quick{margin-left:auto}
+#exam .seg{padding:3px;background:var(--border);border:0}
+#exam .seg button{font-size:14px;height:31px;padding:0 13px}
+#exam .seg button.active{background:var(--bg-card);color:var(--text)}
+#exam .quick button,#exam #prefs summary,#exam #backHome{color:var(--text-sub);background:var(--bg-card);border:1px solid var(--border-strong);border-radius:6px}
+#exam .quick button:hover,#exam #prefs summary:hover,#exam #backHome:hover{border-color:var(--accent);color:var(--accent)}
+#exam .quick .glow-dot{display:block;box-shadow:none;animation:none;background:var(--text-muted);width:7px;height:7px}
+#exam .quick [aria-pressed=true] .glow-dot{background:#0a996a}
+#prefs{position:relative}
+#prefs summary{list-style:none;font-weight:550}
+#prefs summary::-webkit-details-marker{display:none}
+.prefsBody{position:absolute;right:0;top:calc(100% + 6px);width:288px;max-width:91vw;z-index:25;background:var(--bg-card);border:1px solid var(--border);padding:16px;box-shadow:0 8px 24px #1026371a;border-radius:9px;display:grid;gap:10px;font-size:14px;max-height:60vh;overflow:auto}
+.prefsBody .seg button{flex:1}
+.filterLine{margin-top:10px;border-top:1px solid var(--border);padding-top:6px}
+#exam #filter-row{display:flex;flex-wrap:wrap;gap:4px 16px;padding:0;margin:0}
+#exam .filter-pill,#exam .secondary button{border-radius:0;background:none;box-shadow:none;border:0;border-bottom:2px solid transparent;color:var(--text-muted);padding:7px 0;font-size:14px;height:auto}
+#exam .filter-pill.active,#exam .filter-pill:hover{color:var(--accent);border-bottom-color:var(--accent)}
+#exam .secondary{gap:15px}
+#exam #btn-open-reset{color:var(--err)}
+#exam .quiz-card,#exam .review-card{box-shadow:none;border-radius:10px;border:1px solid var(--border);padding:22px 26px}
+#exam .badge{font-size:13px;background:transparent;color:var(--text-muted);border:none;padding:0}
+#exam .meta-left{gap:16px}
+#exam .meta-left .badge:first-child{color:var(--accent);font-weight:650}
+#exam .meta-right button{min-height:32px}
+#exam .opt-btn{padding:12px 16px;transition:background .15s}
+#exam .opt-btn:hover{transform:none}
+#exam .opt-circle{border-radius:5px;font-family:var(--ui);font-weight:600}
+#exam .bottom-bar{box-shadow:none}
+#exam .bottom-inner{padding-block:10px}
+#exam #btn-bottom-auto{display:none}
+#exam .bottom-pos{font-size:14px;letter-spacing:normal}
+#exam .btn-next-primary{background:var(--accent)}
+body #home{max-width:1080px;padding-top:28px}
+body #home .appRow{border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:24px}
+body #home .appRow img{width:39px;height:39px;border-radius:9px}
+body #home .kicker{color:var(--text-sub);letter-spacing:.06em}
+body #home h1{font-size:clamp(24px,3vw,32px);font-weight:650;letter-spacing:-.5px}
+body #home #chapters{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--border)}
+body #home #chapters button{border:0;border-bottom:1px solid var(--border);box-shadow:none;border-radius:0;background:none;padding:15px 10px;display:grid;grid-template-columns:92px 1fr 22px;gap:6px;align-items:center;position:relative}
+body #home #chapters button:after{content:"";width:17px;height:17px;line-height:17px;text-align:center;border:1px solid var(--border-strong);border-radius:4px;background:var(--bg-card)}
+body #home #chapters button[aria-pressed=true]:after{content:"✓";background:var(--accent);color:white;border-color:var(--accent)}
+body #home #chapters button:is(:hover,[aria-pressed=true]){background:var(--accent-soft)}
+body #home #chapters b{display:block;color:var(--text-muted);font-weight:550}
+body #home #chapters i{display:block;font-weight:400}
+body #home #chapters strong{font-size:16px;font-weight:550;margin:0}
+body #home #settings{border-radius:10px;box-shadow:none}
+body #home #begin{background:#14558c;border-radius:6px}
+@media(max-width:940px){
+#exam .topbar-inner,#exam .main,#exam .bottom-inner{padding-inline:12px}
+#exam .topbar-inner{padding-block:8px}
+.toolLine{display:grid;grid-template-columns:1fr auto}
+.toolLine>.seg{justify-self:start}
+.quick{grid-row:2;grid-column:1/-1;margin:0}
+.quick button{flex:1}
+.filterLine{margin-top:6px}
+#exam .secondary{margin-left:auto}
+#exam .quiz-card{padding:15px}
+}
+@media(max-width:740px){
+#exam .brand,#exam .header-right{width:100%;display:flex;justify-content:space-between;align-items:center;flex-wrap:nowrap;gap:4px}
+#exam .brand-text{display:flex;align-items:center;gap:8px;min-width:0}
+#exam .brand-text p{display:block;max-width:28vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#exam .brand-text h1{font-size:14px}
+#exam .stat-pill{font-size:13px;padding:0}
+#exam .header-right .stat-pill:nth-child(2){display:none}
+#exam #btn-timer{padding:0 8px}
+#exam .toolLine .act-btn,#exam #prefs summary,#exam .seg button{font-size:13px;padding-inline:7px}
+#exam .quick button{flex:auto;gap:4px}
+#exam #filter-row{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:2px}
+#exam #filter-row button{font-size:12px;padding:6px 0}
+#exam .secondary{width:100%;justify-content:space-between}
+#exam .secondary button{font-size:13px;padding:2px}
+#exam .tools{margin-bottom:8px}
+#exam .main{padding-top:10px}
+#exam .bottom-center{gap:8px}
+#exam .meta-right button{font-size:13px;padding:0 8px}
+#exam .meta-left{gap:10px}
+#exam .opt-btn{padding:10px}
+#exam .bottom-inner{gap:4px}
+#exam .review-controls{flex-wrap:wrap}
+body #home #chapters button{grid-template-columns:76px 1fr 20px;padding:12px 5px}
+body #home #chapters strong{font-size:15px}
+}
+@media(max-width:370px){#exam .quick svg,#exam .quick .glow-dot,#exam .brand-text p{display:none}#exam .toolLine .act-btn,#exam #prefs summary,#exam .seg button{font-size:12px;padding-inline:4px}.quick{gap:3px}}
+#exam .drawer-panel:not(.open){box-shadow:none;visibility:hidden}
+#exam .options-list{gap:0;border-block:1px solid var(--border)}
+#exam .options-list .opt-btn{border:0;border-bottom:1px solid var(--border);border-radius:0;box-shadow:none;min-height:62px;text-align:left}
+#exam .options-list .opt-btn:last-child{border:0}
+#exam .options-list .opt-btn:is(.correct,.wrong,.selected-neutral){box-shadow:inset 3px 0 currentColor}
+#exam .options-list .opt-btn:not(.correct,.wrong,.selected-neutral) .opt-circle{border:none;background:none;color:var(--text-muted)}
+#exam .options-list .opt-btn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#exam .topbar,#exam .bottom-bar{box-shadow:none}
+#exam #filterSwitch{display:none}
+#exam .review-toolbar{flex-wrap:wrap}
+#exam .review-toolbar input{min-width:130px}
+#exam .secondary button:hover{text-decoration:underline}
+#exam #btn-bottom-auto{font-size:13px;white-space:nowrap}
+#exam #btn-bottom-auto.on-ok{color:var(--ok);background:none;border:0}
+#exam .toolLine:has(#btn-mode-review.active) .quick{display:none}
+@media(max-width:740px){
+#exam #filterSwitch{display:flex}
+#exam #btn-auto-next,#exam #btn-bottom-drawer{display:none}
+#exam #btn-bottom-auto{display:inline-flex;padding:0 4px;border:none;background:none}
+#exam .bottom-center{min-width:0;gap:6px}
+#exam .bottom-inner{padding-inline:9px}
+#exam .bottom-inner .btn-next-primary,#exam .bottom-inner #btn-prev{padding-inline:10px}
+#exam .quick button{flex:1;padding-inline:3px}
+#exam .filterLine:not(.expanded){display:none}
+#exam .toolLine:has(#btn-mode-review.active)+.filterLine{display:flex}
+#exam .toolLine:has(#btn-mode-review.active) .quick{display:none}
+#exam #filterSwitch[aria-expanded=true]{color:var(--accent);background:var(--accent-soft)}
+#exam .opt-btn{gap:6px;padding:10px 6px}
+#exam .options-list .opt-circle{width:27px;height:27px;flex-basis:27px}
+#exam .topbar-inner{gap:6px}
+#exam .card-meta{gap:9px}
+#exam .bottom-pos{font-size:13px}
+#exam .bottom-bar{padding-bottom:env(safe-area-inset-bottom)}
+#exam .secondary button,#exam #filter-row button{min-height:35px}
+}
+@media(max-width:360px){#exam #btn-bottom-auto{font-size:12px}#exam .bottom-inner .btn-next-primary,#exam .bottom-inner #btn-prev{font-size:12px;padding-inline:7px}}
 </style></head>
 <body class="auth-checking"><section id="first-open-gate" role="dialog" aria-modal="true" aria-labelledby="first-open-title">
     <div class="first-open-card">
-      <div class="first-open-brand"><img src="./icon-192.png" alt=""><span>TC VACUUM STUDY</span></div>
-      <h1 id="first-open-title">啟用真空學習室</h1>
-      <p class="first-open-copy">第一次在這台裝置使用時，輸入啟用碼即可開啟。啟用成功後，這台裝置會記住狀態，不必再次輸入。</p>
+      <div class="first-open-brand"><img src="./icon-192.png" alt=""><span>KỸ THUẬT CHÂN KHÔNG</span></div>
+      <h1 id="first-open-title">Kích hoạt ứng dụng</h1>
+      <p class="first-open-copy">Nhập mã 13 chữ số để bắt đầu. Trình duyệt sẽ ghi nhớ lần kích hoạt này.</p>
       <form id="first-open-form" novalidate>
-        <label class="first-open-field" for="first-open-password">啟用碼
+        <label class="first-open-field" for="first-open-password">Mã kích hoạt
           <input id="first-open-password" type="password" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="13" required aria-describedby="first-open-status">
         </label>
-        <button class="first-open-submit" id="first-open-submit" type="submit">啟用並進入學習室</button>
+        <button class="first-open-submit" id="first-open-submit" type="submit">Kích hoạt</button>
         <p id="first-open-status" role="status" aria-live="polite"></p>
       </form>
-      <p class="first-open-foot">啟用狀態保存在此裝置的瀏覽器。清除網站資料或重新安裝後，需要再次輸入啟用碼。</p>
+      <p class="first-open-foot">Nếu xóa dữ liệu trang web hoặc cài lại ứng dụng, bạn cần nhập lại mã.</p>
     </div>
   </section><script id="first-open-gate-script">
     (() => {
@@ -1230,7 +1372,7 @@ body.auth-locked>:not(#first-open-gate){display:none!important}#first-open-gate{
         showStatus('');
         const enteredCode = password.value.trim();
         if (enteredCode.length !== 13 || !/^\d{13}$/.test(enteredCode)) {
-          showStatus('請輸入 13 位數啟用碼。');
+          showStatus('Nhập đủ 13 chữ số.');
           password.focus();
           return;
         }
@@ -1239,7 +1381,7 @@ body.auth-locked>:not(#first-open-gate){display:none!important}#first-open-gate{
           const bytes = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(enteredCode));
           const actual = Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('');
           if (actual !== expectedDigest) {
-            showStatus('啟用碼不正確，請檢查後再試。');
+            showStatus('Mã chưa đúng. Vui lòng kiểm tra lại.');
             password.focus();
             return;
           }
@@ -1247,9 +1389,9 @@ body.auth-locked>:not(#first-open-gate){display:none!important}#first-open-gate{
           password.value = '';
           openStudyRoom();
           if (savedTo === 'session') {
-            window.alert('此瀏覽器不允許長期儲存，啟用狀態只會保留在目前分頁。');
+            window.alert('Trình duyệt chỉ ghi nhớ kích hoạt trong thẻ này.');
           } else if (savedTo === 'temporary') {
-            window.alert('目前瀏覽器無法儲存啟用狀態。這次可以使用，但下次可能需要再次輸入啟用碼。');
+            window.alert('Trình duyệt không thể lưu kích hoạt. Bạn có thể cần nhập lại mã lần sau.');
           }
         } finally {
           submit.disabled = false;
@@ -1308,7 +1450,7 @@ body.auth-locked>:not(#first-open-gate){display:none!important}#first-open-gate{
 #home #qtyHint{display:block;line-height:1.45;font-size:13px}
 @media(max-width:520px){.appRow .kicker{font-size:11px;letter-spacing:1px}.appRow{gap:8px}.appRow img{width:42px;height:42px}#home #install{font-size:13px;padding:8px}}
 </style>
-<div class="appRow"><img src="icon-180.png" width="54" height="54" alt=""><div class="kicker">真空技術　 /　 115 年度題庫</div>
+<div class="appRow"><img src="icon-180.png" width="54" height="54" alt=""><div class="kicker">BỘ ĐỀ 115</div>
 <button id="install"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Cài ứng dụng</button></div>
 <div id="instructions" hidden><p><b>iPhone</b> · Mở bằng Safari → Chia sẻ → Thêm vào Màn hình chính → Mở dưới dạng ứng dụng web → Thêm.</p><p><b>Android</b> · Mở bằng Chrome → ⋮ → Thêm vào màn hình chính → Cài đặt.</p></div>
 <h1>Ôn thi kỹ thuật chân không</h1>
@@ -1340,66 +1482,41 @@ body.auth-locked>:not(#first-open-gate){display:none!important}#first-open-gate{
           </svg>
         </div>
         <div class="brand-text">
-          <h1 id="examTitle">真空技術</h1>
-          <p>台灣真空學會 115 年度題庫 · 全 7 章</p>
+          <h1 id="examTitle">Kỹ thuật chân không</h1>
+          <p>7 chương</p>
         </div>
       </div>
 
-      <div class="header-right">
-        <span class="stat-pill">已作答 <span id="hdr-answered" class="val-accent">0 / 424</span></span>
-        <span class="stat-pill">正確率 <span id="hdr-acc" class="val-ok">0%</span></span>
-        <button id="btn-timer" type="button" class="stat-pill timer-btn" title="點擊暫停或繼續計時">00:00</button>
-
-        <div class="seg" role="tablist" aria-label="模式切換">
-          <button id="btn-mode-quiz" type="button" class="active" role="tab" aria-selected="true">測驗</button>
-          <button id="btn-mode-review" type="button" role="tab" aria-selected="false">瀏覽</button>
-        </div>
-
-        <div class="seg" role="group" aria-label="主題切換">
-          <button type="button" data-theme-btn="light">亮白</button>
-          <button type="button" data-theme-btn="paper">護眼</button>
-          <button type="button" data-theme-btn="dark">深色</button>
-        </div>
-
-        <div class="seg" role="group" aria-label="字體大小">
-          <button type="button" data-font-btn="md">中</button>
-          <button type="button" data-font-btn="lg">大</button>
-          <button type="button" data-font-btn="xl">特大</button>
-        </div>
-      </div>
-    </div>
+<div class="header-right">        <span class="stat-pill">Đã làm <span id="hdr-answered" class="val-accent">0 / 424</span></span>
+        <span class="stat-pill">Tỉ lệ đúng <span id="hdr-acc" class="val-ok">0%</span></span>
+        <button id="btn-timer" type="button" class="stat-pill timer-btn" title="Tạm dừng hoặc tiếp tục tính giờ">00:00</button><button id="scoreNow" class="act-btn on-accent">Nộp bài</button></div></div>
     <div class="top-progress"><div id="top-progress-fill" class="top-progress-fill"></div></div>
   </header>
 
   <!-- 2. 主內容區 -->
   <main class="main">
     <!-- 篩選膠囊列 -->
-    <div id="filter-row" class="filter-row" role="group" aria-label="題目分類篩選"></div>
-
-    <!-- 操作控制列 -->
-    <div class="action-bar">
-      <div class="action-group">
-        <button id="scoreNow" class="act-btn on-accent">Nộp bài</button><button id="btn-open-drawer" type="button" class="act-btn">
+    <div class="tools"><div class="toolLine"><div class="seg" role="tablist" aria-label="Chế độ">
+          <button id="btn-mode-quiz" type="button" class="active" role="tab" aria-selected="true">Làm bài</button>
+          <button id="btn-mode-review" type="button" role="tab" aria-selected="false">Danh sách</button>
+        </div><div class="quick"><button class="act-btn" id="filterSwitch" aria-expanded="false" aria-controls="filterPanel">Bộ lọc</button><button id="btn-open-drawer" type="button" class="act-btn">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-          <span>題號跳轉</span>
-        </button>
-
-        <button id="btn-shuffle" type="button" class="act-btn">隨機打亂</button>
-        <button id="btn-restore-order" type="button" class="act-btn hidden">恢復原順序</button>
-
-        <button id="btn-hide-ans" type="button" class="act-btn" aria-pressed="false">隱藏答案</button>
-
-        <button id="btn-auto-next" type="button" class="act-btn on-ok" aria-pressed="true">
+          <span>Chọn câu</span>
+        </button><button id="btn-hide-ans" type="button" class="act-btn" aria-pressed="false">Ẩn đáp án</button><button id="btn-auto-next" type="button" class="act-btn on-ok" aria-pressed="true">
           <span class="glow-dot"></span>
-          <span>作答後自動下一題</span>
-        </button>
-      </div>
-
-      <div class="action-group">
-        <button id="btn-open-stats" type="button" class="act-btn">統計</button>
-        <button id="btn-open-reset" type="button" class="act-btn danger">重置重做</button>
-      </div>
-    </div>
+          <span>Tự chuyển câu</span>
+        </button></div>
+<details id="prefs"><summary>Tùy chỉnh ▾</summary><div class="prefsBody">
+<strong>Giao diện</strong>        <div class="seg" role="group" aria-label="Giao diện">
+          <button type="button" data-theme-btn="light">Sáng</button>
+          <button type="button" data-theme-btn="paper">Giấy</button>
+          <button type="button" data-theme-btn="dark">Tối</button>
+        </div><strong>Cỡ chữ</strong>        <div class="seg" role="group" aria-label="Cỡ chữ">
+          <button type="button" data-font-btn="md">Vừa</button>
+          <button type="button" data-font-btn="lg">Lớn</button>
+          <button type="button" data-font-btn="xl">Rất lớn</button>
+        </div><strong>Thứ tự câu</strong><div class="pair"><button id="btn-shuffle" type="button" class="act-btn">Trộn câu</button><button id="btn-restore-order" type="button" class="act-btn hidden">Khôi phục thứ tự</button></div></div></details>
+</div><div class="filterLine" id="filterPanel">    <div id="filter-row" class="filter-row" role="group" aria-label="Lọc câu hỏi"></div><div class="secondary"><button id="btn-open-stats" type="button" class="act-btn">Thống kê</button><button id="btn-open-reset" type="button" class="act-btn danger">Đặt lại</button></div></div></div>
 
     <!-- 測驗模式卡片 -->
     <section id="quiz-view">
@@ -1409,8 +1526,8 @@ body.auth-locked>:not(#first-open-gate){display:none!important}#first-open-gate{
     <!-- 瀏覽模式清單 -->
     <section id="review-view" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
       <div class="review-toolbar">
-        <input id="review-search" class="search-input" type="text" placeholder="搜尋題號或關鍵字（例如：Q204、204、分子流、電漿）" />
-        <button id="btn-rev-toggle-ans" type="button" class="act-btn">隱藏全部答案</button>
+        <input id="review-search" class="search-input" type="text" placeholder="Tìm số câu hoặc từ khóa" />
+        <button id="btn-rev-toggle-ans" type="button" class="act-btn">Ẩn đáp án</button>
       </div>
       <div id="review-list" class="review-list"></div>
     </section>
@@ -1419,20 +1536,20 @@ body.auth-locked>:not(#first-open-gate){display:none!important}#first-open-gate{
   <!-- 3. 固定底部導覽列 -->
   <footer id="bottom-bar" class="bottom-bar">
     <div class="bottom-inner">
-      <button id="btn-prev" type="button" class="btn-nav">← 上一題</button>
+      <button id="btn-prev" type="button" class="btn-nav">← Trước</button>
 
       <div class="bottom-center">
         <div class="mini-track"><div id="mini-fill" class="mini-fill"></div></div>
-        <span id="bottom-pos" class="bottom-pos">第 1 / 424 題</span>
-        <button id="btn-bottom-auto" type="button" class="act-btn on-ok" style="height:32px;">自動跳題：開</button>
-        <button id="btn-bottom-drawer" type="button" class="act-btn" style="height:32px;" title="開啟題號跳轉 (G)">
+        <span id="bottom-pos" class="bottom-pos">1 / 424</span>
+        <button id="btn-bottom-auto" type="button" class="act-btn on-ok" style="height:32px;">Tự động</button>
+        <button id="btn-bottom-drawer" type="button" class="act-btn" style="height:32px;" title="Chọn câu (G)">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
         </button>
       </div>
 
       <div class="btn-next-wrap">
-        <span id="auto-status-badge" class="auto-badge hidden">自動跳題中...</span>
-        <button id="btn-next" type="button" class="btn-next-primary">下一題 →</button>
+        <span id="auto-status-badge" class="auto-badge hidden">Đang chuyển câu</span>
+        <button id="btn-next" type="button" class="btn-next-primary">Tiếp</button>
       </div>
     </div>
   </footer>
@@ -1442,10 +1559,10 @@ body.auth-locked>:not(#first-open-gate){display:none!important}#first-open-gate{
   <aside id="drawer-panel" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
     <div class="drawer-head">
       <div>
-        <h2 id="drawer-title">題號跳轉</h2>
-        <p id="drawer-sub" class="drawer-sub">目前篩選共 424 題</p>
+        <h2 id="drawer-title">Chọn câu hỏi</h2>
+        <p id="drawer-sub" class="drawer-sub">424 câu</p>
       </div>
-      <button id="btn-close-drawer" type="button" class="drawer-close" aria-label="關閉">×</button>
+      <button id="btn-close-drawer" type="button" class="drawer-close" aria-label="Đóng">×</button>
     </div>
     <div id="drawer-legend" class="drawer-legend"></div>
     <div class="drawer-body">
@@ -1457,12 +1574,12 @@ body.auth-locked>:not(#first-open-gate){display:none!important}#first-open-gate{
   <div id="stats-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="stats-title">
     <div class="modal-panel">
       <div class="modal-head">
-        <h2 id="stats-title">作答統計</h2>
-        <button type="button" class="act-btn" data-close="stats-modal">關閉</button>
+        <h2 id="stats-title">Thống kê bài làm</h2>
+        <button type="button" class="act-btn" data-close="stats-modal">Đóng</button>
       </div>
       <div id="stats-body" class="modal-body"></div>
       <div class="modal-foot">
-        <button type="button" class="btn-next-primary" style="height:34px;font-size:0.86rem;" data-close="stats-modal">返回複習</button>
+        <button type="button" class="btn-next-primary" style="height:34px;font-size:0.86rem;" data-close="stats-modal">Quay lại</button>
       </div>
     </div>
   </div>
@@ -1471,18 +1588,18 @@ body.auth-locked>:not(#first-open-gate){display:none!important}#first-open-gate{
   <div id="reset-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reset-title">
     <div class="modal-panel" style="max-width:440px;">
       <div class="modal-head">
-        <h2 id="reset-title">重置重做</h2>
-        <button type="button" class="act-btn" data-close="reset-modal">關閉</button>
+        <h2 id="reset-title">Đặt lại bài làm</h2>
+        <button type="button" class="act-btn" data-close="reset-modal">Đóng</button>
       </div>
       <div class="modal-body">
         <div class="reset-stack">
-          <p style="margin:0;font-size:0.9rem;color:var(--text-sub);">請選擇要清除的作答紀錄範圍（已收藏題目將會保留）：</p>
+          <p style="margin:0;font-size:0.9rem;color:var(--text-sub);">Chọn phạm vi cần xóa câu trả lời. Các câu đã lưu vẫn được giữ lại.</p>
           <label class="check-row">
             <input id="chk-reset-order" type="checkbox" style="width:17px;height:17px;accent-color:var(--accent);" />
-            <span>同時恢復原始題目順序</span>
+            <span>Khôi phục thứ tự ban đầu</span>
           </label>
-          <button id="btn-reset-all" type="button" class="act-btn danger" style="height:40px;justify-content:center;">重置全部 424 題作答紀錄</button>
-          <button id="btn-reset-filtered" type="button" class="act-btn" style="height:40px;justify-content:center;">僅重置目前篩選題目</button>
+          <button id="btn-reset-all" type="button" class="act-btn danger" style="height:40px;justify-content:center;">Xóa toàn bộ câu trả lời</button>
+          <button id="btn-reset-filtered" type="button" class="act-btn" style="height:40px;justify-content:center;">Chỉ xóa câu trả lời trong bộ lọc này</button>
         </div>
       </div>
     </div>
@@ -1516,12 +1633,12 @@ body.auth-locked>:not(#first-open-gate){display:none!important}#first-open-gate{
       const LETTERS = ["A", "B", "C", "D"];
       const PREV_WRONG_SET = new Set([204, 295, 329, 343, 352, 360, 412]);
       const TRAP_NOTES = {
-        188: "原題庫答案為 A（請特別留意題庫標準答案）",
-        189: "原題庫答案為 D（注意與 Q281 / Q311 球形腔體區分）",
-        314: "原題庫答案為 C（H₂O）",
-        323: "原題庫答案為 C（數量級約為 1）",
-        360: "原題庫答案為 A（氣導影響抽速而非極限壓力）",
-        363: "原題庫答案為 C（4倍，原題按孔口面積 D² 計算）"
+        188: "Lưu ý đáp án chính thức của bộ đề.",
+        189: "Phân biệt với buồng hình cầu ở câu 281 và 311.",
+        314: "Lưu ý hơi nước (H₂O).",
+        323: "Bậc độ lớn xấp xỉ 1.",
+        360: "Độ dẫn khí ảnh hưởng đến tốc độ hút, không quyết định áp suất giới hạn.",
+        363: "Gấp 4 lần theo diện tích lỗ tỉ lệ với D²."
       };
 
       const Q_MAP = {};
@@ -1697,7 +1814,7 @@ function homePage(){
  activeList=buildActiveList("all");currentIndex=activeList.findIndex(q=>state.answers[q.id]===undefined);
  if(currentIndex<0)currentIndex=activeList.length-1;
  peekedIds.clear();timerRunning=true;el("btn-timer").classList.remove("paused");el("btn-timer").textContent=fmtTime(state.elapsedSec);
- el("examTitle").textContent="真空技術 · "+scopeIds.length+" 題";
+ el("examTitle").textContent="Đề thi · "+scopeIds.length+" câu";
  document.querySelector(".brand-text p").textContent="Chương "+[...new Set(activeList.map(q=>q.ch))].sort().join(", ");
  home.hidden=true;exam.hidden=false;window.scrollTo(0,0);renderAll()
  };
@@ -1710,7 +1827,7 @@ function homePage(){
  el("chapters").replaceChildren();
  names.forEach((name,i)=>{
  const b=createEl("button",""),ids=ORIGINAL_IDS.filter(id=>Q_MAP[id].ch===i+1);
- b.innerHTML='<b>Chương 0'+(i+1)+'<i>'+ids.length+' câu</i></b><strong>'+name+'</strong><small>'+vi[i]+'</small>';
+ b.innerHTML='<b>Chương 0'+(i+1)+'<i>'+ids.length+' câu</i></b><strong>'+vi[i]+'</strong>';
  b.onclick=()=>{if(sel.has(i+1))sel.delete(i+1);else sel.add(i+1);prepare()};
  el("chapters").append(b);
  });prepare()
@@ -1718,6 +1835,9 @@ function homePage(){
 el("allCh").onclick=()=>{if(sel.size===7)sel.clear();else names.forEach((_,i)=>sel.add(i+1));prepare()};
 el("sortBy").onchange=el("manual").oninput=prepare;
 el("backHome").onclick=homePage;
+document.addEventListener("click",e=>{if(!el("prefs").contains(e.target))el("prefs").open=false});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")el("prefs").open=false});
+el("filterSwitch").onclick=()=>el("filterSwitch").setAttribute("aria-expanded",el("filterPanel").classList.toggle("expanded"));
 const result=el("result"),confirmSubmit=el("confirmSubmit");
 function submitExam(){
  clearAutoTimer();
@@ -1783,7 +1903,7 @@ el("begin").onclick=()=>{
  state.mode="quiz";state.filter="all";state.hideAnswers=el("blind").checked;state.autoNext=el("autoGo").checked;
  state.isShuffled=el("sortBy").value==="random";state.shuffledIds=state.isShuffled?fisherYates(scopeIds):null;
  activeList=buildActiveList("all");currentIndex=0;
- el("examTitle").textContent="真空技術 · "+scopeIds.length+" 題";
+ el("examTitle").textContent="Đề thi · "+scopeIds.length+" câu";
  document.querySelector(".brand-text p").textContent="Chương "+[...sel].sort().join(", ");
  home.hidden=true;exam.hidden=false;window.scrollTo(0,0);saveState();renderAll()
 };
@@ -1869,7 +1989,7 @@ function getOrderedIds() {
         });
 
         box.appendChild(svg);
-        box.appendChild(createEl("div", "q194-caption", "附圖 194：典型真空系統氣壓與抽氣時間變化曲線"));
+        box.appendChild(createEl("div", "q194-caption", "Hình 194. Áp suất theo thời gian hút"));
         return box;
       }
 
@@ -1945,7 +2065,7 @@ function getOrderedIds() {
         currentIndex = 0;
         saveState();
         renderAll();
-        showToast("已隨機打亂題目順序");
+        showToast("Đã trộn câu hỏi");
       }
 
       function restoreOrder() {
@@ -1958,7 +2078,7 @@ function getOrderedIds() {
         currentIndex = found >= 0 ? found : 0;
         saveState();
         renderAll();
-        showToast("已恢復原始題號順序");
+        showToast("Đã khôi phục thứ tự ban đầu");
       }
 
       function resetProgress(scope) {
@@ -1981,7 +2101,7 @@ function getOrderedIds() {
         saveState();
         document.getElementById("reset-modal").classList.add("hidden");
         renderAll();
-        showToast(scope === "all" ? "已重置全部 424 題作答紀錄" : "已重置目前篩選題目");
+        showToast(scope === "all" ? "Đã xóa các câu trả lời" : "Đã xóa câu trả lời trong bộ lọc");
       }
 
       function toggleBookmark(id) {
@@ -1999,7 +2119,7 @@ function getOrderedIds() {
         peekedIds.clear();
         saveState();
         renderAll();
-        showToast(state.hideAnswers ? "已開啟：隱藏答案模式" : "已關閉：顯示答案模式");
+        showToast(state.hideAnswers ? "Đã ẩn đáp án" : "Đã hiện đáp án");
       }
 
       function toggleAutoNext() {
@@ -2008,7 +2128,7 @@ function getOrderedIds() {
         saveState();
         renderActionBar();
         renderBottomBar();
-        showToast(state.autoNext ? "已開啟：作答後自動下一題" : "已關閉：自動下一題");
+        showToast(state.autoNext ? "Đã bật tự chuyển câu" : "Đã tắt tự chuyển câu");
       }
 
       /* =====================================================================
@@ -2062,7 +2182,7 @@ function getOrderedIds() {
         document.getElementById("hdr-answered").textContent = answered + " / " + scopeIds.length;
         const accEl = document.getElementById("hdr-acc");
         if (state.hideAnswers) {
-          accEl.textContent = "隱藏中";
+          accEl.textContent = "Đã ẩn";
         } else {
           const pct = answered === 0 ? 0 : Math.round((correct / answered) * 100);
           accEl.textContent = pct + "%";
@@ -2080,15 +2200,16 @@ function getOrderedIds() {
         });
 
         const pills = [
-          { k:"all", label:"本卷 ("+scopeIds.length+")" },
-          ...["prev_wrong","trap","bookmark"].map((k,i)=>({k,label:["上次錯題","陷阱題","已收藏"][i]+" ("+buildActiveList(k).length+")"})),
-          { k: "wrong", label: state.hideAnswers ? "本次答錯" : "本次答錯 (" + wrongCnt + ")" },
-          { k: "unanswered", label: "未作答 (" + unCnt + ")" }
+          { k:"all", label:"Tất cả ("+scopeIds.length+")" },
+          ...["prev_wrong","trap","bookmark"].map((k,i)=>({k,label:["Sai lần trước","Dễ nhầm","Đã lưu"][i]+" ("+buildActiveList(k).length+")"})),
+          { k: "wrong", label: state.hideAnswers ? "Trả lời sai" : "Trả lời sai (" + wrongCnt + ")" },
+          { k: "unanswered", label: "Chưa làm (" + unCnt + ")" }
         ];
 
         const row = document.getElementById("filter-row");
         clearNode(row);
-        pills.forEach(function (p) {
+        el("filterSwitch").textContent=state.filter==="all"?"Bộ lọc":"Đang lọc";
+ pills.forEach(function (p) {
           const btn = createEl("button", "filter-pill" + (state.filter === p.k ? " active" : ""), p.label);
           btn.type = "button";
           btn.addEventListener("click", function () { setFilter(p.k); });
@@ -2100,17 +2221,17 @@ function getOrderedIds() {
         const shufBtn = document.getElementById("btn-shuffle");
         const restBtn = document.getElementById("btn-restore-order");
         shufBtn.classList.toggle("on-accent", state.isShuffled);
-        shufBtn.textContent = state.isShuffled ? "已打亂 · 再洗一次" : "隨機打亂";
+        shufBtn.textContent = state.isShuffled ? "Trộn lại" : "Trộn câu";
         restBtn.classList.toggle("hidden", !state.isShuffled);
 
         const hideBtn = document.getElementById("btn-hide-ans");
         hideBtn.classList.toggle("on-amber", state.hideAnswers);
         hideBtn.setAttribute("aria-pressed", String(state.hideAnswers));
-        hideBtn.textContent = state.hideAnswers ? "顯示答案" : "隱藏答案";
+        hideBtn.textContent = state.hideAnswers ? "Hiện đáp án" : "Ẩn đáp án";
 
         const autoBtn = document.getElementById("btn-auto-next");
         autoBtn.classList.toggle("on-ok", state.autoNext);
-        autoBtn.setAttribute("aria-pressed", String(state.autoNext));
+        autoBtn.setAttribute("aria-pressed", String(state.autoNext));autoBtn.lastElementChild.textContent=state.autoNext?"Tự chuyển · Bật":"Tự chuyển · Tắt";
       }
 
       function renderQuizCard() {
@@ -2119,8 +2240,8 @@ function getOrderedIds() {
 
         if (state.filter === "wrong" && state.hideAnswers) {
           const wrap = createEl("div", "empty-state");
-          wrap.appendChild(createEl("p", "", "目前為「隱藏答案」模式，請先顯示答案以檢視本次答錯題目。"));
-          const b = createEl("button", "btn-next-primary", "顯示答案");
+          wrap.appendChild(createEl("p", "", "Bật hiển thị đáp án để xem các câu đã làm sai."));
+          const b = createEl("button", "btn-next-primary", "Hiện đáp án");
           b.type = "button";
           b.addEventListener("click", toggleHideAnswers);
           wrap.appendChild(b);
@@ -2130,8 +2251,8 @@ function getOrderedIds() {
 
         if (activeList.length === 0) {
           const wrap = createEl("div", "empty-state");
-          wrap.appendChild(createEl("p", "", "此分類目前沒有題目。"));
-          const b = createEl("button", "btn-next-primary", "返回本卷");
+          wrap.appendChild(createEl("p", "", "Không có câu nào trong nhóm này."));
+          const b = createEl("button", "btn-next-primary", "Xem toàn bộ đề");
           b.type = "button";
           b.addEventListener("click", function () { setFilter("all"); });
           wrap.appendChild(b);
@@ -2149,16 +2270,16 @@ function getOrderedIds() {
         // Meta 頂部列
         const meta = createEl("div", "card-meta");
         const left = createEl("div", "meta-left");
-        left.appendChild(createEl("span", "badge", "第 " + (currentIndex + 1) + " / " + activeList.length + " 題"));
-        left.appendChild(createEl("span", "badge badge-id", "題號 Q" + q.id));
-        left.appendChild(createEl("span", "badge", "第 " + q.ch + " 章"));
-        if (q.trap) left.appendChild(createEl("span", "badge badge-trap", "陷阱題"));
-        if (q.prevWrong) left.appendChild(createEl("span", "badge badge-prev", "上次錯題"));
+        left.appendChild(createEl("span", "badge", "Câu " + (currentIndex + 1) + " / " + activeList.length + ""));
+        left.appendChild(createEl("span", "badge badge-id", "Mã Q" + q.id));
+        left.appendChild(createEl("span", "badge", "Chương " + q.ch + ""));
+        if (q.trap) left.appendChild(createEl("span", "badge badge-trap", "Dễ nhầm"));
+        if (q.prevWrong) left.appendChild(createEl("span", "badge badge-prev", "Sai lần trước"));
         meta.appendChild(left);
 
         const right = createEl("div", "meta-right");
         if (state.hideAnswers) {
-          const peekBtn = createEl("button", "act-btn" + (isPeeked ? " on-amber" : ""), isPeeked ? "隱藏此題答案" : "看此題答案");
+          const peekBtn = createEl("button", "act-btn" + (isPeeked ? " on-amber" : ""), isPeeked ? "Ẩn đáp án câu này" : "Xem đáp án câu này");
           peekBtn.type = "button";
           peekBtn.style.height = "28px";
           peekBtn.addEventListener("click", function () {
@@ -2170,7 +2291,7 @@ function getOrderedIds() {
           right.appendChild(peekBtn);
         }
 
-        const bmBtn = createEl("button", "act-btn" + (isBm ? " on-amber" : ""), isBm ? "★ 已收藏" : "☆ 收藏");
+        const bmBtn = createEl("button", "act-btn" + (isBm ? " on-amber" : ""), isBm ? "★ Đã lưu" : "☆ Lưu câu");
         bmBtn.type = "button";
         bmBtn.style.height = "28px";
         bmBtn.addEventListener("click", function () { toggleBookmark(q.id); });
@@ -2215,17 +2336,17 @@ function getOrderedIds() {
         if (hasChosen && showAns) {
           const ok = chosen === q.ans;
           const fb = createEl("div", "feedback-strip " + (ok ? "ok" : "err"));
-          fb.appendChild(createEl("span", "", ok ? "答對了！" : "答錯了，正確答案為 " + letter(q,q.ans) + " — " + q.opts[q.ans]));
-          if (q.note) fb.appendChild(createEl("span", "note-inline", (mix.checked?q.note.replace(/原題庫答案為 [A-D]/,"原題提示"):q.note)));
+          fb.appendChild(createEl("span", "", ok ? "Chính xác!" : "Chưa đúng. Đáp án đúng là " + letter(q,q.ans) + " — " + q.opts[q.ans]));
+          if (q.note) fb.appendChild(createEl("span", "note-inline", q.note));
           card.appendChild(fb);
         } else if (!hasChosen && isPeeked) {
           const fb = createEl("div", "feedback-strip ok");
-          fb.appendChild(createEl("span", "", "正確答案為 " + letter(q,q.ans) + " — " + q.opts[q.ans]));
-          if (q.note) fb.appendChild(createEl("span", "note-inline", (mix.checked?q.note.replace(/原題庫答案為 [A-D]/,"原題提示"):q.note)));
+          fb.appendChild(createEl("span", "", "Đáp án đúng là " + letter(q,q.ans) + " — " + q.opts[q.ans]));
+          if (q.note) fb.appendChild(createEl("span", "note-inline", q.note));
           card.appendChild(fb);
         } else if (hasChosen && !showAns) {
           const fb = createEl("div", "feedback-strip neu");
-          fb.appendChild(createEl("span", "", "已選擇 " + letter(q,chosen) + "（答案隱藏中，可點選其他選項修改）"));
+          fb.appendChild(createEl("span", "", "Đã chọn " + letter(q,chosen) + ". Bạn có thể đổi lựa chọn."));
           card.appendChild(fb);
         }
       }
@@ -2242,25 +2363,26 @@ function getOrderedIds() {
         const next=el("btn-next"),finish=total>0&&currentIndex===total-1;
         next.disabled=blocked||total===0;
         next.classList.toggle("finish",finish);
-        next.textContent=finish?"Nộp bài":"下一題 →";
+        next.textContent=finish?"Nộp bài":"Tiếp →";
 
-        const posText = (blocked || total === 0) ? "第 0 / 0 題" : "第 " + (currentIndex + 1) + " / " + total + " 題";
+        const posText = (blocked || total === 0) ? "0 / 0" : "" + (currentIndex + 1) + " / " + total + "";
         document.getElementById("bottom-pos").textContent = posText;
         document.getElementById("mini-fill").style.width = (total > 0 && !blocked ? (((currentIndex + 1) / total) * 100) : 0) + "%";
 
         const bAuto = document.getElementById("btn-bottom-auto");
         bAuto.classList.toggle("on-ok", state.autoNext);
-        bAuto.textContent = state.autoNext ? "自動跳題：開" : "自動跳題：關";
+        bAuto.textContent = state.autoNext ? "Tự chuyển ✓" : "Tự chuyển";
+ bAuto.setAttribute("aria-pressed",String(state.autoNext));
       }
 
       function renderDrawer() {
-        document.getElementById("drawer-sub").textContent = "目前篩選共 " + activeList.length + " 題";
+        document.getElementById("drawer-sub").textContent = "Đang xem " + activeList.length + " câu";
 
         const legend = document.getElementById("drawer-legend");
         clearNode(legend);
         const legItems = state.hideAnswers
-          ? [["neu", "已作答"], ["", "未作答"], ["trap", "陷阱題"]]
-          : [["ok", "答對"], ["err", "答錯"], ["", "未作答"], ["trap", "陷阱題"]];
+          ? [["neu", "Đã làm"], ["", "Chưa làm"], ["trap", "Dễ nhầm"]]
+          : [["ok", "Đúng"], ["err", "Sai"], ["", "Chưa làm"], ["trap", "Dễ nhầm"]];
         legItems.forEach(function (it) {
           const item = createEl("span", "leg-item");
           item.appendChild(createEl("span", "leg-sq" + (it[0] ? " " + it[0] : "")));
@@ -2293,15 +2415,15 @@ function getOrderedIds() {
       function renderReviewList() {
         const revToggle = document.getElementById("btn-rev-toggle-ans");
         revToggle.classList.toggle("on-amber", state.hideAnswers);
-        revToggle.textContent = state.hideAnswers ? "顯示全部答案" : "隱藏全部答案";
+        revToggle.textContent = state.hideAnswers ? "Hiện tất cả đáp án" : "Ẩn tất cả đáp án";
 
         const box = document.getElementById("review-list");
         clearNode(box);
 
         if (state.filter === "wrong" && state.hideAnswers) {
           const wrap = createEl("div", "empty-state");
-          wrap.appendChild(createEl("p", "", "目前為「隱藏答案」模式，請先顯示答案以檢視答錯題目。"));
-          const b = createEl("button", "btn-next-primary", "顯示全部答案");
+          wrap.appendChild(createEl("p", "", "Bật hiển thị đáp án để xem các câu đã làm sai."));
+          const b = createEl("button", "btn-next-primary", "Hiện tất cả đáp án");
           b.type = "button";
           b.addEventListener("click", toggleHideAnswers);
           wrap.appendChild(b);
@@ -2318,7 +2440,7 @@ function getOrderedIds() {
 
         if (items.length === 0) {
           const wrap = createEl("div", "empty-state");
-          wrap.appendChild(createEl("p", "", "找不到符合條件的題目。"));
+          wrap.appendChild(createEl("p", "", "Không tìm thấy câu hỏi phù hợp."));
           box.appendChild(wrap);
           return;
         }
@@ -2331,11 +2453,11 @@ function getOrderedIds() {
 
           const left = createEl("div", "meta-left");
           left.appendChild(createEl("span", "badge badge-id", "Q" + q.id));
-          left.appendChild(createEl("span", "badge", "第 " + q.ch + " 章"));
-          if (q.trap) left.appendChild(createEl("span", "badge badge-trap", "陷阱題"));
-          if (q.prevWrong) left.appendChild(createEl("span", "badge badge-prev", "上次錯題"));
+          left.appendChild(createEl("span", "badge", "Chương " + q.ch + ""));
+          if (q.trap) left.appendChild(createEl("span", "badge badge-trap", "Dễ nhầm"));
+          if (q.prevWrong) left.appendChild(createEl("span", "badge badge-prev", "Sai lần trước"));
           if (!state.hideAnswers) {
-            const ab = createEl("span", "badge", "答案 " + letter(q,q.ans));
+            const ab = createEl("span", "badge", "Đáp án " + letter(q,q.ans));
             ab.style.background = "var(--ok-bg)";
             ab.style.borderColor = "var(--ok-border)";
             ab.style.color = "var(--ok-text)";
@@ -2344,7 +2466,7 @@ function getOrderedIds() {
           meta.appendChild(left);
 
           const right = createEl("div", "meta-right");
-          const goBtn = createEl("button", "act-btn", "前往測驗此題");
+          const goBtn = createEl("button", "act-btn", "Làm câu này");
           goBtn.type = "button";
           goBtn.style.height = "28px";
           goBtn.addEventListener("click", function () {
@@ -2394,16 +2516,16 @@ function getOrderedIds() {
         const grid = createEl("div", "stat-grid");
         const boxes = state.hideAnswers
           ? [
-              ["已作答", String(all.ans), "var(--accent)"],
-              ["未作答", String(all.total - all.ans), "var(--text)"],
-              ["已收藏", String(buildActiveList("bookmark").length), "var(--amber)"],
-              ["答案狀態", "隱藏中", "var(--text-muted)"]
+              ["Đã làm", String(all.ans), "var(--accent)"],
+              ["Chưa làm", String(all.total - all.ans), "var(--text)"],
+              ["Đã lưu", String(buildActiveList("bookmark").length), "var(--amber)"],
+              ["Đáp án", "Đã ẩn", "var(--text-muted)"]
             ]
           : [
-              ["已作答", String(all.ans), "var(--accent)"],
-              ["答對", String(all.ok), "var(--ok)"],
-              ["答錯", String(all.err), "var(--err)"],
-              ["正確率", all.acc + "%", "var(--text)"]
+              ["Đã làm", String(all.ans), "var(--accent)"],
+              ["Đúng", String(all.ok), "var(--ok)"],
+              ["Sai", String(all.err), "var(--err)"],
+              ["Tỉ lệ đúng", all.acc + "%", "var(--text)"]
             ];
 
         boxes.forEach(function (b) {
@@ -2416,7 +2538,7 @@ function getOrderedIds() {
         });
         body.appendChild(grid);
 
-        names.map((name,i)=>({name,d:calc(scopeIds.filter(id=>Q_MAP[id].ch===i+1))})).filter(x=>x.d.total).forEach(function (it) {
+        vi.map((name,i)=>({name,d:calc(scopeIds.filter(id=>Q_MAP[id].ch===i+1))})).filter(x=>x.d.total).forEach(function (it) {
           const card = createEl("div", "ch-card");
           const top = createEl("div", "ch-top");
           top.appendChild(createEl("span", "", it.name));
@@ -2424,8 +2546,8 @@ function getOrderedIds() {
             "span",
             "",
             state.hideAnswers
-              ? "已作答 " + it.d.ans + " / " + it.d.total
-              : it.d.ans + " / " + it.d.total + " 題 · 正確率 " + it.d.acc + "%"
+              ? "Đã làm " + it.d.ans + " / " + it.d.total
+              : it.d.ans + " / " + it.d.total + " câu · Đúng " + it.d.acc + "%"
           ));
           card.appendChild(top);
           const track = createEl("div", "bar-track");
@@ -2437,7 +2559,7 @@ function getOrderedIds() {
         });
 
         if (state.hideAnswers) {
-          const note = createEl("div", "feedback-strip neu", "目前為「隱藏答案」模式，關閉隱藏即可查看正確率與答錯題數。");
+          const note = createEl("div", "feedback-strip neu", "Đang ẩn đáp án. Bật hiển thị đáp án để xem tỉ lệ đúng và số câu sai.");
           note.style.marginTop = "8px";
           body.appendChild(note);
         }
