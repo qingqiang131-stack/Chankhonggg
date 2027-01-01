@@ -1,4 +1,4 @@
-const cacheName='chankhonggg-app-7-v2';
+const cacheName='chankhonggg-app-7-v3';
 const root=self.registration.scope;
 const files=['./','manifest.webmanifest','logo.svg','icon-180.png','icon-192.png','icon-512.png'].map(p=>new URL(p,root).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{

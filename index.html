@@ -1391,7 +1391,7 @@ body.auth-locked>:not(#first-open-gate){display:none!important}#first-open-gate{
 
         <button id="btn-auto-next" type="button" class="act-btn on-ok" aria-pressed="true">
           <span class="glow-dot"></span>
-          <span>答對自動下一題</span>
+          <span>作答後自動下一題</span>
         </button>
       </div>
 
@@ -1932,13 +1932,8 @@ function getOrderedIds() {
         if (isDrawerOpen()) renderDrawer();
 
         if (state.autoNext && currentIndex < activeList.length - 1) {
-          if (state.hideAnswers) {
-            document.getElementById("auto-status-badge").classList.remove("hidden");
-            autoTimer = setTimeout(function () { goNext(); }, 400);
-          } else if (optIndex === q.ans) {
-            document.getElementById("auto-status-badge").classList.remove("hidden");
-            autoTimer = setTimeout(function () { goNext(); }, 450);
-          }
+          document.getElementById("auto-status-badge").classList.remove("hidden");
+          autoTimer = setTimeout(goNext, state.hideAnswers ? 400 : 450);
         }
       }
 
@@ -2000,7 +1995,6 @@ function getOrderedIds() {
       }
 
       function toggleHideAnswers() {
-        clearAutoTimer();
         state.hideAnswers = !state.hideAnswers;
         peekedIds.clear();
         saveState();
@@ -2014,7 +2008,7 @@ function getOrderedIds() {
         saveState();
         renderActionBar();
         renderBottomBar();
-        showToast(state.autoNext ? "已開啟：答對自動下一題" : "已關閉：自動下一題");
+        showToast(state.autoNext ? "已開啟：作答後自動下一題" : "已關閉：自動下一題");
       }
 
       /* =====================================================================
