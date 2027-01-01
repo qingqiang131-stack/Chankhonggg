@@ -1376,6 +1376,30 @@ body #home #allCh:hover{text-decoration:underline}
 body #home #install{border-radius:6px}
 body #home #summary{line-height:1.4}
 #exam .opt-btn .opt-circle{font-variant-numeric:tabular-nums}
+</style><style>
+#attempts{margin:auto;width:min(94vw,640px);max-height:85dvh;background:var(--bg-card);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:0;overscroll-behavior:contain}
+#attempts::backdrop{background:#0e213673}
+#attempts header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid var(--border);background:var(--bg-card);z-index:2}
+#attempts h2{font-size:19px;margin:0}
+#attempts button,#result #retryWrong,#home #openHistory{cursor:pointer;border:0;font-size:15px;font-weight:600;border-radius:7px;padding:11px 15px;background:var(--accent-soft);color:var(--text)}
+#result #retryWrong,#attempts .redoMisses{color:white;background:#146149;width:100%;min-height:44px}
+#home #openHistory{display:flex;align-items:center;gap:7px;margin-left:auto;color:var(--accent);background:none;padding:10px;font-size:14px}
+#home .appRow #install{margin-left:0}
+#attempts #attemptList{padding:0 18px 16px}
+#attempts details{border-bottom:1px solid var(--border)}
+#attempts summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 10px;padding:16px 0;font-size:15px}
+#attempts summary::-webkit-details-marker{display:none}
+#attempts summary strong{color:var(--accent);font-size:18px;text-align:right}
+#attempts small,#attempts .hint{color:var(--text-muted);font-size:13px;line-height:1.6}
+#attempts .hint{padding:12px 18px 0}
+#attempts .viewMisses{color:var(--accent);font-size:14px;text-align:right}
+#attempts article{padding:14px 0;line-height:1.6;border-top:1px solid var(--border);overflow-wrap:anywhere}
+#attempts article p{margin-top:6px}
+#attempts .redoMisses{margin-bottom:14px}
+#attempts details[open] summary{background:var(--bg-subtle)}
+#saveWarning{color:var(--err)}
+@media(max-width:530px){body #home .appRow{gap:5px}body #home #openHistory{font-size:13px;padding:10px 5px}body #home #install svg{display:none}body #home #install{padding:7px}body #home .identity h1{font-size:17px}body #home .appRow img{width:32px;height:32px}}
+@media(max-width:360px){body #home .appRow img{display:none}body #home .identity h1{font-size:15px}#attempts #attemptList{padding-inline:12px}}
 </style></head>
 <body class="auth-checking"><section id="first-open-gate" role="dialog" aria-modal="true" aria-labelledby="first-open-title">
     <div class="first-open-card">
@@ -1497,11 +1521,13 @@ body #home #summary{line-height:1.4}
 @media(max-width:780px){.setup{grid-template-columns:1fr;gap:18px}#chapters button{padding:11px}#chapters strong{font-size:15px}#chapters{gap:8px}#chapters small{font-size:12px}#settings{padding:16px}.brand{flex-wrap:wrap}}
 </style>
 <dialog id="confirmSubmit" lang="vi" aria-labelledby="submitTitle"><h2 id="submitTitle">Nộp bài sớm?</h2><p id="submitMessage"></p><div class="scoreActions"><button id="continueTest" autofocus>Làm tiếp</button><button id="submitAnyway">Nộp bài</button></div></dialog>
+<dialog id="attempts" aria-labelledby="attemptTitle"><header><h2 id="attemptTitle">Lịch sử thi</h2><button id="closeHistory">Đóng</button></header><p class="hint">Lưu trên trình duyệt này, mới nhất trước. Chọn một lần thi để xem câu sai.</p><div id="attemptList"></div></dialog>
 <section id="result" hidden lang="vi"><h1 tabindex="-1" id="resultHeader">Kết quả bài thi</h1>
 <div id="ring"><div><strong id="percent"></strong><span id="points"></span></div></div>
 <div class="scoreCounts"><div><b id="rightCount" style="color:var(--ok)"></b>Đúng</div><div><b id="wrongCount" style="color:var(--err)"></b><span id="wrongLabel">Sai</span></div></div>
 
-<div class="scoreActions"><button id="resultHome">Trang chủ</button><button id="retrySame">Làm lại đề này</button></div>
+<p id="saveWarning" hidden>Trình duyệt không lưu được lịch sử lâu dài. Kết quả này chỉ còn trong thẻ hiện tại.</p>
+<button id="retryWrong" hidden>Làm lại câu sai</button><div class="scoreActions"><button id="resultHome">Trang chủ</button><button id="retrySame">Làm lại đề này</button></div>
 <details id="reviewScore"><summary>Xem lại bài làm</summary><div id="answersList"></div></details></section>
 <section id="home" lang="vi">
 <style>
@@ -1520,7 +1546,7 @@ body #home #summary{line-height:1.4}
 @media(max-width:520px){.appRow .kicker{font-size:11px;letter-spacing:1px}.appRow{gap:8px}.appRow img{width:42px;height:42px}#home #install{font-size:13px;padding:8px}}
 </style>
 <div class="appRow"><img src="icon-180.png" width="54" height="54" alt=""><div class="identity"><h1 lang="zh-Hant">真空模擬考試 <small>4.0</small></h1><p>7 chương · 424 câu</p></div>
-<button id="install"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Cài đặt</button></div>
+<button id="openHistory" type="button">Lịch sử thi</button><button id="install"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Cài đặt</button></div>
 <div id="instructions" hidden><p><b>iPhone</b> · Mở bằng Safari → Chia sẻ → Thêm vào Màn hình chính → Mở dưới dạng ứng dụng web → Thêm.</p><p><b>Android</b> · Mở bằng Chrome → ⋮ → Thêm vào màn hình chính → Cài đặt.</p></div>
 
 
@@ -1873,7 +1899,7 @@ function homePage(){
  const t=JSON.parse(safeGet(STORAGE_KEY+"_test")||"null");
  if(t?.ids?.length && t.ids.every(i=>Q_MAP[i]) && t.answers){
  const count=t.ids.filter(i=>t.answers[i]!==undefined).length;
- const order=t.order||state.shuffledIds;
+ const order=Object.hasOwn(t,"order")?t.order:state.shuffledIds;
  resume.hidden=false;resume.style.display="inline-flex";
  resume.textContent="Tiếp tục bài thi · "+count+"/"+t.ids.length+" câu";
  resume.onclick=()=>{
@@ -1919,10 +1945,82 @@ function submitExam(){
 el("scoreNow").onclick=submitExam;
 el("continueTest").onclick=()=>confirmSubmit.close();
 el("submitAnyway").onclick=()=>{confirmSubmit.close();gradeExam()};
+const attemptPrefix="Chankhonggg:attempt:1:";
+const unsaved=new Map();
+let lastAttempt;
+function recordAttempt(){
+ const rows=getOrderedIds().map(id=>{
+   const q=Q_MAP[id],a=state.answers[id];
+   return [id,a??null,q.ans,orderOf(q).join("")];
+ });
+ const item={time:Date.now(),rows,correct:rows.filter(r=>r[1]===r[2]).length};
+ const key=attemptPrefix+item.time+"-"+Math.random().toString(36).slice(2);
+ try{localStorage.setItem(key,JSON.stringify(item));el("saveWarning").hidden=true}
+ catch{unsaved.set(key,item);el("saveWarning").hidden=false}
+ return item;
+}
+function missed(item){return item.rows.filter(r=>r[1]!==r[2])}
+function repeatMistakes(item){
+ const rows=missed(item);
+ if(!rows.length)return;
+ if(el("attempts").open){
+  if(safeGet(STORAGE_KEY+"_test")&&!confirm("Bắt đầu làm lại sẽ thay thế bài đang làm dở. Tiếp tục?"))return;
+  el("attempts").close();
+ }
+ scopeIds=rows.map(r=>r[0]);
+ layouts=Object.fromEntries(rows.map(r=>[r[0],Array.from(r[3],Number)]));
+ state.isShuffled=false;state.shuffledIds=null;
+ el("examTitle").textContent="Câu sai · "+rows.length+" câu";
+ document.querySelector(".brand-text p").textContent="Chương "+[...new Set(scopeIds.map(id=>Q_MAP[id].ch))].sort().join(", ");
+ home.hidden=true;retryCurrent();
+}
+el("retryWrong").onclick=()=>repeatMistakes(lastAttempt);
+el("closeHistory").onclick=()=>el("attempts").close();
+el("openHistory").onclick=()=>{
+ const list=el("attemptList"),items=[...unsaved.values()];
+ list.replaceChildren();
+ try{
+  for(let i=0;i<localStorage.length;i++){
+   const k=localStorage.key(i);if(!k?.startsWith(attemptPrefix))continue;
+   try{
+    const t=JSON.parse(localStorage.getItem(k));
+    if(t?.rows?.length&&t.rows.every(r=>Q_MAP[r[0]]))items.push(t);
+   }catch{}
+  }
+ }catch{}
+ if(!items.length)list.append(createEl("p","hint","Chưa có bài thi nào được lưu."));
+ items.sort((a,b)=>b.time-a.time).forEach((item,index)=>{
+  const n=item.rows.length,wrong=n-item.correct;
+  const detail=createEl("details",""),summary=createEl("summary","");
+  const date=new Date(item.time).toLocaleString("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+  const chapters=[...new Set(item.rows.map(r=>Q_MAP[r[0]].ch))].sort().join(", ");
+  summary.append(createEl("b","","Lần "+(items.length-index)+" · "+n+" câu"),createEl("strong","",(100*item.correct/n).toLocaleString("vi-VN",{maximumFractionDigits:2})+"/100"),createEl("small","",date),createEl("span","viewMisses",wrong?wrong+" câu sai ▾":"Đúng hết"),createEl("small","","Chương "+chapters+" · "+item.correct+" đúng"));
+  detail.append(summary);list.append(detail);
+  detail.ontoggle=()=>{
+   if(!detail.open||detail.childElementCount>1)return;
+   if(!wrong){detail.append(createEl("p","hint","Bạn đã trả lời đúng tất cả câu hỏi."));return}
+   const redo=createEl("button","redoMisses","Làm lại "+wrong+" câu sai");
+   redo.onclick=()=>repeatMistakes(item);detail.append(redo);
+   item.rows.forEach(([id,choice,key,order],i)=>{
+    if(choice===key)return;
+    const q=Q_MAP[id],row=createEl("article","");
+    const show=k=>LETTERS[order.indexOf(String(k))]+". "+q.opts[k];
+    row.append(createEl("strong","","Câu "+(i+1)+" · Q"+id+" · "+q.q));
+    if(images[id])row.append(fig(q));
+    const chosen=createEl("p","",choice===null?"Bỏ trống":"Bạn chọn "+show(choice)),answer=createEl("p","","Đáp án đúng "+show(key));
+    chosen.style.color="var(--err)";answer.style.color="var(--ok)";row.append(chosen,answer);detail.append(row);
+   });
+  };
+ });
+ el("attempts").showModal();el("attempts").scrollTop=0;
+};
 function gradeExam(){
  clearAutoTimer();saveState();safeSet(STORAGE_KEY+"_test","");
  const total=scopeIds.length,correct=scopeIds.filter(id=>state.answers[id]===Q_MAP[id].ans).length;
  const blank=scopeIds.filter(id=>state.answers[id]===undefined).length;
+ lastAttempt=recordAttempt();
+ el("retryWrong").hidden=total===correct;
+ el("retryWrong").textContent="Làm lại "+(total-correct)+" câu sai";
  const score=correct*100/total,fmt=n=>n.toLocaleString("vi-VN",{maximumFractionDigits:2});
  exam.hidden=true;result.hidden=false;
  el("ring").style.setProperty("--pct",score+"%");
@@ -1945,7 +2043,8 @@ el("reviewScore").ontoggle=()=>{
  });
 };
 el("resultHome").onclick=()=>{result.hidden=true;homePage()};
-el("retrySame").onclick=()=>{
+el("retrySame").onclick=retryCurrent;
+function retryCurrent(){
  if(!practice)practice={answers:state.answers,elapsedSec:state.elapsedSec};
  state.answers={};state.elapsedSec=0;timerRunning=true;peekedIds.clear();
  el("btn-timer").classList.remove("paused");el("btn-timer").textContent=fmtTime(0);
@@ -2438,7 +2537,7 @@ function getOrderedIds() {
 
         const bAuto = document.getElementById("btn-bottom-auto");
         bAuto.classList.toggle("on-ok", state.autoNext);
-        bAuto.textContent = state.autoNext ? "Tự chuyển ✓" : "Tự chuyển";
+        bAuto.textContent = "Tự chuyển";
  bAuto.setAttribute("aria-pressed",String(state.autoNext));
       }
 
