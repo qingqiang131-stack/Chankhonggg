@@ -1405,10 +1405,10 @@ body #home #summary{line-height:1.4}
     <div class="first-open-card">
       <div class="first-open-brand"><img src="./icon-192.png" alt=""><span>真空模擬考試 4.0</span></div>
       <h1 id="first-open-title">Kích hoạt ứng dụng</h1>
-      <p class="first-open-copy">Nhập mã 13 chữ số để bắt đầu. Trình duyệt sẽ ghi nhớ lần kích hoạt này.</p>
+      <p class="first-open-copy">Nhập mã 18 chữ số để bắt đầu. Trình duyệt sẽ ghi nhớ lần kích hoạt này.</p>
       <form id="first-open-form" novalidate>
         <label class="first-open-field" for="first-open-password">Mã kích hoạt
-          <input id="first-open-password" type="password" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="13" required aria-describedby="first-open-status">
+          <input id="first-open-password" type="password" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="18" required aria-describedby="first-open-status">
         </label>
         <button class="first-open-submit" id="first-open-submit" type="submit">Kích hoạt</button>
         <p id="first-open-status" role="status" aria-live="polite"></p>
@@ -1417,7 +1417,7 @@ body #home #summary{line-height:1.4}
     </div>
   </section><script id="first-open-gate-script">
     (() => {
-      const expectedDigest = '6f49d97d0e201121197edce38da15cd4aa8cc45d990b36d514b6078b3bb68293';
+      const expectedDigest = '37d6fb942d31159005323079fdf9a07b0ca993bda76dc0bc82b7e67bcdd437e7';
       const unlockKey = 'tc-vacuum-study-activation-v2';
       const gate = document.getElementById('first-open-gate');
       const form = document.getElementById('first-open-form');
@@ -1464,8 +1464,8 @@ body #home #summary{line-height:1.4}
         event.preventDefault();
         showStatus('');
         const enteredCode = password.value.trim();
-        if (enteredCode.length !== 13 || !/^\d{13}$/.test(enteredCode)) {
-          showStatus('Nhập đủ 13 chữ số.');
+        if (enteredCode.length !== 18 || !/^\d{18}$/.test(enteredCode)) {
+          showStatus('Nhập đủ 18 chữ số.');
           password.focus();
           return;
         }
