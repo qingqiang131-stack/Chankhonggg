@@ -1145,7 +1145,27 @@ if(location.protocol!=='file:'&&'serviceWorker' in navigator)navigator.serviceWo
   #first-open-status[data-kind="info"]{color:#9ee6d1}
   .first-open-foot{margin:13px 0 0;color:#8090a8;font-size:11px;line-height:1.6;text-align:center}
   @media(max-width:480px){.first-open-card{padding:27px 22px 22px}.first-open-card h1{font-size:23px}}
-body.auth-locked>:not(#first-open-gate){display:none!important}#first-open-gate{overflow:auto;align-items:safe center}</style></head>
+body.auth-locked>:not(#first-open-gate){display:none!important}#first-open-gate{overflow:auto;align-items:safe center}</style><style>
+#scoreNow,#btn-next.finish{background:#047857;color:white;border-color:#047857;white-space:nowrap}
+#result,#confirmSubmit{background:var(--bg-card);color:var(--text);border:1px solid var(--border);border-radius:22px;box-shadow:0 12px 42px #0f376611;padding:clamp(18px,4vw,34px);text-align:center}
+#result{max-width:570px;margin:5vh auto;width:calc(100% - 24px)}
+#result h1{font-size:1.6rem;margin:0 0 6px}
+#result p,#confirmSubmit p{font-size:15px;color:var(--text-sub);line-height:1.6;margin:10px 0}
+#ring{margin:22px auto;width:188px;height:188px;border-radius:50%;background:conic-gradient(#0c9b88 var(--pct),var(--border) 0);display:grid;place-items:center}
+#ring>div{border-radius:50%;width:166px;height:166px;background:var(--bg-card);display:grid;align-content:center;gap:4px}
+#percent{font-size:34px;letter-spacing:-1px;font-weight:800}
+#points{font-size:15px;color:var(--text-muted)}
+.scoreCounts,.scoreActions{display:flex;gap:8px;margin:16px 0}
+.scoreCounts div{flex:1;padding:12px 0;background:var(--bg-subtle);border-radius:12px;font-size:14px}
+.scoreCounts b{display:block;font-size:24px}
+.scoreActions button{background:var(--accent-soft);color:var(--text);border-radius:10px;font-weight:650;flex:1;padding:13px 5px;font-size:15px}
+.scoreActions button:last-child{background:#0369a1;color:white}
+#confirmSubmit{margin:auto;width:min(94vw,420px)}
+#confirmSubmit::backdrop{background:#07192e99}
+#reviewScore{text-align:left;margin-top:20px}
+#reviewScore summary{cursor:pointer;font-weight:bold;color:var(--accent)}
+#reviewScore article{border-top:1px solid var(--border);padding:15px 0;overflow-wrap:anywhere}
+</style></head>
 <body class="auth-checking"><section id="first-open-gate" role="dialog" aria-modal="true" aria-labelledby="first-open-title">
     <div class="first-open-card">
       <div class="first-open-brand"><img src="./icon-192.png" alt=""><span>TC VACUUM STUDY</span></div>
@@ -1265,6 +1285,13 @@ body.auth-locked>:not(#first-open-gate){display:none!important}#first-open-gate{
 #backHome{flex-shrink:0}
 @media(max-width:780px){.setup{grid-template-columns:1fr;gap:18px}#chapters button{padding:11px}#chapters strong{font-size:15px}#chapters{gap:8px}#chapters small{font-size:12px}#settings{padding:16px}.brand{flex-wrap:wrap}}
 </style>
+<dialog id="confirmSubmit" lang="vi" aria-labelledby="submitTitle"><h2 id="submitTitle">Nộp bài sớm?</h2><p id="submitMessage"></p><div class="scoreActions"><button id="continueTest" autofocus>Làm tiếp</button><button id="submitAnyway">Nộp bài</button></div></dialog>
+<section id="result" hidden lang="vi"><h1 tabindex="-1" id="resultHeader">Kết quả bài thi</h1><p id="resultTime"></p>
+<div id="ring"><div><strong id="percent"></strong><span id="points"></span></div></div>
+<div class="scoreCounts"><div><b id="rightCount" style="color:var(--ok)"></b>Đúng</div><div><b id="wrongCount" style="color:var(--err)"></b>Sai</div><div><b id="blankCount"></b>Chưa làm</div></div>
+<p id="mathScore"></p>
+<div class="scoreActions"><button id="resultHome">Trang chủ</button><button id="retrySame">Làm lại đề này</button></div>
+<details id="reviewScore"><summary>Xem lại bài làm</summary><div id="answersList"></div></details></section>
 <section id="home" lang="vi">
 <style>
 .appRow{display:flex;align-items:center;gap:12px;margin-bottom:12px}
@@ -1286,7 +1313,7 @@ body.auth-locked>:not(#first-open-gate){display:none!important}#first-open-gate{
 <div id="instructions" hidden><p><b>iPhone</b> · Mở bằng Safari → Chia sẻ → Thêm vào Màn hình chính → Mở dưới dạng ứng dụng web → Thêm.</p><p><b>Android</b> · Mở bằng Chrome → ⋮ → Thêm vào màn hình chính → Cài đặt.</p></div>
 <h1>Ôn thi kỹ thuật chân không</h1>
 <p>7 chương · 424 câu hỏi tiếng Trung phồn thể</p>
-<div class="setup"><div><button id="allCh">Chọn tất cả</button><h2>Chọn chương</h2><div id="chapters"></div></div>
+<button id="resumeExam" class="btn-next-primary" style="margin-top:16px" hidden></button><div class="setup"><div><button id="allCh">Chọn tất cả</button><h2>Chọn chương</h2><div id="chapters"></div></div>
 <div id="settings"><h2>Thiết lập đề</h2>
 <label for="qty">Số câu thi</label>
 <div id="countRow"><button data-n="">Tất cả</button><button data-n="20">20</button><button data-n="50">50</button><button data-n="100">100</button><input type="number" id="qty" inputmode="numeric" min="1" step="1" placeholder="Khác" aria-label="Nhập số câu"></div>
@@ -1352,7 +1379,7 @@ body.auth-locked>:not(#first-open-gate){display:none!important}#first-open-gate{
     <!-- 操作控制列 -->
     <div class="action-bar">
       <div class="action-group">
-        <button id="scoreNow" class="act-btn on-accent">Xem điểm</button><button id="btn-open-drawer" type="button" class="act-btn">
+        <button id="scoreNow" class="act-btn on-accent">Nộp bài</button><button id="btn-open-drawer" type="button" class="act-btn">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
           <span>題號跳轉</span>
         </button>
@@ -1556,7 +1583,7 @@ body.auth-locked>:not(#first-open-gate){display:none!important}#first-open-gate{
       let practice=null;
 function saveState() {
  safeSet(STORAGE_KEY, JSON.stringify(practice?{...state,...practice}:state));
- if(practice)safeSet(STORAGE_KEY+'_test',JSON.stringify({ids:scopeIds,answers:state.answers,layouts,elapsed:state.elapsedSec}));
+ if(practice&&result.hidden)safeSet(STORAGE_KEY+'_test',JSON.stringify({ids:scopeIds,answers:state.answers,layouts,elapsed:state.elapsedSec,order:state.shuffledIds}));
 }
 
       let activeList = [];
@@ -1655,6 +1682,28 @@ function prepare(){
  document.querySelectorAll("#chapters button").forEach((b,i)=>b.setAttribute("aria-pressed",sel.has(i+1)));
 }
 function homePage(){
+ const resume=el("resumeExam");resume.hidden=true;resume.style.display="none";
+ try{
+ const t=JSON.parse(safeGet(STORAGE_KEY+"_test")||"null");
+ if(t?.ids?.length && t.ids.every(i=>Q_MAP[i]) && t.answers){
+ const count=t.ids.filter(i=>t.answers[i]!==undefined).length;
+ const order=t.order||state.shuffledIds;
+ resume.hidden=false;resume.style.display="inline-flex";
+ resume.textContent="Tiếp tục bài thi · "+count+"/"+t.ids.length+" câu";
+ resume.onclick=()=>{
+ practice={answers:state.answers,elapsedSec:state.elapsedSec};
+ scopeIds=t.ids;layouts=t.layouts||{};state.answers=t.answers;state.elapsedSec=t.elapsed||0;
+ state.mode="quiz";state.filter="all";state.isShuffled=!!order&&order.length===scopeIds.length&&order.every(i=>scopeIds.includes(i));state.shuffledIds=state.isShuffled?order:null;
+ activeList=buildActiveList("all");currentIndex=activeList.findIndex(q=>state.answers[q.id]===undefined);
+ if(currentIndex<0)currentIndex=activeList.length-1;
+ peekedIds.clear();timerRunning=true;el("btn-timer").classList.remove("paused");el("btn-timer").textContent=fmtTime(state.elapsedSec);
+ el("examTitle").textContent="真空技術 · "+scopeIds.length+" 題";
+ document.querySelector(".brand-text p").textContent="Chương "+[...new Set(activeList.map(q=>q.ch))].sort().join(", ");
+ home.hidden=true;exam.hidden=false;window.scrollTo(0,0);renderAll()
+ };
+ }
+ }catch{}
+
  if(practice){Object.assign(state,practice);practice=null;saveState()}
  clearAutoTimer();exam.hidden=true;home.hidden=false;window.scrollTo(0,0);
  el("blind").checked=state.hideAnswers;el("autoGo").checked=state.autoNext;
@@ -1669,14 +1718,52 @@ function homePage(){
 el("allCh").onclick=()=>{if(sel.size===7)sel.clear();else names.forEach((_,i)=>sel.add(i+1));prepare()};
 el("sortBy").onchange=el("manual").oninput=prepare;
 el("backHome").onclick=homePage;
-el("scoreNow").onclick=()=>{
+const result=el("result"),confirmSubmit=el("confirmSubmit");
+function submitExam(){
  clearAutoTimer();
- const done=scopeIds.filter(i=>state.answers[i]!==undefined), ok=done.filter(i=>state.answers[i]===Q_MAP[i].ans).length;
- const box=el("stats-modal");
- renderStatsModal();
- const summary=createEl("div","feedback-strip neu","Điểm "+(10*ok/scopeIds.length).toFixed(2)+"/10 · Đúng "+ok+" · Sai "+(done.length-ok)+" · Chưa làm "+(scopeIds.length-done.length));
- el("stats-body").prepend(summary);
- box.classList.remove("hidden");
+ const missing=scopeIds.filter(id=>state.answers[id]===undefined).length;
+ if(missing){
+  el("submitMessage").textContent="Bạn còn "+missing+"/"+scopeIds.length+" câu chưa làm. Câu bỏ trống được tính 0 điểm.";
+  confirmSubmit.showModal();
+ }else gradeExam();
+}
+el("scoreNow").onclick=submitExam;
+el("continueTest").onclick=()=>confirmSubmit.close();
+el("submitAnyway").onclick=()=>{confirmSubmit.close();gradeExam()};
+function gradeExam(){
+ clearAutoTimer();saveState();safeSet(STORAGE_KEY+"_test","");
+ const total=scopeIds.length,correct=scopeIds.filter(id=>state.answers[id]===Q_MAP[id].ans).length;
+ const blank=scopeIds.filter(id=>state.answers[id]===undefined).length;
+ const score=correct*100/total,fmt=n=>n.toLocaleString("vi-VN",{maximumFractionDigits:2});
+ exam.hidden=true;result.hidden=false;
+ el("ring").style.setProperty("--pct",score+"%");
+ el("percent").textContent=fmt(score)+"%";
+ el("points").textContent=fmt(score)+" / 100 điểm";
+ el("rightCount").textContent=correct;el("wrongCount").textContent=total-blank-correct;el("blankCount").textContent=blank;
+ el("resultTime").textContent=total+" câu · "+fmtTime(state.elapsedSec);
+ el("mathScore").textContent=correct+" / "+total+" câu đúng × 100 = "+fmt(score)+" điểm. Mỗi câu đúng "+(100%total===0?100/total:"100/"+total)+" điểm.";
+ el("reviewScore").open=false;el("answersList").replaceChildren();
+ el("resultHeader").focus();window.scrollTo(0,0);
+}
+el("reviewScore").ontoggle=()=>{
+ if(!el("reviewScore").open||el("answersList").childElementCount)return;
+ buildActiveList("all").forEach((q,i)=>{
+ const a=state.answers[q.id],row=createEl("article",""),ok=a===q.ans;
+ row.append(createEl("strong","",(i+1)+". Q"+q.id+" · "+q.q));
+ if(images[q.id])row.append(fig(q));
+ const ans=createEl("p","",a===undefined?"Chưa làm":(ok?"Đúng":"Sai")+" · Bạn chọn "+letter(q,a)+". "+q.opts[a]);
+ ans.style.color=ok?"var(--ok)":"var(--err)";row.append(ans);
+ if(!ok)row.append(createEl("p","","Đáp án đúng "+letter(q,q.ans)+". "+q.opts[q.ans]));
+ el("answersList").append(row);
+ });
+};
+el("resultHome").onclick=()=>{result.hidden=true;homePage()};
+el("retrySame").onclick=()=>{
+ if(!practice)practice={answers:state.answers,elapsedSec:state.elapsedSec};
+ state.answers={};state.elapsedSec=0;timerRunning=true;peekedIds.clear();
+ el("btn-timer").classList.remove("paused");el("btn-timer").textContent=fmtTime(0);
+ state.mode="quiz";state.filter="all";activeList=buildActiveList("all");currentIndex=0;
+ result.hidden=true;exam.hidden=false;window.scrollTo(0,0);saveState();renderAll()
 };
 el("begin").onclick=()=>{
  prepare();if(el("begin").disabled)return;
@@ -2158,7 +2245,10 @@ function getOrderedIds() {
         const total = activeList.length;
         const blocked = state.filter === "wrong" && state.hideAnswers;
         document.getElementById("btn-prev").disabled = blocked || total === 0 || currentIndex <= 0;
-        document.getElementById("btn-next").disabled = blocked || total === 0 || currentIndex >= total - 1;
+        const next=el("btn-next"),finish=total>0&&currentIndex===total-1;
+        next.disabled=blocked||total===0;
+        next.classList.toggle("finish",finish);
+        next.textContent=finish?"Nộp bài":"下一題 →";
 
         const posText = (blocked || total === 0) ? "第 0 / 0 題" : "第 " + (currentIndex + 1) + " / " + total + " 題";
         document.getElementById("bottom-pos").textContent = posText;
@@ -2441,7 +2531,7 @@ function getOrderedIds() {
         document.getElementById("btn-bottom-auto").addEventListener("click", toggleAutoNext);
 
         document.getElementById("btn-prev").addEventListener("click", goPrev);
-        document.getElementById("btn-next").addEventListener("click", goNext);
+        document.getElementById("btn-next").addEventListener("click",()=>currentIndex===activeList.length-1?submitExam():goNext());
 
         document.getElementById("btn-open-stats").addEventListener("click", function () {
           clearAutoTimer();
@@ -2474,7 +2564,7 @@ function getOrderedIds() {
 
         // 鍵盤快捷鍵
         document.addEventListener("keydown", function (e) {
-          if(!document.getElementById("first-open-gate").hidden || exam.hidden || (e.key!=="Escape" && document.querySelector(".modal-backdrop:not(.hidden)")))return; const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
+          if(confirmSubmit.open || (e.key==="Enter" && e.target.tagName==="BUTTON") || !document.getElementById("first-open-gate").hidden || exam.hidden || (e.key!=="Escape" && document.querySelector(".modal-backdrop:not(.hidden)")))return; const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
           if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
           if (e.key === "Escape") {
