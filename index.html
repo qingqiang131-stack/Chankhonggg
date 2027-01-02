@@ -2217,9 +2217,23 @@ function getOrderedIds() {
         renderBottomBar();
         if (isDrawerOpen()) renderDrawer();
 
-        if (state.autoNext && currentIndex < activeList.length - 1) {
+        if (state.autoNext && activeList.some(item => state.answers[item.id] === undefined)) {
           document.getElementById("auto-status-badge").classList.remove("hidden");
-          autoTimer = setTimeout(goNext, state.hideAnswers ? 400 : 450);
+          autoTimer = setTimeout(advanceToUnanswered, state.hideAnswers ? 400 : 450);
+        }
+      }
+
+      function advanceToUnanswered() {
+        clearAutoTimer();
+        if (!state.autoNext || exam.hidden || state.mode !== "quiz") return;
+        for (let step = 1; step < activeList.length; step++) {
+          const idx = (currentIndex + step) % activeList.length;
+          if (state.answers[activeList[idx].id] !== undefined) continue;
+          currentIndex = idx;
+          renderQuizCard();
+          renderBottomBar();
+          if (isDrawerOpen()) renderDrawer();
+          return;
         }
       }
 
